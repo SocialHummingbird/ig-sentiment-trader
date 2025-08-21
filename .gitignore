@@ -1,22 +1,38 @@
-﻿# Python
+# ---------- Python ----------
 __pycache__/
-*.py[cod]
-.venv/
+*.pyc
 
-# IDE/OS
-.vscode/
+# ---------- Virtual env / dotenv ----------
+.venv/
+.env
+
+# ---------- Logs & data (keep-empty marker allowed) ----------
+data/
+!data/.gitkeep
+
+# ---------- Reports (HTML or artifacts) ----------
+reports/
+
+# ---------- Credentials (local only) ----------
+credentials/
+
+# ---------- Test/coverage ----------
+.pytest_cache/
+.coverage
+
+# ---------- Project backups & dumps ----------
+IG Sentiment Trader V2 backups/
+IG Sentiment Trader V2/_dump/
+IG Sentiment Trader V2/_tmplogs/
+
+# ---------- Structure snapshots (various names we've seen) ----------
+STRUCTURE*.txt
+Structure_Text.txt
+structure_out.txt
+structure_tests.txt
+STRUCTURE_RAW.txt
+STRUCTURE_RAW_FILTERED.txt
+
+# ---------- Misc editors/OS ----------
 .DS_Store
 Thumbs.db
-
-# Logs & artifacts
-logs/
-**/logs/
-*.log
-
-# Secrets / creds (DO NOT COMMIT)
-login_only/ig_credentials.cfg
-login_only/openai_credentials.cfg
-*.cfg
-
-# Local runtime config (publish an example instead)
-bot_config.json
