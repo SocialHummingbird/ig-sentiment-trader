@@ -21,9 +21,12 @@ def fmt_num(x: Any, dps: int = 2) -> str:
     except Exception:
         return "-"
 
+
 def main():
     ap = argparse.ArgumentParser(description="Show IG working (pending) orders.")
-    ap.add_argument("--raw", action="store_true", help="Print raw JSON instead of a table.")
+    ap.add_argument(
+        "--raw", action="store_true", help="Print raw JSON instead of a table."
+    )
     args = ap.parse_args()
 
     creds = read_credentials(str(Path(ROOT, "login_only", "ig_credentials.cfg")))
@@ -46,20 +49,32 @@ def main():
 
     rows: List[List[str]] = []
     for o in orders:
-        wo  = o.get("workingOrderData", {})
+        wo = o.get("workingOrderData", {})
         mkt = o.get("marketData", {})
-        name  = mkt.get("instrumentName") or "-"
-        epic  = mkt.get("epic") or "-"
-        dirn  = wo.get("direction") or "-"
-        size  = wo.get("size") or "-"
+        name = mkt.get("instrumentName") or "-"
+        epic = mkt.get("epic") or "-"
+        dirn = wo.get("direction") or "-"
+        size = wo.get("size") or "-"
         level = wo.get("level") or "-"
-        stop  = wo.get("stopDistance") or wo.get("stopLevel") or "-"
+        stop = wo.get("stopDistance") or wo.get("stopLevel") or "-"
         limit = wo.get("limitDistance") or wo.get("limitLevel") or "-"
-        typ   = wo.get("type") or "-"
-        rows.append([str(name), str(epic), str(dirn), fmt_num(size,2), fmt_num(level,2), fmt_num(stop,2), fmt_num(limit,2), str(typ)])
+        typ = wo.get("type") or "-"
+        rows.append(
+            [
+                str(name),
+                str(epic),
+                str(dirn),
+                fmt_num(size, 2),
+                fmt_num(level, 2),
+                fmt_num(stop, 2),
+                fmt_num(limit, 2),
+                str(typ),
+            ]
+        )
 
     headers = ["Instrument", "Epic", "Dir", "Size", "Level", "Stop", "Limit", "Type"]
-    widths  = [24, 18, 4, 6, 10, 10, 10, 8]
+    widths = [24, 18, 4, 6, 10, 10, 10, 8]
+
     def line(cols: List[str]) -> str:
         return " | ".join(c[:w].ljust(w) for c, w in zip(cols, widths))
 
@@ -69,6 +84,7 @@ def main():
         print(line(r))
     print("-" * (sum(widths) + 3 * (len(widths) - 1)))
     print(f"Total working orders: {len(rows)}\n")
+
 
 if __name__ == "__main__":
     main()

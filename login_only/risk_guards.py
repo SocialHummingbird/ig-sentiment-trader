@@ -6,12 +6,15 @@ from datetime import datetime, timezone, timedelta
 from typing import Dict, Any, Tuple, List, Optional
 from zoneinfo import ZoneInfo
 
+
 # ---------------- time helpers ----------------
 def _now_utc() -> datetime:
     return datetime.now(timezone.utc)
 
+
 def _today_yyyy_mm_dd_utc() -> str:
     return _now_utc().strftime("%Y-%m-%d")
+
 
 # ---------------- csv helpers ----------------
 def _read_csv_rows(path: str) -> List[Dict[str, str]]:
@@ -20,6 +23,7 @@ def _read_csv_rows(path: str) -> List[Dict[str, str]]:
             return list(csv.DictReader(f))
     except FileNotFoundError:
         return []
+
 
 def _parse_ts(ts: str) -> Optional[datetime]:
     if not ts:
@@ -30,43 +34,69 @@ def _parse_ts(ts: str) -> Optional[datetime]:
     except Exception:
         return None
 
+
 # ---------------- rollups from log ----------------
 def orders_today(log_path: str) -> List[Dict[str, str]]:
     rows = _read_csv_rows(log_path)
     today = _today_yyyy_mm_dd_utc()
     return [r for r in rows if (r.get("ts_utc") or "").startswith(today)]
 
+
 def orders_today_for_instrument(log_path: str, name: str) -> List[Dict[str, str]]:
     return [r for r in orders_today(log_path) if (r.get("name") or "") == name]
 
+
 def count_orders_today_total(log_path: str) -> int:
-    return sum(1 for r in orders_today(log_path) if (r.get("event") or "").upper() in ("ORDER_SENT","ORDER_DRY"))
+    return sum(
+        1
+        for r in orders_today(log_path)
+        if (r.get("event") or "").upper() in ("ORDER_SENT", "ORDER_DRY")
+    )
+
 
 def count_orders_today_instrument(log_path: str, name: str) -> int:
-    return sum(1 for r in orders_today_for_instrument(log_path, name) if (r.get("event") or "").upper() in ("ORDER_SENT","ORDER_DRY"))
+    return sum(
+        1
+        for r in orders_today_for_instrument(log_path, name)
+        if (r.get("event") or "").upper() in ("ORDER_SENT", "ORDER_DRY")
+    )
+
 
 def last_order_time_instrument(log_path: str, name: str) -> Optional[datetime]:
-    recs = [r for r in orders_today_for_instrument(log_path, name) if (r.get("event") or "").upper() in ("ORDER_SENT","ORDER_DRY")]
-    times = sorted((_parse_ts(r.get("ts_utc") or "") for r in recs if r.get("ts_utc")), reverse=True)
+    recs = [
+        r
+        for r in orders_today_for_instrument(log_path, name)
+        if (r.get("event") or "").upper() in ("ORDER_SENT", "ORDER_DRY")
+    ]
+    times = sorted(
+        (_parse_ts(r.get("ts_utc") or "") for r in recs if r.get("ts_utc")),
+        reverse=True,
+    )
     return times[0] if times else None
+
 
 def today_committed_risk_gbp(log_path: str) -> float:
     total = 0.0
     for r in orders_today(log_path):
-        if (r.get("event") or "").upper() in ("ORDER_SENT","ORDER_DRY"):
+        if (r.get("event") or "").upper() in ("ORDER_SENT", "ORDER_DRY"):
             try:
                 total += float(r.get("eff_risk_gbp") or 0.0)
             except Exception:
                 pass
     return total
 
+
 # ---------------- balance baseline for daily loss limit ----------------
 def _logs_dir_from(log_path: str) -> str:
     d = os.path.dirname(log_path)
     return d if d else "."
 
+
 def _baseline_path(log_path: str) -> str:
-    return os.path.join(_logs_dir_from(log_path), f"pnl_baseline_{_today_yyyy_mm_dd_utc()}.json")
+    return os.path.join(
+        _logs_dir_from(log_path), f"pnl_baseline_{_today_yyyy_mm_dd_utc()}.json"
+    )
+
 
 def _current_balance_gbp(ig) -> Optional[float]:
     """
@@ -83,7 +113,10 @@ def _current_balance_gbp(ig) -> Optional[float]:
     except Exception:
         return None
 
-def ensure_daily_baseline_and_loss(ig, log_path: str) -> Tuple[Optional[float], Optional[float], Optional[float]]:
+
+def ensure_daily_baseline_and_loss(
+    ig, log_path: str
+) -> Tuple[Optional[float], Optional[float], Optional[float]]:
     """
     Returns (baseline_balance, current_balance, realized_loss).
     Baseline is created on first run of the day and stored in logs/pnl_baseline_YYYY-MM-DD.json.
@@ -97,7 +130,9 @@ def ensure_daily_baseline_and_loss(ig, log_path: str) -> Tuple[Optional[float], 
     if not os.path.exists(p):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
-            json.dump({"baseline_balance_gbp": cur, "created_utc": _now_utc().isoformat()}, f)
+            json.dump(
+                {"baseline_balance_gbp": cur, "created_utc": _now_utc().isoformat()}, f
+            )
         baseline = cur
     else:
         try:
@@ -109,6 +144,7 @@ def ensure_daily_baseline_and_loss(ig, log_path: str) -> Tuple[Optional[float], 
     loss = max(0.0, baseline - cur)
     return baseline, cur, loss
 
+
 # ---------------- trading window ----------------
 def in_trading_window(cfg: dict, now_utc: datetime) -> Tuple[bool, Dict[str, Any]]:
     th = (cfg.get("risk_guards") or {}).get("trading_hours") or {}
@@ -116,7 +152,7 @@ def in_trading_window(cfg: dict, now_utc: datetime) -> Tuple[bool, Dict[str, Any
         return True, {"trading_hours_enabled": False}
     tzname = th.get("timezone", "Europe/London")
     start = th.get("start", "00:00")
-    end   = th.get("end", "23:59")
+    end = th.get("end", "23:59")
 
     try:
         tz = ZoneInfo(tzname)
@@ -127,15 +163,26 @@ def in_trading_window(cfg: dict, now_utc: datetime) -> Tuple[bool, Dict[str, Any
     local_date = local.date()
     s_hour, s_min = map(int, start.split(":"))
     e_hour, e_min = map(int, end.split(":"))
-    start_dt = datetime(local_date.year, local_date.month, local_date.day, s_hour, s_min, tzinfo=tz)
-    end_dt   = datetime(local_date.year, local_date.month, local_date.day, e_hour, e_min, tzinfo=tz)
+    start_dt = datetime(
+        local_date.year, local_date.month, local_date.day, s_hour, s_min, tzinfo=tz
+    )
+    end_dt = datetime(
+        local_date.year, local_date.month, local_date.day, e_hour, e_min, tzinfo=tz
+    )
 
-    ok = start_dt <= local <= end_dt if end_dt >= start_dt else (local >= start_dt or local <= end_dt)
+    ok = (
+        start_dt <= local <= end_dt
+        if end_dt >= start_dt
+        else (local >= start_dt or local <= end_dt)
+    )
     return ok, {
         "trading_hours_enabled": True,
-        "timezone": tzname, "start": start, "end": end,
-        "now_local": local.isoformat(timespec="seconds")
+        "timezone": tzname,
+        "start": start,
+        "end": end,
+        "now_local": local.isoformat(timespec="seconds"),
     }
+
 
 # ---------------- guard API ----------------
 @dataclass
@@ -144,13 +191,14 @@ class GuardResult:
     reason: str
     meta: Dict[str, Any]
 
+
 def guard_preflight(ig, cfg: dict, log_path: str, run_trade_count: int) -> GuardResult:
     """
     Cheap checks before we fetch markets or size orders.
     - max_trades_per_run (uses run_trade_count from caller)
     - max_concurrent_positions
     """
-    rg = (cfg.get("risk_guards") or {})
+    rg = cfg.get("risk_guards") or {}
     meta: Dict[str, Any] = {}
 
     if not rg.get("enabled", False):
@@ -179,7 +227,10 @@ def guard_preflight(ig, cfg: dict, log_path: str, run_trade_count: int) -> Guard
 
     return GuardResult(True, "RG_OK", meta)
 
-def guard_postsize(ig, cfg: dict, log_path: str, instrument_name: str, planned_eff_risk_gbp: float) -> GuardResult:
+
+def guard_postsize(
+    ig, cfg: dict, log_path: str, instrument_name: str, planned_eff_risk_gbp: float
+) -> GuardResult:
     """
     Checks that require the candidate trade details (size/risk) or instrument:
     - trading_hours window
@@ -188,8 +239,11 @@ def guard_postsize(ig, cfg: dict, log_path: str, instrument_name: str, planned_e
     - daily_risk_budget_gbp (today's committed + planned <= budget)
     - daily_loss_limit_gbp (uses balance baseline file + current balance)
     """
-    rg = (cfg.get("risk_guards") or {})
-    meta: Dict[str, Any] = {"instrument": instrument_name, "planned_eff_risk_gbp": planned_eff_risk_gbp}
+    rg = cfg.get("risk_guards") or {}
+    meta: Dict[str, Any] = {
+        "instrument": instrument_name,
+        "planned_eff_risk_gbp": planned_eff_risk_gbp,
+    }
 
     if not rg.get("enabled", False):
         return GuardResult(True, "RG_DISABLED", meta)
@@ -201,7 +255,7 @@ def guard_postsize(ig, cfg: dict, log_path: str, instrument_name: str, planned_e
         return GuardResult(False, "BLOCK_TRADING_WINDOW", meta)
 
     # B) Per-instrument caps
-    pi = (rg.get("per_instrument") or {})
+    pi = rg.get("per_instrument") or {}
     max_tpd = int(pi.get("max_trades_per_day", 0) or 0)
     if max_tpd:
         count_i = count_orders_today_instrument(log_path, instrument_name)

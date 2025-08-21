@@ -1,5 +1,6 @@
-﻿# credentials.py
+# credentials.py
 import os
+
 
 def load_credentials(file_path="ig_credentials.cfg"):
     if not os.path.exists(file_path):
@@ -20,6 +21,7 @@ def load_credentials(file_path="ig_credentials.cfg"):
 
 
 # --- add below your existing code, do NOT modify load_credentials above ---
+
 
 def ensure_openai_env(cfg_path="openai_credentials.cfg"):
     """

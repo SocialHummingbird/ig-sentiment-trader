@@ -18,15 +18,17 @@ try:
 except Exception as e:
     OpenAI = None
 
+
 # ---- Schema
 @dataclass
 class SentimentItem:
     topic: str
-    score: float        # -1..1 (negative..positive)
-    confidence: float   # 0..1
-    stance: str         # bullish | bearish | neutral | mixed
+    score: float  # -1..1 (negative..positive)
+    confidence: float  # 0..1
+    stance: str  # bullish | bearish | neutral | mixed
     reasons: str
     tags: List[str]
+
 
 def _client():
     if OpenAI is None:
@@ -36,6 +38,7 @@ def _client():
         raise RuntimeError("Please set OPENAI_API_KEY")
     return OpenAI(api_key=api_key)
 
+
 _SYSTEM = (
     "You are a cautious financial news analyst. "
     "Rate sentiment toward the given topic for short-term trading (intra-day to 1-2 days). "
@@ -43,6 +46,7 @@ _SYSTEM = (
     "stance (bullish|bearish|neutral|mixed), reasons (<=2 sentences), tags (array of 1-5 short tokens). "
     "If the text is irrelevant, output score=0, confidence<=0.3, stance='neutral'."
 )
+
 
 def score_text_llm(topic: str, text: str, model: str = "gpt-4o-mini") -> SentimentItem:
     client = _client()
@@ -58,8 +62,8 @@ def score_text_llm(topic: str, text: str, model: str = "gpt-4o-mini") -> Sentime
             temperature=0,
             response_format={"type": "json_object"},
             messages=[
-                {"role":"system","content":_SYSTEM},
-                {"role":"user","content":prompt},
+                {"role": "system", "content": _SYSTEM},
+                {"role": "user", "content": prompt},
             ],
         )
         content = resp.choices[0].message.content
@@ -76,16 +80,31 @@ def score_text_llm(topic: str, text: str, model: str = "gpt-4o-mini") -> Sentime
         return item
     except Exception as e:
         # Fallback neutral
-        return SentimentItem(topic=topic, score=0.0, confidence=0.0, stance="neutral",
-                             reasons=f"error: {type(e).__name__}", tags=["error"])
+        return SentimentItem(
+            topic=topic,
+            score=0.0,
+            confidence=0.0,
+            stance="neutral",
+            reasons=f"error: {type(e).__name__}",
+            tags=["error"],
+        )
 
-def score_texts_aggregate(topic: str, texts: List[str], model: str = "gpt-4o-mini") -> Dict[str, Any]:
+
+def score_texts_aggregate(
+    topic: str, texts: List[str], model: str = "gpt-4o-mini"
+) -> Dict[str, Any]:
     """Score many texts and return an aggregate dict."""
     items = [score_text_llm(topic, t, model=model) for t in texts if (t or "").strip()]
     if not items:
         return {
-            "topic": topic, "n_docs": 0, "score": 0.0, "confidence": 0.0, "stance": "neutral",
-            "reasons": "no documents", "tags": [], "items":[]
+            "topic": topic,
+            "n_docs": 0,
+            "score": 0.0,
+            "confidence": 0.0,
+            "stance": "neutral",
+            "reasons": "no documents",
+            "tags": [],
+            "items": [],
         }
     # simple average weighted by confidence
     wsum = sum(max(0.05, it.confidence) for it in items)
@@ -93,8 +112,10 @@ def score_texts_aggregate(topic: str, texts: List[str], model: str = "gpt-4o-min
     c_avg = sum(it.confidence for it in items) / len(items)
     # stance by score threshold
     stance = "neutral"
-    if s_avg >= 0.15: stance = "bullish"
-    if s_avg <= -0.15: stance = "bearish"
+    if s_avg >= 0.15:
+        stance = "bullish"
+    if s_avg <= -0.15:
+        stance = "bearish"
     agg = {
         "topic": topic,
         "n_docs": len(items),
@@ -104,13 +125,15 @@ def score_texts_aggregate(topic: str, texts: List[str], model: str = "gpt-4o-min
         "reasons": "; ".join(sorted(set(it.stance for it in items)))[:200],
         "tags": sorted(set(tag for it in items for tag in it.tags))[:8],
         "items": [asdict(it) for it in items],
-        "ts_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")+"Z",
+        "ts_utc": datetime.now(timezone.utc).isoformat(timespec="seconds") + "Z",
     }
     return agg
+
 
 def _load_text_from_file(path: str) -> str:
     with open(path, "r", encoding="utf-8") as f:
         return f.read()
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -121,15 +144,18 @@ def main():
     ap.add_argument("--json-out", help="write JSON result to this path")
     args = ap.parse_args()
 
-    text = args.text or ( _load_text_from_file(args.file) if args.file else None )
+    text = args.text or (_load_text_from_file(args.file) if args.file else None)
     if not text:
-        print("Provide --text or --file", file=sys.stderr); sys.exit(2)
+        print("Provide --text or --file", file=sys.stderr)
+        sys.exit(2)
 
     res = score_texts_aggregate(args.topic, [text], model=args.model)
-    out = json.dumps(res, ensure_ascii=False, separators=(",",":"))
+    out = json.dumps(res, ensure_ascii=False, separators=(",", ":"))
     print(out)
     if args.json_out:
-        with open(args.json_out, "w", encoding="utf-8") as f: f.write(out)
+        with open(args.json_out, "w", encoding="utf-8") as f:
+            f.write(out)
+
 
 if __name__ == "__main__":
     main()

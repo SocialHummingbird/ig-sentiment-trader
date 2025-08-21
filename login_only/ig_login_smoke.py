@@ -5,7 +5,11 @@ from ig_api import read_credentials, IGRest
 CFG = Path(__file__).resolve().parent / "ig_credentials.cfg"
 creds = read_credentials(str(CFG))
 acc_type = getattr(creds, "IG_ACC_TYPE", "DEMO")
-host = "https://live-api.ig.com" if str(acc_type).upper() == "LIVE" else "https://demo-api.ig.com"
+host = (
+    "https://live-api.ig.com"
+    if str(acc_type).upper() == "LIVE"
+    else "https://demo-api.ig.com"
+)
 print(f"Using ACC_TYPE={acc_type} -> Host={host}")
 
 try:

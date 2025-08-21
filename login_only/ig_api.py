@@ -146,7 +146,9 @@ class IGRest:
         r.raise_for_status()
         return r.json()
 
-    def prices(self, epic: str, resolution: str, max_points: int = 150) -> Dict[str, Any]:
+    def prices(
+        self, epic: str, resolution: str, max_points: int = 150
+    ) -> Dict[str, Any]:
         """
         GET /prices/{epic}/{resolution}/{max}?pageSize=...
         For IG, the common form is /prices/{epic}/{resolution}/{max}

@@ -2,6 +2,7 @@
 from ig_api import read_credentials, IGRest
 from datetime import datetime, timezone
 
+
 def main():
     creds = read_credentials("ig_credentials.cfg")
     with IGRest(creds) as ig:
@@ -11,7 +12,13 @@ def main():
         epic = "IX.D.FTSE.CFD.IP"
         md = ig.markets_by_epic(epic)
         instr = md.get("instrument", {})
-        print("Instrument:", instr.get("name"), "| contractSize:", instr.get("contractSize"))
+        print(
+            "Instrument:",
+            instr.get("name"),
+            "| contractSize:",
+            instr.get("contractSize"),
+        )
+
 
 if __name__ == "__main__":
     main()

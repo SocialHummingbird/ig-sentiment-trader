@@ -3,6 +3,7 @@ from trading_ig import IGService
 from requests import HTTPError
 from credentials import load_credentials
 
+
 def normalize_accounts(info):
     """
     Make a list of account dicts regardless of what trading_ig returns
@@ -28,13 +29,14 @@ def normalize_accounts(info):
     # last resort: wrap as single item
     return [info]
 
+
 def main():
     c = load_credentials("ig_credentials.cfg")
     ig = IGService(
         c["IG_IDENTIFIER"],
         c["IG_PASSWORD"],
         c["IG_API_KEY"],
-        acc_type=c["IG_ACC_TYPE"]  # DEMO or LIVE
+        acc_type=c["IG_ACC_TYPE"],  # DEMO or LIVE
     )
 
     # --- login ---
@@ -57,7 +59,11 @@ def main():
             if isinstance(a, dict):
                 aid = a.get("accountId") or a.get("id")
                 atp = a.get("accountType") or a.get("type")
-                cur = a.get("currency") or a.get("currencyIsoCode") or a.get("currencyCode")
+                cur = (
+                    a.get("currency")
+                    or a.get("currencyIsoCode")
+                    or a.get("currencyCode")
+                )
                 pref = a.get("preferred")
                 print(f"  - {aid} | {atp} | {cur} | preferred={pref}")
             else:
@@ -73,6 +79,7 @@ def main():
         print("LOGOUT OK")
     except Exception as e:
         print("Logout failed:", e)
+
 
 if __name__ == "__main__":
     main()

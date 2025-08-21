@@ -1,4 +1,4 @@
-﻿from openai import OpenAI
+from openai import OpenAI
 import os
 
 client = OpenAI()  # uses OPENAI_API_KEY from env
@@ -8,9 +8,9 @@ resp = client.chat.completions.create(
     model="gpt-4o-mini",
     temperature=0,
     messages=[
-        {"role":"system","content":"You are a precise market sentiment rater."},
-        {"role":"user","content":prompt}
-    ]
+        {"role": "system", "content": "You are a precise market sentiment rater."},
+        {"role": "user", "content": prompt},
+    ],
 )
 
 print(resp.choices[0].message.content)

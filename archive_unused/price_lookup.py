@@ -13,7 +13,9 @@ from credentials import load_credentials
 
 def login_library() -> IGService:
     c = load_credentials("ig_credentials.cfg")
-    ig = IGService(c["IG_IDENTIFIER"], c["IG_PASSWORD"], c["IG_API_KEY"], acc_type=c["IG_ACC_TYPE"])
+    ig = IGService(
+        c["IG_IDENTIFIER"], c["IG_PASSWORD"], c["IG_API_KEY"], acc_type=c["IG_ACC_TYPE"]
+    )
     ig.create_session()
     return ig
 
@@ -26,11 +28,27 @@ def library_search(ig: IGService, term: str) -> List[Dict[str, Any]]:
 def rest_search(term: str) -> List[Dict[str, Any]]:
     """Raw REST fallback: GET /markets?searchTerm=... (adds IG-ACCOUNT-ID)."""
     c = load_credentials("ig_credentials.cfg")
-    base = "https://demo-api.ig.com/gateway/deal" if c["IG_ACC_TYPE"].upper() == "DEMO" else "https://api.ig.com/gateway/deal"
+    base = (
+        "https://demo-api.ig.com/gateway/deal"
+        if c["IG_ACC_TYPE"].upper() == "DEMO"
+        else "https://api.ig.com/gateway/deal"
+    )
 
     # login v2
-    h = {"X-IG-API-KEY": c["IG_API_KEY"], "Content-Type": "application/json", "Accept": "application/json", "Version": "2"}
-    r = requests.post(f"{base}/session", headers=h, data=json.dumps({"identifier": c["IG_IDENTIFIER"], "password": c["IG_PASSWORD"]}), timeout=30)
+    h = {
+        "X-IG-API-KEY": c["IG_API_KEY"],
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Version": "2",
+    }
+    r = requests.post(
+        f"{base}/session",
+        headers=h,
+        data=json.dumps(
+            {"identifier": c["IG_IDENTIFIER"], "password": c["IG_PASSWORD"]}
+        ),
+        timeout=30,
+    )
     r.raise_for_status()
     sess = r.json()
     cst = r.headers["CST"]
@@ -46,7 +64,9 @@ def rest_search(term: str) -> List[Dict[str, Any]]:
         "Accept": "application/json",
         "Version": "1",
     }
-    p = requests.get(f"{base}/markets", headers=h2, params={"searchTerm": term}, timeout=30)
+    p = requests.get(
+        f"{base}/markets", headers=h2, params={"searchTerm": term}, timeout=30
+    )
     p.raise_for_status()
     return p.json().get("markets", [])
 
@@ -75,7 +95,11 @@ def main():
     ap = argparse.ArgumentParser(description="IG symbol/EPIC lookup")
     ap.add_argument("--search", help="search term (e.g. 'Apple', 'Vodafone')")
     ap.add_argument("--epic", help="exact EPIC to fetch")
-    ap.add_argument("--instrument", default="ALL", help="filter instrument type: CFD, SHARES, FX, INDEX, ALL (default ALL)")
+    ap.add_argument(
+        "--instrument",
+        default="ALL",
+        help="filter instrument type: CFD, SHARES, FX, INDEX, ALL (default ALL)",
+    )
     args = ap.parse_args()
 
     if not args.search and not args.epic:

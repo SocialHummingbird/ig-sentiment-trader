@@ -4,14 +4,17 @@ Confirm an IG OTC order by dealReference (REST) with retries.
 Usage:
   python rest_confirm.py --ref Q9MQALMSAMNT28R
 """
+
 import argparse
 import time
 import requests
 from rest_prices import rest_login  # reuse single-login helper
 
+
 def get_confirm(base: str, h: dict, deal_ref: str, version: str) -> requests.Response:
     hdr = {**h, "Accept": "application/json", "Version": version}
     return requests.get(f"{base}/confirms/{deal_ref}", headers=hdr, timeout=30)
+
 
 def confirm_with_retry(base: str, h: dict, deal_ref: str, attempts: int = 6):
     """
@@ -36,9 +39,12 @@ def confirm_with_retry(base: str, h: dict, deal_ref: str, attempts: int = 6):
     r.raise_for_status()
     return r.json()
 
+
 def main():
     ap = argparse.ArgumentParser(description="Confirm an IG deal by dealReference")
-    ap.add_argument("--ref", required=True, help="dealReference returned by order placement")
+    ap.add_argument(
+        "--ref", required=True, help="dealReference returned by order placement"
+    )
     args = ap.parse_args()
 
     base, h = rest_login()
@@ -48,10 +54,17 @@ def main():
     except requests.HTTPError as e:
         r = e.response
         body = r.text if r is not None else str(e)
-        print(f"[CONFIRM ERROR] {getattr(r,'status_code', '??')} {getattr(r,'url','')}\n{body}")
-        print("\nTip: use 'python rest_positions.py --list' to verify the position and get the dealId.")
+        print(
+            f"[CONFIRM ERROR] {getattr(r,'status_code', '??')} {getattr(r,'url','')}\n{body}"
+        )
+        print(
+            "\nTip: use 'python rest_positions.py --list' to verify the position and get the dealId."
+        )
     except Exception as e:
-        print(f"[CONFIRM ERROR] {e}\nTip: use 'python rest_positions.py --list' to verify the position and get the dealId.")
+        print(
+            f"[CONFIRM ERROR] {e}\nTip: use 'python rest_positions.py --list' to verify the position and get the dealId."
+        )
+
 
 if __name__ == "__main__":
     main()

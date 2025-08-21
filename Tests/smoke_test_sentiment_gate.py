@@ -6,6 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 SEARCH_ROOTS = [HERE.parents[1], HERE.parents[2]]  # repo root guesses
 
+
 def add_path_for(filename: str) -> Path:
     """Find a file anywhere under SEARCH_ROOTS and add its parent to sys.path."""
     for root in SEARCH_ROOTS:
@@ -15,17 +16,24 @@ def add_path_for(filename: str) -> Path:
         if hits:
             sys.path.insert(0, str(hits[0].parent))
             return hits[0]
-    raise ImportError(f"Could not find {filename} under: " + ", ".join(str(r) for r in SEARCH_ROOTS if r))
+    raise ImportError(
+        f"Could not find {filename} under: "
+        + ", ".join(str(r) for r in SEARCH_ROOTS if r)
+    )
+
 
 # Ensure modules are importable
-cred_py   = add_path_for("credentials.py")
-sent_py   = add_path_for("sentiment_client.py")
+cred_py = add_path_for("credentials.py")
+sent_py = add_path_for("sentiment_client.py")
 
 # Load OpenAI creds (auto-find the cfg)
-from credentials import ensure_openai_env   # noqa: E402
+from credentials import ensure_openai_env  # noqa: E402
+
 cfg_hits = list(cred_py.parent.rglob("openai_credentials.cfg"))
 if not cfg_hits:
-    raise FileNotFoundError("openai_credentials.cfg not found anywhere under project tree.")
+    raise FileNotFoundError(
+        "openai_credentials.cfg not found anywhere under project tree."
+    )
 ensure_openai_env(str(cfg_hits[0]))
 
 # Import the scorer
@@ -50,12 +58,18 @@ rc = 0
 for name, close, sma20, rsi14 in cases:
     print(f"\n{name}")
     sent = get_sentiment_for_price_action(
-        model=model, instrument_name=name,
-        close=close, sma20=sma20, rsi14=rsi14, timeout_s=timeout
+        model=model,
+        instrument_name=name,
+        close=close,
+        sma20=sma20,
+        rsi14=rsi14,
+        timeout_s=timeout,
     )
     print("sentiment:", sent)
     if not sent:
-        print("RESULT: UNAVAILABLE (treat as BLOCK)"); rc = max(rc, 1); continue
+        print("RESULT: UNAVAILABLE (treat as BLOCK)")
+        rc = max(rc, 1)
+        continue
     score = float(sent.get("score", 0.0))
     if score >= thr:
         print(f"RESULT: PASS (score {score:.2f} ≥ thr {thr:.2f})")

@@ -4,11 +4,13 @@ import math
 from typing import Optional
 import pandas as pd
 
+
 def _mid(a: Optional[float], b: Optional[float], c: Optional[float]) -> Optional[float]:
     """Prefer (bid+ask)/2, fall back to lastTraded."""
     if a is not None and b is not None:
         return (a + b) / 2.0
     return c
+
 
 def _norm_df(df: pd.DataFrame) -> pd.DataFrame:
     """
@@ -63,6 +65,7 @@ def _norm_df(df: pd.DataFrame) -> pd.DataFrame:
     out.columns = ["open", "high", "low", "close", "volume"]
     return out.dropna(subset=["open", "high", "low", "close"])
 
+
 def _norm_any(res) -> pd.DataFrame:
     """Accept whatever trading-ig returns and normalize to a candles DataFrame."""
     if isinstance(res, dict):
@@ -79,39 +82,59 @@ def _norm_any(res) -> pd.DataFrame:
         return _norm_df(res)
     return _norm_df(pd.DataFrame(res))
 
-def get_candles(ig, epic: str, resolution: str = "MINUTE", num_points: int = 200) -> pd.DataFrame:
+
+def get_candles(
+    ig, epic: str, resolution: str = "MINUTE", num_points: int = 200
+) -> pd.DataFrame:
     """
     Fetch recent candles via the library and return a DataFrame indexed by UTC time
     with columns: open, high, low, close, volume.
     """
     if hasattr(ig, "fetch_historical_prices_by_epic_and_num_points"):
-        res = ig.fetch_historical_prices_by_epic_and_num_points(epic, resolution, num_points)
+        res = ig.fetch_historical_prices_by_epic_and_num_points(
+            epic, resolution, num_points
+        )
     elif hasattr(ig, "fetch_historical_prices_by_epic"):
         try:
-            res = ig.fetch_historical_prices_by_epic(epic, resolution, numpoints=num_points)
+            res = ig.fetch_historical_prices_by_epic(
+                epic, resolution, numpoints=num_points
+            )
         except TypeError:
             res = ig.fetch_historical_prices_by_epic(epic, resolution, num_points)
     else:
         res = ig.fetch_prices(epic, resolution, numpoints=num_points)
     return _norm_any(res)
 
+
 # ---- indicators ----
 def sma(series: pd.Series, window: int) -> pd.Series:
     return series.rolling(window, min_periods=window).mean()
 
+
 def ema(series: pd.Series, span: int) -> pd.Series:
     return series.ewm(span=span, adjust=False, min_periods=span).mean()
 
+
 def rsi(series: pd.Series, period: int = 14) -> pd.Series:
     delta = series.diff()
-    up = delta.clip(lower=0).ewm(alpha=1/period, adjust=False, min_periods=period).mean()
-    down = (-delta.clip(upper=0)).ewm(alpha=1/period, adjust=False, min_periods=period).mean()
+    up = (
+        delta.clip(lower=0)
+        .ewm(alpha=1 / period, adjust=False, min_periods=period)
+        .mean()
+    )
+    down = (
+        (-delta.clip(upper=0))
+        .ewm(alpha=1 / period, adjust=False, min_periods=period)
+        .mean()
+    )
     rs = up / down
     return 100 - (100 / (1 + rs))
+
 
 # ---- smart fallback over multiple resolutions (library path) ----
 class CandleFetchError(Exception):
     pass
+
 
 def get_candles_smart(ig, epic: str, preferred: str = "MINUTE", num_points: int = 200):
     """
@@ -130,9 +153,11 @@ def get_candles_smart(ig, epic: str, preferred: str = "MINUTE", num_points: int 
             continue
     raise CandleFetchError(f"Could not fetch candles for {epic} with any of {tried}")
 
+
 # --- raw REST fallback for candles (bypasses trading-ig/pandas freq mapping)
 import json, requests
 from credentials import load_credentials
+
 
 def get_candles_rest(epic: str, resolution: str = "DAY", num_points: int = 60):
     """
@@ -160,11 +185,17 @@ def get_candles_rest(epic: str, resolution: str = "DAY", num_points: int = 60):
     r = requests.post(
         f"{base}/session",
         headers=h,
-        data=json.dumps({"identifier": c["IG_IDENTIFIER"], "password": c["IG_PASSWORD"]}),
+        data=json.dumps(
+            {"identifier": c["IG_IDENTIFIER"], "password": c["IG_PASSWORD"]}
+        ),
         timeout=30,
     )
     r.raise_for_status()
-    sess = r.json() if r.headers.get("Content-Type", "").startswith("application/json") else {}
+    sess = (
+        r.json()
+        if r.headers.get("Content-Type", "").startswith("application/json")
+        else {}
+    )
     cst = r.headers["CST"]
     xst = r.headers["X-SECURITY-TOKEN"]
     acct_id = (sess.get("currentAccountId") or sess.get("accountId") or "").strip()
@@ -174,7 +205,7 @@ def get_candles_rest(epic: str, resolution: str = "DAY", num_points: int = 60):
         "X-IG-API-KEY": c["IG_API_KEY"],
         "CST": cst,
         "X-SECURITY-TOKEN": xst,
-        "IG-ACCOUNT-ID": acct_id,   # <<< important for some endpoints
+        "IG-ACCOUNT-ID": acct_id,  # <<< important for some endpoints
         "Accept": "application/json",
         "Version": "3",
     }

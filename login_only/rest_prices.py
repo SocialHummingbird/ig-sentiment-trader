@@ -16,6 +16,7 @@ Usage:
   # Or with explicit date range (UTC ISO8601)
   python rest_prices.py --epic IX.D.FTSE.CFD.IP --resolution DAY --from-utc 2025-05-01T00:00:00Z --to-utc 2025-08-12T00:00:00Z
 """
+
 import argparse
 import json
 from typing import Dict, Any, List, Tuple, Optional
@@ -29,16 +30,23 @@ from credentials import load_credentials
 # ---------- REST session helpers ----------
 def rest_login() -> Tuple[str, Dict[str, str]]:
     c = load_credentials("ig_credentials.cfg")
-    base = "https://demo-api.ig.com/gateway/deal" if c["IG_ACC_TYPE"].upper() == "DEMO" else "https://api.ig.com/gateway/deal"
+    base = (
+        "https://demo-api.ig.com/gateway/deal"
+        if c["IG_ACC_TYPE"].upper() == "DEMO"
+        else "https://api.ig.com/gateway/deal"
+    )
     h = {
         "X-IG-API-KEY": c["IG_API_KEY"],
         "Content-Type": "application/json",
         "Accept": "application/json",
         "Version": "2",
     }
-    r = requests.post(f"{base}/session", headers=h,
-                      json={"identifier": c["IG_IDENTIFIER"], "password": c["IG_PASSWORD"]},
-                      timeout=30)
+    r = requests.post(
+        f"{base}/session",
+        headers=h,
+        json={"identifier": c["IG_IDENTIFIER"], "password": c["IG_PASSWORD"]},
+        timeout=30,
+    )
     try:
         r.raise_for_status()
     except requests.HTTPError as e:
@@ -59,7 +67,9 @@ def rest_login() -> Tuple[str, Dict[str, str]]:
 
 def rest_search(base: str, h: Dict[str, str], term: str) -> List[Dict[str, Any]]:
     h2 = {**h, "Accept": "application/json", "Version": "1"}
-    r = requests.get(f"{base}/markets", headers=h2, params={"searchTerm": term}, timeout=30)
+    r = requests.get(
+        f"{base}/markets", headers=h2, params={"searchTerm": term}, timeout=30
+    )
     r.raise_for_status()
     return r.json().get("markets", []) or []
 
@@ -117,7 +127,12 @@ def promote_to_cfd_epics(epic: str) -> List[str]:
         p2[0] = "IX"
         candidates.add(".".join(p2))
     candidates.add(epic.replace(".CASH.", ".CFD."))
-    candidates.add(epic.replace(".CASH.", ".CFD.").replace("UA.D.", "IX.D.").replace("KA.D.", "IX.D.").replace("UD.D.", "IX.D."))
+    candidates.add(
+        epic.replace(".CASH.", ".CFD.")
+        .replace("UA.D.", "IX.D.")
+        .replace("KA.D.", "IX.D.")
+        .replace("UD.D.", "IX.D.")
+    )
     return [c for c in candidates if c and c != epic]
 
 
@@ -133,7 +148,9 @@ def probe_prices_ok(base: str, h: Dict[str, str], epic: str) -> bool:
         return False
 
 
-def prefer_cfd_or_promote(base: str, h: Dict[str, str], rows: List[Dict[str, Any]]) -> Tuple[str, str]:
+def prefer_cfd_or_promote(
+    base: str, h: Dict[str, str], rows: List[Dict[str, Any]]
+) -> Tuple[str, str]:
     for m in rows:
         e = m.get("epic") or ""
         if ".CFD." in e or ".IF" in e or ".FX" in e or ".MT." in e or ".CS." in e:
@@ -169,7 +186,9 @@ def to_frame(prices_payload: Dict[str, Any]) -> pd.DataFrame:
 
     rows = []
     for p in raw:
-        t = p.get("snapshotTimeUTC") or p.get("snapshotTime")  # fall back if UTC not provided
+        t = p.get("snapshotTimeUTC") or p.get(
+            "snapshotTime"
+        )  # fall back if UTC not provided
         op = p.get("openPrice", {}) or {}
         hp = p.get("highPrice", {}) or {}
         lp = p.get("lowPrice", {}) or {}
@@ -177,9 +196,9 @@ def to_frame(prices_payload: Dict[str, Any]) -> pd.DataFrame:
 
         row = {
             "time": t,
-            "open":  _mid(op.get("bid"), op.get("ask"), op.get("lastTraded")),
-            "high":  _mid(hp.get("bid"), hp.get("ask"), hp.get("lastTraded")),
-            "low":   _mid(lp.get("bid"), lp.get("ask"), lp.get("lastTraded")),
+            "open": _mid(op.get("bid"), op.get("ask"), op.get("lastTraded")),
+            "high": _mid(hp.get("bid"), hp.get("ask"), hp.get("lastTraded")),
+            "low": _mid(lp.get("bid"), lp.get("ask"), lp.get("lastTraded")),
             "close": _mid(cp.get("bid"), cp.get("ask"), cp.get("lastTraded")),
             "volume": p.get("lastTradedVolume"),
         }
@@ -197,7 +216,8 @@ def to_frame(prices_payload: Dict[str, Any]) -> pd.DataFrame:
 # ---------- CLI ----------
 def print_search(rows: List[Dict[str, Any]]):
     if not rows:
-        print("No matches."); return
+        print("No matches.")
+        return
     for m in rows:
         inst = m.get("instrument") or {}
         name = m.get("instrumentName") or inst.get("name")
@@ -209,19 +229,40 @@ def print_search(rows: List[Dict[str, Any]]):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="IG REST search & candles (single login, CFD promotion, date-range)")
+    ap = argparse.ArgumentParser(
+        description="IG REST search & candles (single login, CFD promotion, date-range)"
+    )
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--search", help="Search term (e.g., 'US 500', 'Germany 40', 'EUR/USD')")
+    g.add_argument(
+        "--search", help="Search term (e.g., 'US 500', 'Germany 40', 'EUR/USD')"
+    )
     g.add_argument("--epic", help="Exact EPIC to fetch prices")
     g.add_argument("--auto", help="Search term then auto-pick preferred EPIC and fetch")
 
-    ap.add_argument("--instrument", default="CFD", help="Preference hint: CFD | SHARES | ALL (default CFD)")
-    ap.add_argument("--resolution", default="DAY",
-                    help="MINUTE, MINUTE_5, MINUTE_15, HOUR, DAY, WEEK, MONTH (default DAY)")
-    ap.add_argument("--max", type=int, default=300, help="Number of candles to fetch (default 300)")
-    ap.add_argument("--from-utc", dest="from_utc", help="ISO8601 UTC start (e.g., 2025-06-01T00:00:00Z)")
-    ap.add_argument("--to-utc", dest="to_utc", help="ISO8601 UTC end (e.g., 2025-08-12T00:00:00Z)")
-    ap.add_argument("--show", type=int, default=10, help="Print last N rows (default 10)")
+    ap.add_argument(
+        "--instrument",
+        default="CFD",
+        help="Preference hint: CFD | SHARES | ALL (default CFD)",
+    )
+    ap.add_argument(
+        "--resolution",
+        default="DAY",
+        help="MINUTE, MINUTE_5, MINUTE_15, HOUR, DAY, WEEK, MONTH (default DAY)",
+    )
+    ap.add_argument(
+        "--max", type=int, default=300, help="Number of candles to fetch (default 300)"
+    )
+    ap.add_argument(
+        "--from-utc",
+        dest="from_utc",
+        help="ISO8601 UTC start (e.g., 2025-06-01T00:00:00Z)",
+    )
+    ap.add_argument(
+        "--to-utc", dest="to_utc", help="ISO8601 UTC end (e.g., 2025-08-12T00:00:00Z)"
+    )
+    ap.add_argument(
+        "--show", type=int, default=10, help="Print last N rows (default 10)"
+    )
 
     args = ap.parse_args()
     base, h = rest_login()
@@ -234,19 +275,25 @@ def main():
     if args.auto:
         rows = rest_search(base, h, args.auto)
         if not rows:
-            print("No matches."); return
+            print("No matches.")
+            return
         epic, note = prefer_cfd_or_promote(base, h, rows)
         print(f"[AUTO] EPIC selected: {epic} ({note})")
-        payload = rest_prices(base, h, epic, args.resolution, args.max, args.from_utc, args.to_utc)
+        payload = rest_prices(
+            base, h, epic, args.resolution, args.max, args.from_utc, args.to_utc
+        )
     else:
-        payload = rest_prices(base, h, args.epic, args.resolution, args.max, args.from_utc, args.to_utc)
+        payload = rest_prices(
+            base, h, args.epic, args.resolution, args.max, args.from_utc, args.to_utc
+        )
 
     df = to_frame(payload)
     if df.empty:
-        print("No candles returned."); return
+        print("No candles returned.")
+        return
 
     print(f"Candles: {len(df)} | res={args.resolution}")
-    print(df.tail(args.show).to_string(float_format=lambda x: f'{x:.5f}'))
+    print(df.tail(args.show).to_string(float_format=lambda x: f"{x:.5f}"))
 
 
 if __name__ == "__main__":

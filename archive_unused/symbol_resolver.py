@@ -3,8 +3,9 @@ import json, os
 from typing import Dict, List, Any
 from trading_ig import IGService
 
-CACHE_FILE   = "symbols_cache.json"
+CACHE_FILE = "symbols_cache.json"
 ALIASES_FILE = "aliases.json"
+
 
 def _load_json(path: str) -> Any:
     if os.path.exists(path):
@@ -12,9 +13,11 @@ def _load_json(path: str) -> Any:
             return json.load(f)
     return {}
 
+
 def _save_json(path: str, data: Any) -> None:
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
+
 
 def _candidates(sym: str, aliases: Dict[str, List[str]]) -> List[str]:
     s = sym.strip().upper()
@@ -25,8 +28,10 @@ def _candidates(sym: str, aliases: Dict[str, List[str]]) -> List[str]:
     seen, out = set(), []
     for x in cands:
         if x not in seen:
-            seen.add(x); out.append(x)
+            seen.add(x)
+            out.append(x)
     return out
+
 
 def _to_items(res) -> List[dict]:
     """
@@ -48,6 +53,7 @@ def _to_items(res) -> List[dict]:
             return []
     return []
 
+
 def _pick_best(items: List[dict], prefer_type: str):
     if not items:
         return None
@@ -57,14 +63,17 @@ def _pick_best(items: List[dict], prefer_type: str):
             return it
     # Prefer CASH epics (common for all-sessions shares)
     for it in items:
-        e = (it.get("epic") or "")
+        e = it.get("epic") or ""
         if ".CASH." in e:
             return it
     # Fallback: first
     return items[0]
 
-def resolve_symbols(ig: IGService, symbols: List[str], prefer_type: str = "SHARES") -> Dict[str, str]:
-    cache   = _load_json(CACHE_FILE) or {}
+
+def resolve_symbols(
+    ig: IGService, symbols: List[str], prefer_type: str = "SHARES"
+) -> Dict[str, str]:
+    cache = _load_json(CACHE_FILE) or {}
     aliases = _load_json(ALIASES_FILE) or {}
     out: Dict[str, str] = {}
 
@@ -82,7 +91,7 @@ def resolve_symbols(ig: IGService, symbols: List[str], prefer_type: str = "SHARE
                 print(f"[WARN] search error for {q}: {e}")
                 continue
             items = _to_items(res)
-            pick  = _pick_best(items, prefer_type)
+            pick = _pick_best(items, prefer_type)
             if pick:
                 epic = pick.get("epic")
                 # Optional: print what we matched
@@ -93,7 +102,7 @@ def resolve_symbols(ig: IGService, symbols: List[str], prefer_type: str = "SHARE
 
         if epic:
             cache[key] = epic
-            out[key]  = epic
+            out[key] = epic
         else:
             print(f"[WARN] No IG instrument found for {key}")
 

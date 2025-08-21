@@ -3,8 +3,10 @@ import os, json, requests, traceback
 
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 
+
 def _env_key() -> str | None:
     return os.environ.get("OPENAI_API_KEY")
+
 
 def get_sentiment_for_price_action(
     model: str,
@@ -28,7 +30,7 @@ def get_sentiment_for_price_action(
         "instrument": instrument_name,
         "close": close,
         "sma20": sma20,
-        "rsi14": rsi14
+        "rsi14": rsi14,
     }
     sys_prompt = (
         "You are a trading assistant. Given the indicators, rate short-term bias.\n"
@@ -49,7 +51,7 @@ def get_sentiment_for_price_action(
             {"role": "user", "content": user_msg},
         ],
         "temperature": 0.2,
-        "response_format": {"type": "json_object"}
+        "response_format": {"type": "json_object"},
     }
 
     try:

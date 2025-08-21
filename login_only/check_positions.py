@@ -24,9 +24,12 @@ def fmt_num(x: Any, dps: int = 2) -> str:
     except Exception:
         return "-"
 
+
 def main():
     ap = argparse.ArgumentParser(description="Show IG open positions.")
-    ap.add_argument("--raw", action="store_true", help="Print raw JSON instead of a table.")
+    ap.add_argument(
+        "--raw", action="store_true", help="Print raw JSON instead of a table."
+    )
     args = ap.parse_args()
 
     creds = read_credentials(str(Path(ROOT, "login_only", "ig_credentials.cfg")))
@@ -49,37 +52,39 @@ def main():
     for item in positions:
         pos = item.get("position", {})
         mkt = item.get("market", {})
-        name   = mkt.get("instrumentName") or pos.get("instrumentName") or "-"
-        epic   = mkt.get("epic") or "-"
-        dirn   = pos.get("direction") or "-"
-        size   = pos.get("size") or pos.get("dealSize") or "-"
-        entry  = pos.get("level") or pos.get("openLevel") or "-"
-        stop   = pos.get("stopLevel") or "-"
-        limit  = pos.get("limitLevel") or "-"
-        bid    = mkt.get("bid")
-        offer  = mkt.get("offer")
-        mid    = None
+        name = mkt.get("instrumentName") or pos.get("instrumentName") or "-"
+        epic = mkt.get("epic") or "-"
+        dirn = pos.get("direction") or "-"
+        size = pos.get("size") or pos.get("dealSize") or "-"
+        entry = pos.get("level") or pos.get("openLevel") or "-"
+        stop = pos.get("stopLevel") or "-"
+        limit = pos.get("limitLevel") or "-"
+        bid = mkt.get("bid")
+        offer = mkt.get("offer")
+        mid = None
         try:
             if bid is not None and offer is not None:
                 mid = (float(bid) + float(offer)) / 2.0
         except Exception:
             mid = None
 
-        rows.append([
-            str(name),
-            str(epic),
-            str(dirn),
-            fmt_num(size, 2),
-            fmt_num(entry, 2),
-            fmt_num(stop, 2),
-            fmt_num(limit, 2),
-            fmt_num(mid, 2) if mid is not None else "-"
-        ])
+        rows.append(
+            [
+                str(name),
+                str(epic),
+                str(dirn),
+                fmt_num(size, 2),
+                fmt_num(entry, 2),
+                fmt_num(stop, 2),
+                fmt_num(limit, 2),
+                fmt_num(mid, 2) if mid is not None else "-",
+            ]
+        )
         total_count += 1
 
     # Print fixed-width table
     headers = ["Instrument", "Epic", "Dir", "Size", "Entry", "Stop", "Limit", "Mid"]
-    widths  = [24, 18, 4, 6, 10, 10, 10, 10]
+    widths = [24, 18, 4, 6, 10, 10, 10, 10]
 
     def line(cols: List[str]) -> str:
         return " | ".join(c[:w].ljust(w) for c, w in zip(cols, widths))

@@ -7,6 +7,7 @@ import pytest
 HERE = Path(__file__).resolve()
 SEARCH_ROOTS = [HERE.parents[1], HERE.parents[2]]
 
+
 def add_path_for(filename: str) -> Path:
     for root in SEARCH_ROOTS:
         if not root or not root.exists():
@@ -17,11 +18,12 @@ def add_path_for(filename: str) -> Path:
             return hits[0]
     pytest.skip(f"{filename} not found in project", allow_module_level=True)
 
+
 cred_py = add_path_for("credentials.py")
 sent_py = add_path_for("sentiment_client.py")
 
-from credentials import ensure_openai_env                          # noqa: E402
-from sentiment_client import get_sentiment_for_price_action         # noqa: E402
+from credentials import ensure_openai_env  # noqa: E402
+from sentiment_client import get_sentiment_for_price_action  # noqa: E402
 
 # Find and load OpenAI creds
 hits = list(cred_py.parent.rglob("openai_credentials.cfg"))
@@ -35,6 +37,7 @@ if not hits_cfg:
     pytest.skip("bot_config.json not found", allow_module_level=True)
 BOT_CFG = hits_cfg[0]
 
+
 @pytest.mark.skipif(not os.getenv("OPENAI_API_KEY"), reason="OPENAI_API_KEY not set")
 def test_sentiment_gate_threshold():
     cfg = json.loads(BOT_CFG.read_text(encoding="utf-8"))
@@ -46,7 +49,9 @@ def test_sentiment_gate_threshold():
     sent = get_sentiment_for_price_action(
         model=model,
         instrument_name="US 500 £1",
-        close=5500.0, sma20=5490.0, rsi14=58.0,
+        close=5500.0,
+        sma20=5490.0,
+        rsi14=58.0,
         timeout_s=timeout,
     )
     assert sent is not None, "Sentiment call failed/None"
