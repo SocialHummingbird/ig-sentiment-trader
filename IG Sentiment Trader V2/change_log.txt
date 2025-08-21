@@ -254,11 +254,6 @@ tests/test_confirm_enrich.py :: create — validates fills logging and --no-enri
 - Stop ignoring `IG Sentiment Trader V2/` in `.gitignore` so project sources (incl. `run_once/risk.py`) are tracked again.
 2025-08-21 [Changed] — src/app/run_once/risk.py :: update — Align with canonical trade_log.csv: count actionable trades only (final_decision ∈ {BUY,SELL}); accept both 'dry' and legacy 'dry_run'; corrected docs; more robust timestamp parsing.
 2025-08-21 SSE
-- Fix: risk.py now reads canonical trade_log.csv (11 cols) and treats legacy 'dry_run' as 'dry'.
-- Added helper _row_is_dry() and updated counting/cooldown logic.
-- Verified trade_log.csv + trades_fills.csv headers on disk; normalized fills header.
-- Next: sweep for 'dry_run' and 'trades.csv' in runtime code; update tests as needed.
-2025-08-21 SSE
 - risk.py corrected to read canonical trade_log.csv (11 columns).
 - Added _row_is_dry() for backward compatibility with legacy 'dry_run'.
 - Migration scripts verified headers for trades and fills.
@@ -267,3 +262,26 @@ tests/test_confirm_enrich.py :: create — validates fills logging and --no-enri
 ## [Unreleased]
 ### Changed
 - Stop ignoring `IG Sentiment Trader V2/` in `.gitignore` so project sources (incl. `run_once/risk.py`) are tracked again.
+2025-08-21 [Changed] — src/app/run_once/risk.py :: update — Align with canonical data/logs/trade_log.csv; count actionable trades only (final_decision ∈ {BUY, SELL}); accept both 'dry' and legacy 'dry_run'; corrected docs; more robust timestamp parsing.
+- Added helper _row_is_dry() for backward compatibility with 'dry_run'.
+- Updated counting/cooldown logic; respects include_dry_run_in_counts.
+- Verified trade_log.csv and trades_fills.csv headers; normalized fills header.
+- Risk unit tests all green (13/13).
+
+2025-08-21 [Changed] — src/app/** :: refactor — Remove legacy 'dry_run' and 'trades.csv' references; standardize on canonical trade_log.csv across runtime.
+- Kept backward-compat read via _row_is_dry() where appropriate.
+- Updated comments/docs to reflect canonical naming.
+
+2025-08-21 [Changed] — .gitignore, IG Sentiment Trader V2/.gitignore :: update — Stop ignoring project directory so sources are tracked; add ignores for backups/ and temp dumps; keep credentials/, data/, reports/ ignored.
+
+2025-08-21 [Verified] — tests/* :: pass — Full pytest suite green after migration (run_once, risk, health, backtest, scheduler, CLI).
+  
+## [Unreleased]
+- (no pending items for this date)
+[2025-08-21] housekeeping: consolidate .gitignore at repo root, drop nested rules, untrack local-only dirs (backups, reports, credentials, data); add .gitattributes for consistent LF/CRLF handling
+2025-08-21 [Housekeeping] — ignore + secrets cleanup
+- .gitignore (root): add login_only/, logs/, and patterns *.bak* *.tmp *.log.
+- Move local-only configs/creds to credentials/ (ignored): bot_config.json, ig_credentials.cfg, openai_credentials.cfg.
+- Remove stale backup file: src/app/run_once/risk.py.bak.
+- Legacy login_only/logs removed; login_only/ ignored going forward.
+- Note: data/ is ignored at any depth by design; add '!**/data/.gitkeep' if you want to track sentinels.
