@@ -1,0 +1,87 @@
+# ---------- Risk ----------
+[risk]
+max_trades_per_day = 5
+cooldown_minutes = 5
+include_dry_run_in_counts = true
+# Optional guards (uncomment if used by code)
+# max_concurrent_positions = 2
+# max_trades_per_run = 1
+# daily_loss_limit_gbp = 150.0
+
+# ---------- Global trading window (UK local) ----------
+[trading]
+# Default “global” window in the app’s local timezone
+timezone       = "Europe/London"
+window_local   = "08:00-21:00"   # Allow UK-only ops/maintenance here
+enforce_window = true            # Block trades outside unless symbol/market override
+
+# ---------- Market trading windows ----------
+[markets.LSE]
+tz            = "Europe/London"
+window        = "08:00-16:30"
+allow_prepost = false
+days          = ["Mon","Tue","Wed","Thu","Fri"]
+
+[markets.NYSE]
+tz            = "America/New_York"
+window        = "09:30-16:00"
+allow_prepost = false
+days          = ["Mon","Tue","Wed","Thu","Fri"]
+
+[markets.NASDAQ]
+tz            = "America/New_York"
+window        = "09:30-16:00"
+allow_prepost = false
+days          = ["Mon","Tue","Wed","Thu","Fri"]
+
+[markets.CBOE]
+tz            = "America/Chicago"
+window        = "08:30-15:00"     # adjust if needed per instrument
+allow_prepost = false
+days          = ["Mon","Tue","Wed","Thu","Fri"]
+
+# ---------- Symbol routing ----------
+[symbols.TSLA]
+market        = "NASDAQ"
+allow_prepost = false
+
+[symbols.NVDA]
+market        = "NASDAQ"
+allow_prepost = false
+
+[symbols.AMD]
+market        = "NASDAQ"
+allow_prepost = false
+
+[symbols.AMC]
+market        = "NYSE"
+allow_prepost = false
+
+[symbols.GME]
+market        = "NYSE"
+allow_prepost = false
+
+[symbols.PLTR]
+market        = "NYSE"
+allow_prepost = false
+
+[symbols.RIOT]
+market        = "NASDAQ"
+allow_prepost = false
+
+[symbols.SOFI]
+market        = "NASDAQ"
+allow_prepost = false
+
+[symbols.NIO]
+market        = "NYSE"
+allow_prepost = false
+
+[symbols.AI]    # C3.ai
+market        = "NYSE"
+allow_prepost = false
+
+# ---------- Enforcement toggles ----------
+[guards]
+require_both_windows_ok = true
+block_unmapped_symbols  = true

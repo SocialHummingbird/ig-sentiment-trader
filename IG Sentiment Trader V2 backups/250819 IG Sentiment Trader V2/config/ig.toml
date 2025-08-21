@@ -1,0 +1,6 @@
+[ig]
+identifier = "demo-user"
+password   = "demo-pass"
+api_key    = "demo-key"
+account_id = "DUMMY123"
+env        = "demo"

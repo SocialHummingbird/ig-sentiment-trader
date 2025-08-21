@@ -1,0 +1,143 @@
+IG Sentiment Trader V2
+├─ .venv/                               # Local Python virtual environment (all third-party deps & tooling live here)
+│  └─ Lib/site-packages/...             # Installed packages (mypy, requests, pre-commit, virtualenv, etc.); external code
+│                                       # I’m not annotating each vendor file since they’re standard package internals
+│
+├─ config/
+│  ├─ app.toml                          # Primary app config (feature flags, paths, behavior defaults)
+│  ├─ ig.toml                           # IG (broker) connection/config defaults example or override (non-secret)
+│  └─ openai.toml                       # OpenAI config defaults (non-secret)
+│
+├─ credentials/
+│  ├─ ig.toml                           # IG credentials/secrets (account id, api key, etc.)
+│  └─ openai.toml                       # OpenAI credentials/secrets (API key, model, org)
+│
+├─ data/
+│  ├─ .gitkeep                          # Ensures the folder exists in git
+│  ├─ sample_prices.csv                 # Small example price series for tests/demos
+│  └─ logs/
+│     ├─ backtest_equity.csv            # Backtest equity curve (P&L over time)
+│     ├─ health.html                    # Rendered health report snapshot
+│     ├─ run_loop_2025-08-18.log        # Full run loop app log (dated)
+│     ├─ run_loop_2025-08-19.log        # Full run loop app log (dated)
+│     ├─ trades_fills.csv               # Execution fills captured during live/sim runs
+│     ├─ trade_log.csv                  # Canonical trade log (aggregated trades)
+│     ├─ trade_log.csv.bak.20250818_... # Backup copy of trade log
+│     ├─ test1/                         # Scenario sandbox #1
+│     │  ├─ fills.csv                   # Fills for test1
+│     │  └─ trades.csv                  # Trades for test1
+│     ├─ test2/                         # Scenario sandbox #2
+│     │  ├─ fills.csv
+│     │  └─ trades.csv
+│     ├─ test3/                         # Scenario sandbox #3
+│     │  ├─ fills.csv
+│     │  └─ trades.csv
+│     └─ test4/                         # Scenario sandbox #4
+│        ├─ fills.csv
+│        └─ trades.csv
+│
+├─ reports/
+│  └─ health.html                       # Latest generated health report (duplicated from data/logs for convenience)
+│
+├─ scripts/
+│  ├─ append_synthetic_trades.py        # Utility: append fabricated trades/fills into logs for testing flows
+│  ├─ dump_structure.py                 # Utility: emit the repo tree (what produced your dumps)
+│  ├─ install_scheduler.ps1             # Windows Task Scheduler installer (PowerShell wrapper)
+│  ├─ install_scheduler.py              # Cross-platform scheduler bootstrap logic used by PS wrapper
+│  ├─ repair_trade_log.py               # Tool: validate/repair trade_log.csv (dedupe, sort, fix schema)
+│  ├─ run_checks.ps1                    # Convenience script: run lint/tests/health checks on Windows
+│  ├─ run_loop_daemon.py                # Long-running loop entrypoint suitable for a service/daemon
+│  ├─ run_loop_runner.py                # One-shot/CLI runner that invokes the main loop with CLI options
+│  └─ run_loop_wrapper.ps1              # Windows wrapper to launch the loop with env prep/log redirection
+│
+├─ src/app/
+│  ├─ __init__.py                       # Marks app package
+│  │
+│  ├─ backtest/
+│  │  ├─ engine.py                      # Backtesting engine (executes strategy across historical data, records results)
+│  │  ├─ indicators.py                  # TA helpers (moving avgs, RSI, etc.) used by strategy/backtest
+│  │  ├─ strategy.py                    # Example/reference strategy wiring indicators → signals → orders
+│  │  └─ __init__.py                    # Exports backtest module API
+│  │
+│  ├─ cli/                              # Click/Typer-style CLI commands
+│  │  ├─ backtest_cmd.py                # `... backtest` entry: run historical sims, output equity/metrics
+│  │  ├─ config_cmd.py                  # `... config` entry: validate/show config & credentials
+│  │  ├─ diag_cmd.py                    # `... diag` entry: environment diagnostics (versions, paths, health)
+│  │  ├─ health_cmd.py                  # `... health` entry: generate health report (HTML/console)
+│  │  ├─ ig_cmd.py                      # `... ig` entry: IG connectivity checks & simple market ops (echo/login)
+│  │  ├─ market_cmd.py                  # `... market` entry: market utilities (instrument echo/quote fetch)
+│  │  ├─ openai_cmd.py                  # `... openai` entry: OpenAI connectivity & model health
+│  │  ├─ run_loop_cmd.py                # `... run-loop` entry: controls the daemon/loop from CLI
+│  │  ├─ run_once_cmd.py                # `... run-once` entry: one tick of the decision pipeline — CHANGED 2025-08-20 (enrichment gating; safe analyzer shim)
+│  │  ├─ sentiment_cmd.py               # `... sentiment` entry: score text, inspect lexicon/overrides
+│  │  └─ __init__.py                    # CLI package marker
+│  │
+│  ├─ config/
+│  │  ├─ credentials.py                 # Loads and normalizes secrets (IG/OpenAI) from credentials/*.toml
+│  │  ├─ ig.example.toml                # Example IG config template for users
+│  │  ├─ loader.py                      # Main TOML loader/validator; merges defaults → local → env vars
+│  │  ├─ openai.example.toml            # Example OpenAI config template
+│  │  └─ __init__.py                    # Config package marker
+│  │
+│  ├─ core/
+│  │  ├─ config.py                      # App-wide Config dataclasses/types + computed paths
+│  │  ├─ gates.py                       # “Gates”/feature guards (time windows, market open, risk switches)
+│  │  ├─ run_once.py                    # Orchestrates a single decision cycle (fetch → analyze → decide → log)
+│  │  └─ time_windows.py                # Trading window logic (sessions, cutoffs, tz handling)
+│  │
+│  ├─ health/
+│  │  ├─ summary.py                     # Builds health.html (config validity, creds, dependencies, reachability)
+│  │  └─ __init__.py                    # Health package marker
+│  │
+│  ├─ run_once/
+│  │  ├─ confirm.py                     # Trade confirmation/enrichment (attach market meta, sanity checks)
+│  │  ├─ logging.py                     # Structured logging utilities for run_once pipeline
+│  │  ├─ risk.py                        # Risk checks per-signal (max size, exposure, drawdown guards)
+│  │  └─ trade_log.py                   # Append/rotate/backup trade & fill CSVs; schema management
+│  │
+│  ├─ sentiment/
+│  │  ├─ analyzer.py                    # Core sentiment scorer (lexicon-based with overrides/weights) — CHANGED 2025-08-20 (OpenAI scorer hardened; API-compatible)
+│  │  ├─ lexicon.py                     # Default word→score table and user override hooks
+│  │  └─ __init__.py                    # Sentiment package marker
+│  │
+│  └─ util/
+│     ├─ toml_loader.py                 # Small TOML reading helper with clearer errors
+│     └─ __init__.py                    # Utils package marker
+│
+├─ tests/
+│  ├─ conftest.py
+│  ├─ test_backtest_basic.py
+│  ├─ test_backtest_encoding.py
+│  ├─ test_cli_help.py
+│  ├─ test_config_validate.py
+│  ├─ test_confirm_enrich.py
+│  ├─ test_diag.py
+│  ├─ test_diag_json.py
+│  ├─ test_exit_codes.py
+│  ├─ test_health.py
+│  ├─ test_ig_health.py
+│  ├─ test_imports.py
+│  ├─ test_login_json.py
+│  ├─ test_market_echo.py
+│  ├─ test_openai_health.py
+│  ├─ test_risk.py
+│  ├─ test_risk_log.py
+│  ├─ test_run_loop.py
+│  ├─ test_run_loop_stop_flags.py
+│  ├─ test_run_once_echo.py
+│  ├─ test_run_once_logging.py
+│  ├─ test_run_once_risk.py
+│  ├─ test_run_once_sentiment.py
+│  ├─ test_run_wait_logging.py
+│  ├─ test_scheduler_install.py
+│  ├─ test_sentiment_cli.py
+│  ├─ test_sentiment_gate.py
+│  └─ test_sentiment_score_override.py
+│
+├─ _dump/
+│  ├─ py_tree.json                      # JSON dump of the repo structure (source of truth for structure audits)
+│  └─ run_once_cmd.ln.txt               # Captured CLI help/usage lines for run_once command
+│
+└─ _tmplogs/
+   ├─ fills.csv                         # Temporary/generated fills used during local runs
+   └─ trades.csv                        # Temporary/generated trades used during local runs

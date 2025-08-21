@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Health Dashboard</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:20px}
+h1{margin:0 0 8px 0} table{border-collapse:collapse;margin-top:10px}
+td,th{border:1px solid #ddd;padding:6px 8px;font-size:14px}
+th{background:#f5f5f5;text-align:left}
+.small{color:#666;font-size:12px}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.kpi div{background:#fafafa;border:1px solid #eee;padding:8px 10px;border-radius:6px}
+.section{margin-top:18px}
+</style></head><body>
+<h1>Health Dashboard</h1>
+<div class="small">logs_dir=data\logs since=None epic=None</div>
+<div class="kpi">
+  <div>total <b>3</b></div>
+  <div>buy <b>1</b></div>
+  <div>sell <b>1</b></div>
+  <div>hold <b>1</b></div>
+  <div>no_trade <b>1</b></div>
+  <div>blocked <b>0</b></div>
+</div>
+<div class="kpi">
+  <div>scores n <b>3</b></div>
+  <div>mean <b>0.03333333333333336</b></div>
+  <div>median <b>0.0</b></div>
+  <div>min <b>-0.7</b></div>
+  <div>max <b>0.8</b></div>
+</div>
+<div class="section">
+  <h3>Risk blocks by which</h3>
+  <table><tr><th>which</th><th>count</th></tr><tr><td colspan='2'>None</td></tr></table>
+</div>
+<div class="section">
+  <h3>Risk blocks by reason</h3>
+  <table><tr><th>reason</th><th>count</th></tr><tr><td colspan='2'>None</td></tr></table>
+</div>
+<div class="section">
+  <h3>Recent tail (all)</h3>
+  <table><tr><th>decision</th><th>epic</th><th>final_decision</th><th>raw_decision</th><th>risk.ok</th><th>risk.reason</th><th>score</th><th>timestamp</th></tr>
+<tr><td>buy</td><td>TEST.EPIC</td><td>BUY</td><td>BUY</td><td>true</td><td></td><td>0.80</td><td>2025-08-18 21:02:01</td></tr><tr><td>hold</td><td>TEST.EPIC</td><td>NO_TRADE</td><td>NO_TRADE</td><td>true</td><td></td><td>0.00</td><td>2025-08-18 21:07:01</td></tr><tr><td>sell</td><td>TEST.EPIC</td><td>SELL</td><td>SELL</td><td>true</td><td></td><td>-0.70</td><td>2025-08-18 21:12:01</td></tr>
+  </table>
+</div>
+<div class="section">
+  <h3>Recent tail (blocked only)</h3>
+  <table><tr><th>timestamp</th><th>epic</th><th>action</th><th>reason/which</th></tr>
+<tr><td colspan='4'>None</td></tr>
+  </table>
+</div>
+</body></html>

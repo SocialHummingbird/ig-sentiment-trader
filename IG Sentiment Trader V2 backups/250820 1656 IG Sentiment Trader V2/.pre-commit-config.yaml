@@ -1,0 +1,21 @@
+repos:
+  # --- Ruff: lint + format all tracked *.py, exclude junk/legacy dirs ---
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+        files: "\\.py$"
+        exclude: "^(archive_unused/|login_only/|Tests/|\\.venv/|build/|dist/|data/)"
+      - id: ruff-format
+        files: "\\.py$"
+        exclude: "^(archive_unused/|login_only/|Tests/|\\.venv/|build/|dist/|data/)"
+
+  # --- Mypy: check src/ always (independent of matched files) ---
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.10.0
+    hooks:
+      - id: mypy
+        args: ["--pretty", "src"]
+        pass_filenames: false   # don't pass filtered file list
+        always_run: true        # always run for the repo

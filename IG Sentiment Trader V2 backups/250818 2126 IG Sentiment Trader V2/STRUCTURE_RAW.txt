@@ -1,0 +1,94 @@
+﻿IG Sentiment Trader V2
++- _dump
+|  +- py_tree.json
+|  +- run_once_cmd.ln.txt
++- _tmplogs
+|  +- fills.csv
+|  +- trades.csv
++- config
+|  +- app.toml
+|  +- ig.toml
+|  +- openai.toml
++- credentials
+|  +- ig.toml
+|  +- openai.toml
++- data
+|  +- logs
+|  |  +- trade_log.csv
+|  |  +- trades_fills.csv
+|  +- .gitkeep
++- scripts
+|  +- dump_structure.py
+|  +- install_scheduler.ps1
+|  +- install_scheduler.py
+|  +- run_checks.ps1
+|  +- run_loop_daemon.py
+|  +- run_loop_runner.py
+|  +- run_loop_wrapper.ps1
++- src
+|  +- app
+|     +- cli
+|     |  +- __init__.py
+|     |  +- __main__.py
+|     |  +- config_cmd.py
+|     |  +- diag_cmd.py
+|     |  +- ig_cmd.py
+|     |  +- market_cmd.py
+|     |  +- openai_cmd.py
+|     |  +- run_loop_cmd.py
+|     |  +- run_once_cmd.py
+|     |  +- sentiment_cmd.py
+|     +- config
+|     |  +- __init__.py
+|     |  +- credentials.py
+|     |  +- ig.example.toml
+|     |  +- loader.py
+|     |  +- openai.example.toml
+|     +- core
+|     |  +- run_once.py
+|     +- run_once
+|     |  +- confirm.py
+|     |  +- logging.py
+|     |  +- risk.py
+|     |  +- trade_log.py
+|     +- sentiment
+|     |  +- __init__.py
+|     |  +- analyzer.py
+|     |  +- lexicon.py
+|     +- util
+|     |  +- __init__.py
+|     |  +- toml_loader.py
+|     +- __init__.py
++- tests
+|  +- conftest.py
+|  +- test_cli_help.py
+|  +- test_config_validate.py
+|  +- test_confirm_enrich.py
+|  +- test_diag.py
+|  +- test_diag_json.py
+|  +- test_exit_codes.py
+|  +- test_ig_health.py
+|  +- test_imports.py
+|  +- test_login_json.py
+|  +- test_market_echo.py
+|  +- test_openai_health.py
+|  +- test_risk.py
+|  +- test_risk_log.py
+|  +- test_run_loop.py
+|  +- test_run_loop_stop_flags.py
+|  +- test_run_once_echo.py
+|  +- test_run_once_sentiment.py
+|  +- test_run_wait_logging.py
+|  +- test_scheduler_install.py
+|  +- test_sentiment_cli.py
+|  +- test_sentiment_gate.py
+|  +- test_sentiment_score_override.py
++- .gitignore
++- .pre-commit-config.yaml
++- change_log.txt
++- pyproject.toml
++- requirements.txt
++- STRUCTURE.txt
++- structure_out.txt
++- STRUCTURE_RAW.txt
++- structure_tests.txt

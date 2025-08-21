@@ -1,0 +1,4593 @@
+﻿Folder PATH listing
+Volume serial number is D622-D444
+C:.
+|   .gitignore
+|   .pre-commit-config.yaml
+|   change_log.txt
+|   pyproject.toml
+|   requirements.txt
+|   STRUCTURE.txt
+|   structure_out.txt
+|   STRUCTURE_RAW.txt
+|   structure_tests.txt
+|   
++---.mypy_cache
+|   |   .gitignore
+|   |   CACHEDIR.TAG
+|   |   
+|   \---3.12
+|       |   @plugins_snapshot.json
+|       |   abc.data.json
+|       |   abc.meta.json
+|       |   argparse.data.json
+|       |   argparse.meta.json
+|       |   ast.data.json
+|       |   ast.meta.json
+|       |   builtins.data.json
+|       |   builtins.meta.json
+|       |   codecs.data.json
+|       |   codecs.meta.json
+|       |   contextlib.data.json
+|       |   contextlib.meta.json
+|       |   csv.data.json
+|       |   csv.meta.json
+|       |   dataclasses.data.json
+|       |   dataclasses.meta.json
+|       |   datetime.data.json
+|       |   datetime.meta.json
+|       |   enum.data.json
+|       |   enum.meta.json
+|       |   genericpath.data.json
+|       |   genericpath.meta.json
+|       |   io.data.json
+|       |   io.meta.json
+|       |   ntpath.data.json
+|       |   ntpath.meta.json
+|       |   posixpath.data.json
+|       |   posixpath.meta.json
+|       |   re.data.json
+|       |   re.meta.json
+|       |   sre_compile.data.json
+|       |   sre_compile.meta.json
+|       |   sre_constants.data.json
+|       |   sre_constants.meta.json
+|       |   sre_parse.data.json
+|       |   sre_parse.meta.json
+|       |   subprocess.data.json
+|       |   subprocess.meta.json
+|       |   time.data.json
+|       |   time.meta.json
+|       |   tomllib.data.json
+|       |   tomllib.meta.json
+|       |   types.data.json
+|       |   types.meta.json
+|       |   typing.data.json
+|       |   typing.meta.json
+|       |   typing_extensions.data.json
+|       |   typing_extensions.meta.json
+|       |   uuid.data.json
+|       |   uuid.meta.json
+|       |   zipimport.data.json
+|       |   zipimport.meta.json
+|       |   _ast.data.json
+|       |   _ast.meta.json
+|       |   _codecs.data.json
+|       |   _codecs.meta.json
+|       |   _collections_abc.data.json
+|       |   _collections_abc.meta.json
+|       |   _csv.data.json
+|       |   _csv.meta.json
+|       |   _frozen_importlib.data.json
+|       |   _frozen_importlib.meta.json
+|       |   _frozen_importlib_external.data.json
+|       |   _frozen_importlib_external.meta.json
+|       |   _io.data.json
+|       |   _io.meta.json
+|       |   _sitebuiltins.data.json
+|       |   _sitebuiltins.meta.json
+|       |   _winapi.data.json
+|       |   _winapi.meta.json
+|       |   __future__.data.json
+|       |   __future__.meta.json
+|       |   
+|       +---app
+|       |   |   core.data.json
+|       |   |   core.meta.json
+|       |   |   run_once.data.json
+|       |   |   run_once.meta.json
+|       |   |   __init__.data.json
+|       |   |   __init__.meta.json
+|       |   |   
+|       |   +---cli
+|       |   |       config_cmd.data.json
+|       |   |       config_cmd.meta.json
+|       |   |       market_cmd.data.json
+|       |   |       market_cmd.meta.json
+|       |   |       run_once_cmd.data.json
+|       |   |       run_once_cmd.meta.json
+|       |   |       sentiment_cmd.data.json
+|       |   |       sentiment_cmd.meta.json
+|       |   |       __init__.data.json
+|       |   |       __init__.meta.json
+|       |   |       
+|       |   +---config
+|       |   |       credentials.data.json
+|       |   |       credentials.meta.json
+|       |   |       loader.data.json
+|       |   |       loader.meta.json
+|       |   |       __init__.data.json
+|       |   |       __init__.meta.json
+|       |   |       
+|       |   +---core
+|       |   |       run_once.data.json
+|       |   |       run_once.meta.json
+|       |   |       
+|       |   +---run_once
+|       |   |       logging.data.json
+|       |   |       logging.meta.json
+|       |   |       risk.data.json
+|       |   |       risk.meta.json
+|       |   |       trade_log.data.json
+|       |   |       trade_log.meta.json
+|       |   |       
+|       |   +---sentiment
+|       |   |       analyzer.data.json
+|       |   |       analyzer.meta.json
+|       |   |       lexicon.data.json
+|       |   |       lexicon.meta.json
+|       |   |       __init__.data.json
+|       |   |       __init__.meta.json
+|       |   |       
+|       |   \---util
+|       |           toml_loader.data.json
+|       |           toml_loader.meta.json
+|       |           __init__.data.json
+|       |           __init__.meta.json
+|       |           
+|       +---collections
+|       |       abc.data.json
+|       |       abc.meta.json
+|       |       __init__.data.json
+|       |       __init__.meta.json
+|       |       
+|       +---email
+|       |       charset.data.json
+|       |       charset.meta.json
+|       |       contentmanager.data.json
+|       |       contentmanager.meta.json
+|       |       errors.data.json
+|       |       errors.meta.json
+|       |       header.data.json
+|       |       header.meta.json
+|       |       message.data.json
+|       |       message.meta.json
+|       |       policy.data.json
+|       |       policy.meta.json
+|       |       _policybase.data.json
+|       |       _policybase.meta.json
+|       |       __init__.data.json
+|       |       __init__.meta.json
+|       |       
+|       +---importlib
+|       |   |   abc.data.json
+|       |   |   abc.meta.json
+|       |   |   machinery.data.json
+|       |   |   machinery.meta.json
+|       |   |   readers.data.json
+|       |   |   readers.meta.json
+|       |   |   _abc.data.json
+|       |   |   _abc.meta.json
+|       |   |   _bootstrap.data.json
+|       |   |   _bootstrap.meta.json
+|       |   |   _bootstrap_external.data.json
+|       |   |   _bootstrap_external.meta.json
+|       |   |   __init__.data.json
+|       |   |   __init__.meta.json
+|       |   |   
+|       |   +---metadata
+|       |   |       _meta.data.json
+|       |   |       _meta.meta.json
+|       |   |       __init__.data.json
+|       |   |       __init__.meta.json
+|       |   |       
+|       |   \---resources
+|       |           abc.data.json
+|       |           abc.meta.json
+|       |           _common.data.json
+|       |           _common.meta.json
+|       |           __init__.data.json
+|       |           __init__.meta.json
+|       |           
+|       +---json
+|       |       decoder.data.json
+|       |       decoder.meta.json
+|       |       encoder.data.json
+|       |       encoder.meta.json
+|       |       __init__.data.json
+|       |       __init__.meta.json
+|       |       
+|       +---os
+|       |       path.data.json
+|       |       path.meta.json
+|       |       __init__.data.json
+|       |       __init__.meta.json
+|       |       
+|       +---pathlib
+|       |       __init__.data.json
+|       |       __init__.meta.json
+|       |       
+|       +---sys
+|       |       _monitoring.data.json
+|       |       _monitoring.meta.json
+|       |       __init__.data.json
+|       |       __init__.meta.json
+|       |       
+|       +---zipfile
+|       |   |   __init__.data.json
+|       |   |   __init__.meta.json
+|       |   |   
+|       |   \---_path
+|       |           __init__.data.json
+|       |           __init__.meta.json
+|       |           
+|       \---_typeshed
+|               importlib.data.json
+|               importlib.meta.json
+|               __init__.data.json
+|               __init__.meta.json
+|               
++---.pytest_cache
+|   |   .gitignore
+|   |   CACHEDIR.TAG
+|   |   README.md
+|   |   
+|   \---v
+|       \---cache
+|               lastfailed
+|               nodeids
+|               
++---.ruff_cache
+|   |   .gitignore
+|   |   CACHEDIR.TAG
+|   |   
+|   \---0.12.9
+|           11695102387841689482
+|           12337862507593647388
+|           12869202501147433854
+|           15220697927669246939
+|           17738514596286289280
+|           8742875565235386438
+|           
++---.venv
+|   |   pyvenv.cfg
+|   |   
+|   +---Include
+|   +---Lib
+|   |   \---site-packages
+|   |       |   cfgv.py
+|   |       |   edfc647aaf02b20aa651__mypyc.cp312-win_amd64.pyd
+|   |       |   mypy_extensions.py
+|   |       |   nodeenv.py
+|   |       |   typing_extensions.py
+|   |       |   
+|   |       +---certifi
+|   |       |   |   cacert.pem
+|   |       |   |   core.py
+|   |       |   |   py.typed
+|   |       |   |   __init__.py
+|   |       |   |   __main__.py
+|   |       |   |   
+|   |       |   \---__pycache__
+|   |       |           core.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           __main__.cpython-312.pyc
+|   |       |           
+|   |       +---certifi-2025.8.3.dist-info
+|   |       |   |   INSTALLER
+|   |       |   |   METADATA
+|   |       |   |   RECORD
+|   |       |   |   top_level.txt
+|   |       |   |   WHEEL
+|   |       |   |   
+|   |       |   \---licenses
+|   |       |           LICENSE
+|   |       |           
+|   |       +---cfgv-3.4.0.dist-info
+|   |       |       INSTALLER
+|   |       |       LICENSE
+|   |       |       METADATA
+|   |       |       RECORD
+|   |       |       top_level.txt
+|   |       |       WHEEL
+|   |       |       
+|   |       +---charset_normalizer
+|   |       |   |   api.py
+|   |       |   |   cd.py
+|   |       |   |   constant.py
+|   |       |   |   legacy.py
+|   |       |   |   md.cp312-win_amd64.pyd
+|   |       |   |   md.py
+|   |       |   |   md__mypyc.cp312-win_amd64.pyd
+|   |       |   |   models.py
+|   |       |   |   py.typed
+|   |       |   |   utils.py
+|   |       |   |   version.py
+|   |       |   |   __init__.py
+|   |       |   |   __main__.py
+|   |       |   |   
+|   |       |   +---cli
+|   |       |   |   |   __init__.py
+|   |       |   |   |   __main__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           __main__.cpython-312.pyc
+|   |       |   |           
+|   |       |   \---__pycache__
+|   |       |           api.cpython-312.pyc
+|   |       |           cd.cpython-312.pyc
+|   |       |           constant.cpython-312.pyc
+|   |       |           legacy.cpython-312.pyc
+|   |       |           md.cpython-312.pyc
+|   |       |           models.cpython-312.pyc
+|   |       |           utils.cpython-312.pyc
+|   |       |           version.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           __main__.cpython-312.pyc
+|   |       |           
+|   |       +---charset_normalizer-3.4.3.dist-info
+|   |       |   |   entry_points.txt
+|   |       |   |   INSTALLER
+|   |       |   |   METADATA
+|   |       |   |   RECORD
+|   |       |   |   top_level.txt
+|   |       |   |   WHEEL
+|   |       |   |   
+|   |       |   \---licenses
+|   |       |           LICENSE
+|   |       |           
+|   |       +---distlib
+|   |       |   |   compat.py
+|   |       |   |   database.py
+|   |       |   |   index.py
+|   |       |   |   locators.py
+|   |       |   |   manifest.py
+|   |       |   |   markers.py
+|   |       |   |   metadata.py
+|   |       |   |   resources.py
+|   |       |   |   scripts.py
+|   |       |   |   t32.exe
+|   |       |   |   t64-arm.exe
+|   |       |   |   t64.exe
+|   |       |   |   util.py
+|   |       |   |   version.py
+|   |       |   |   w32.exe
+|   |       |   |   w64-arm.exe
+|   |       |   |   w64.exe
+|   |       |   |   wheel.py
+|   |       |   |   __init__.py
+|   |       |   |   
+|   |       |   \---__pycache__
+|   |       |           compat.cpython-312.pyc
+|   |       |           database.cpython-312.pyc
+|   |       |           index.cpython-312.pyc
+|   |       |           locators.cpython-312.pyc
+|   |       |           manifest.cpython-312.pyc
+|   |       |           markers.cpython-312.pyc
+|   |       |           metadata.cpython-312.pyc
+|   |       |           resources.cpython-312.pyc
+|   |       |           scripts.cpython-312.pyc
+|   |       |           util.cpython-312.pyc
+|   |       |           version.cpython-312.pyc
+|   |       |           wheel.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           
+|   |       +---distlib-0.4.0.dist-info
+|   |       |       INSTALLER
+|   |       |       LICENSE.txt
+|   |       |       METADATA
+|   |       |       RECORD
+|   |       |       top_level.txt
+|   |       |       WHEEL
+|   |       |       
+|   |       +---filelock
+|   |       |   |   asyncio.py
+|   |       |   |   py.typed
+|   |       |   |   version.py
+|   |       |   |   _api.py
+|   |       |   |   _error.py
+|   |       |   |   _soft.py
+|   |       |   |   _unix.py
+|   |       |   |   _util.py
+|   |       |   |   _windows.py
+|   |       |   |   __init__.py
+|   |       |   |   
+|   |       |   \---__pycache__
+|   |       |           asyncio.cpython-312.pyc
+|   |       |           version.cpython-312.pyc
+|   |       |           _api.cpython-312.pyc
+|   |       |           _error.cpython-312.pyc
+|   |       |           _soft.cpython-312.pyc
+|   |       |           _unix.cpython-312.pyc
+|   |       |           _util.cpython-312.pyc
+|   |       |           _windows.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           
+|   |       +---filelock-3.19.1.dist-info
+|   |       |   |   INSTALLER
+|   |       |   |   METADATA
+|   |       |   |   RECORD
+|   |       |   |   WHEEL
+|   |       |   |   
+|   |       |   \---licenses
+|   |       |           LICENSE
+|   |       |           
+|   |       +---identify
+|   |       |   |   cli.py
+|   |       |   |   extensions.py
+|   |       |   |   identify.py
+|   |       |   |   interpreters.py
+|   |       |   |   py.typed
+|   |       |   |   __init__.py
+|   |       |   |   
+|   |       |   +---vendor
+|   |       |   |   |   licenses.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           licenses.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   \---__pycache__
+|   |       |           cli.cpython-312.pyc
+|   |       |           extensions.cpython-312.pyc
+|   |       |           identify.cpython-312.pyc
+|   |       |           interpreters.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           
+|   |       +---identify-2.6.13.dist-info
+|   |       |       entry_points.txt
+|   |       |       INSTALLER
+|   |       |       LICENSE
+|   |       |       METADATA
+|   |       |       RECORD
+|   |       |       top_level.txt
+|   |       |       WHEEL
+|   |       |       
+|   |       +---idna
+|   |       |   |   codec.py
+|   |       |   |   compat.py
+|   |       |   |   core.py
+|   |       |   |   idnadata.py
+|   |       |   |   intranges.py
+|   |       |   |   package_data.py
+|   |       |   |   py.typed
+|   |       |   |   uts46data.py
+|   |       |   |   __init__.py
+|   |       |   |   
+|   |       |   \---__pycache__
+|   |       |           codec.cpython-312.pyc
+|   |       |           compat.cpython-312.pyc
+|   |       |           core.cpython-312.pyc
+|   |       |           idnadata.cpython-312.pyc
+|   |       |           intranges.cpython-312.pyc
+|   |       |           package_data.cpython-312.pyc
+|   |       |           uts46data.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           
+|   |       +---idna-3.10.dist-info
+|   |       |       INSTALLER
+|   |       |       LICENSE.md
+|   |       |       METADATA
+|   |       |       RECORD
+|   |       |       WHEEL
+|   |       |       
+|   |       +---mypy
+|   |       |   |   api.cp312-win_amd64.pyd
+|   |       |   |   api.py
+|   |       |   |   applytype.cp312-win_amd64.pyd
+|   |       |   |   applytype.py
+|   |       |   |   argmap.cp312-win_amd64.pyd
+|   |       |   |   argmap.py
+|   |       |   |   binder.cp312-win_amd64.pyd
+|   |       |   |   binder.py
+|   |       |   |   bogus_type.py
+|   |       |   |   build.cp312-win_amd64.pyd
+|   |       |   |   build.py
+|   |       |   |   checker.cp312-win_amd64.pyd
+|   |       |   |   checker.py
+|   |       |   |   checker_shared.cp312-win_amd64.pyd
+|   |       |   |   checker_shared.py
+|   |       |   |   checker_state.cp312-win_amd64.pyd
+|   |       |   |   checker_state.py
+|   |       |   |   checkexpr.cp312-win_amd64.pyd
+|   |       |   |   checkexpr.py
+|   |       |   |   checkmember.cp312-win_amd64.pyd
+|   |       |   |   checkmember.py
+|   |       |   |   checkpattern.cp312-win_amd64.pyd
+|   |       |   |   checkpattern.py
+|   |       |   |   checkstrformat.cp312-win_amd64.pyd
+|   |       |   |   checkstrformat.py
+|   |       |   |   config_parser.cp312-win_amd64.pyd
+|   |       |   |   config_parser.py
+|   |       |   |   constant_fold.cp312-win_amd64.pyd
+|   |       |   |   constant_fold.py
+|   |       |   |   constraints.cp312-win_amd64.pyd
+|   |       |   |   constraints.py
+|   |       |   |   copytype.cp312-win_amd64.pyd
+|   |       |   |   copytype.py
+|   |       |   |   defaults.cp312-win_amd64.pyd
+|   |       |   |   defaults.py
+|   |       |   |   dmypy_os.cp312-win_amd64.pyd
+|   |       |   |   dmypy_os.py
+|   |       |   |   dmypy_server.cp312-win_amd64.pyd
+|   |       |   |   dmypy_server.py
+|   |       |   |   dmypy_util.cp312-win_amd64.pyd
+|   |       |   |   dmypy_util.py
+|   |       |   |   erasetype.cp312-win_amd64.pyd
+|   |       |   |   erasetype.py
+|   |       |   |   errorcodes.cp312-win_amd64.pyd
+|   |       |   |   errorcodes.py
+|   |       |   |   errors.cp312-win_amd64.pyd
+|   |       |   |   errors.py
+|   |       |   |   error_formatter.cp312-win_amd64.pyd
+|   |       |   |   error_formatter.py
+|   |       |   |   evalexpr.cp312-win_amd64.pyd
+|   |       |   |   evalexpr.py
+|   |       |   |   expandtype.cp312-win_amd64.pyd
+|   |       |   |   expandtype.py
+|   |       |   |   exprtotype.cp312-win_amd64.pyd
+|   |       |   |   exprtotype.py
+|   |       |   |   fastparse.cp312-win_amd64.pyd
+|   |       |   |   fastparse.py
+|   |       |   |   find_sources.cp312-win_amd64.pyd
+|   |       |   |   find_sources.py
+|   |       |   |   fixup.cp312-win_amd64.pyd
+|   |       |   |   fixup.py
+|   |       |   |   freetree.cp312-win_amd64.pyd
+|   |       |   |   freetree.py
+|   |       |   |   fscache.cp312-win_amd64.pyd
+|   |       |   |   fscache.py
+|   |       |   |   fswatcher.cp312-win_amd64.pyd
+|   |       |   |   fswatcher.py
+|   |       |   |   gclogger.cp312-win_amd64.pyd
+|   |       |   |   gclogger.py
+|   |       |   |   git.cp312-win_amd64.pyd
+|   |       |   |   git.py
+|   |       |   |   graph_utils.cp312-win_amd64.pyd
+|   |       |   |   graph_utils.py
+|   |       |   |   indirection.cp312-win_amd64.pyd
+|   |       |   |   indirection.py
+|   |       |   |   infer.cp312-win_amd64.pyd
+|   |       |   |   infer.py
+|   |       |   |   inspections.cp312-win_amd64.pyd
+|   |       |   |   inspections.py
+|   |       |   |   ipc.cp312-win_amd64.pyd
+|   |       |   |   ipc.py
+|   |       |   |   join.cp312-win_amd64.pyd
+|   |       |   |   join.py
+|   |       |   |   literals.cp312-win_amd64.pyd
+|   |       |   |   literals.py
+|   |       |   |   lookup.cp312-win_amd64.pyd
+|   |       |   |   lookup.py
+|   |       |   |   main.cp312-win_amd64.pyd
+|   |       |   |   main.py
+|   |       |   |   maptype.cp312-win_amd64.pyd
+|   |       |   |   maptype.py
+|   |       |   |   meet.cp312-win_amd64.pyd
+|   |       |   |   meet.py
+|   |       |   |   memprofile.cp312-win_amd64.pyd
+|   |       |   |   memprofile.py
+|   |       |   |   messages.cp312-win_amd64.pyd
+|   |       |   |   messages.py
+|   |       |   |   message_registry.cp312-win_amd64.pyd
+|   |       |   |   message_registry.py
+|   |       |   |   metastore.cp312-win_amd64.pyd
+|   |       |   |   metastore.py
+|   |       |   |   mixedtraverser.cp312-win_amd64.pyd
+|   |       |   |   mixedtraverser.py
+|   |       |   |   modulefinder.cp312-win_amd64.pyd
+|   |       |   |   modulefinder.py
+|   |       |   |   moduleinspect.cp312-win_amd64.pyd
+|   |       |   |   moduleinspect.py
+|   |       |   |   mro.cp312-win_amd64.pyd
+|   |       |   |   mro.py
+|   |       |   |   nodes.cp312-win_amd64.pyd
+|   |       |   |   nodes.py
+|   |       |   |   operators.cp312-win_amd64.pyd
+|   |       |   |   operators.py
+|   |       |   |   options.cp312-win_amd64.pyd
+|   |       |   |   options.py
+|   |       |   |   parse.cp312-win_amd64.pyd
+|   |       |   |   parse.py
+|   |       |   |   partially_defined.cp312-win_amd64.pyd
+|   |       |   |   partially_defined.py
+|   |       |   |   patterns.cp312-win_amd64.pyd
+|   |       |   |   patterns.py
+|   |       |   |   plugin.cp312-win_amd64.pyd
+|   |       |   |   plugin.py
+|   |       |   |   py.typed
+|   |       |   |   pyinfo.py
+|   |       |   |   reachability.cp312-win_amd64.pyd
+|   |       |   |   reachability.py
+|   |       |   |   refinfo.cp312-win_amd64.pyd
+|   |       |   |   refinfo.py
+|   |       |   |   renaming.cp312-win_amd64.pyd
+|   |       |   |   renaming.py
+|   |       |   |   report.cp312-win_amd64.pyd
+|   |       |   |   report.py
+|   |       |   |   scope.cp312-win_amd64.pyd
+|   |       |   |   scope.py
+|   |       |   |   semanal.cp312-win_amd64.pyd
+|   |       |   |   semanal.py
+|   |       |   |   semanal_classprop.cp312-win_amd64.pyd
+|   |       |   |   semanal_classprop.py
+|   |       |   |   semanal_enum.cp312-win_amd64.pyd
+|   |       |   |   semanal_enum.py
+|   |       |   |   semanal_infer.cp312-win_amd64.pyd
+|   |       |   |   semanal_infer.py
+|   |       |   |   semanal_main.cp312-win_amd64.pyd
+|   |       |   |   semanal_main.py
+|   |       |   |   semanal_namedtuple.cp312-win_amd64.pyd
+|   |       |   |   semanal_namedtuple.py
+|   |       |   |   semanal_newtype.cp312-win_amd64.pyd
+|   |       |   |   semanal_newtype.py
+|   |       |   |   semanal_pass1.cp312-win_amd64.pyd
+|   |       |   |   semanal_pass1.py
+|   |       |   |   semanal_shared.cp312-win_amd64.pyd
+|   |       |   |   semanal_shared.py
+|   |       |   |   semanal_typeargs.cp312-win_amd64.pyd
+|   |       |   |   semanal_typeargs.py
+|   |       |   |   semanal_typeddict.cp312-win_amd64.pyd
+|   |       |   |   semanal_typeddict.py
+|   |       |   |   sharedparse.cp312-win_amd64.pyd
+|   |       |   |   sharedparse.py
+|   |       |   |   solve.cp312-win_amd64.pyd
+|   |       |   |   solve.py
+|   |       |   |   split_namespace.py
+|   |       |   |   state.cp312-win_amd64.pyd
+|   |       |   |   state.py
+|   |       |   |   stats.cp312-win_amd64.pyd
+|   |       |   |   stats.py
+|   |       |   |   strconv.cp312-win_amd64.pyd
+|   |       |   |   strconv.py
+|   |       |   |   stubdoc.py
+|   |       |   |   stubgen.cp312-win_amd64.pyd
+|   |       |   |   stubgen.py
+|   |       |   |   stubgenc.py
+|   |       |   |   stubinfo.cp312-win_amd64.pyd
+|   |       |   |   stubinfo.py
+|   |       |   |   stubtest.py
+|   |       |   |   stubutil.cp312-win_amd64.pyd
+|   |       |   |   stubutil.py
+|   |       |   |   subtypes.cp312-win_amd64.pyd
+|   |       |   |   subtypes.py
+|   |       |   |   suggestions.cp312-win_amd64.pyd
+|   |       |   |   suggestions.py
+|   |       |   |   traverser.cp312-win_amd64.pyd
+|   |       |   |   traverser.py
+|   |       |   |   treetransform.cp312-win_amd64.pyd
+|   |       |   |   treetransform.py
+|   |       |   |   tvar_scope.cp312-win_amd64.pyd
+|   |       |   |   tvar_scope.py
+|   |       |   |   typeanal.cp312-win_amd64.pyd
+|   |       |   |   typeanal.py
+|   |       |   |   typeops.cp312-win_amd64.pyd
+|   |       |   |   typeops.py
+|   |       |   |   types.cp312-win_amd64.pyd
+|   |       |   |   types.py
+|   |       |   |   typestate.cp312-win_amd64.pyd
+|   |       |   |   typestate.py
+|   |       |   |   types_utils.cp312-win_amd64.pyd
+|   |       |   |   types_utils.py
+|   |       |   |   typetraverser.cp312-win_amd64.pyd
+|   |       |   |   typetraverser.py
+|   |       |   |   typevars.cp312-win_amd64.pyd
+|   |       |   |   typevars.py
+|   |       |   |   typevartuples.cp312-win_amd64.pyd
+|   |       |   |   typevartuples.py
+|   |       |   |   type_visitor.cp312-win_amd64.pyd
+|   |       |   |   type_visitor.py
+|   |       |   |   util.cp312-win_amd64.pyd
+|   |       |   |   util.py
+|   |       |   |   version.py
+|   |       |   |   visitor.cp312-win_amd64.pyd
+|   |       |   |   visitor.py
+|   |       |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   __init__.py
+|   |       |   |   __main__.py
+|   |       |   |   
+|   |       |   +---dmypy
+|   |       |   |   |   client.cp312-win_amd64.pyd
+|   |       |   |   |   client.py
+|   |       |   |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   |   __init__.py
+|   |       |   |   |   __main__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           client.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           __main__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---plugins
+|   |       |   |   |   attrs.cp312-win_amd64.pyd
+|   |       |   |   |   attrs.py
+|   |       |   |   |   common.cp312-win_amd64.pyd
+|   |       |   |   |   common.py
+|   |       |   |   |   ctypes.cp312-win_amd64.pyd
+|   |       |   |   |   ctypes.py
+|   |       |   |   |   dataclasses.cp312-win_amd64.pyd
+|   |       |   |   |   dataclasses.py
+|   |       |   |   |   default.cp312-win_amd64.pyd
+|   |       |   |   |   default.py
+|   |       |   |   |   enums.cp312-win_amd64.pyd
+|   |       |   |   |   enums.py
+|   |       |   |   |   functools.cp312-win_amd64.pyd
+|   |       |   |   |   functools.py
+|   |       |   |   |   proper_plugin.cp312-win_amd64.pyd
+|   |       |   |   |   proper_plugin.py
+|   |       |   |   |   singledispatch.cp312-win_amd64.pyd
+|   |       |   |   |   singledispatch.py
+|   |       |   |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           attrs.cpython-312.pyc
+|   |       |   |           common.cpython-312.pyc
+|   |       |   |           ctypes.cpython-312.pyc
+|   |       |   |           dataclasses.cpython-312.pyc
+|   |       |   |           default.cpython-312.pyc
+|   |       |   |           enums.cpython-312.pyc
+|   |       |   |           functools.cpython-312.pyc
+|   |       |   |           proper_plugin.cpython-312.pyc
+|   |       |   |           singledispatch.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---server
+|   |       |   |   |   astdiff.cp312-win_amd64.pyd
+|   |       |   |   |   astdiff.py
+|   |       |   |   |   astmerge.cp312-win_amd64.pyd
+|   |       |   |   |   astmerge.py
+|   |       |   |   |   aststrip.cp312-win_amd64.pyd
+|   |       |   |   |   aststrip.py
+|   |       |   |   |   deps.cp312-win_amd64.pyd
+|   |       |   |   |   deps.py
+|   |       |   |   |   mergecheck.cp312-win_amd64.pyd
+|   |       |   |   |   mergecheck.py
+|   |       |   |   |   objgraph.cp312-win_amd64.pyd
+|   |       |   |   |   objgraph.py
+|   |       |   |   |   subexpr.cp312-win_amd64.pyd
+|   |       |   |   |   subexpr.py
+|   |       |   |   |   target.cp312-win_amd64.pyd
+|   |       |   |   |   target.py
+|   |       |   |   |   trigger.cp312-win_amd64.pyd
+|   |       |   |   |   trigger.py
+|   |       |   |   |   update.cp312-win_amd64.pyd
+|   |       |   |   |   update.py
+|   |       |   |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           astdiff.cpython-312.pyc
+|   |       |   |           astmerge.cpython-312.pyc
+|   |       |   |           aststrip.cpython-312.pyc
+|   |       |   |           deps.cpython-312.pyc
+|   |       |   |           mergecheck.cpython-312.pyc
+|   |       |   |           objgraph.cpython-312.pyc
+|   |       |   |           subexpr.cpython-312.pyc
+|   |       |   |           target.cpython-312.pyc
+|   |       |   |           trigger.cpython-312.pyc
+|   |       |   |           update.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---test
+|   |       |   |   |   config.py
+|   |       |   |   |   data.py
+|   |       |   |   |   helpers.py
+|   |       |   |   |   testapi.py
+|   |       |   |   |   testargs.py
+|   |       |   |   |   testcheck.py
+|   |       |   |   |   testcmdline.py
+|   |       |   |   |   testconstraints.py
+|   |       |   |   |   testdaemon.py
+|   |       |   |   |   testdeps.py
+|   |       |   |   |   testdiff.py
+|   |       |   |   |   testerrorstream.py
+|   |       |   |   |   testfinegrained.py
+|   |       |   |   |   testfinegrainedcache.py
+|   |       |   |   |   testformatter.py
+|   |       |   |   |   testfscache.py
+|   |       |   |   |   testgraph.py
+|   |       |   |   |   testinfer.py
+|   |       |   |   |   testipc.py
+|   |       |   |   |   testmerge.py
+|   |       |   |   |   testmodulefinder.py
+|   |       |   |   |   testmypyc.py
+|   |       |   |   |   testoutput.py
+|   |       |   |   |   testparse.py
+|   |       |   |   |   testpep561.py
+|   |       |   |   |   testpythoneval.py
+|   |       |   |   |   testreports.py
+|   |       |   |   |   testsemanal.py
+|   |       |   |   |   testsolve.py
+|   |       |   |   |   teststubgen.py
+|   |       |   |   |   teststubinfo.py
+|   |       |   |   |   teststubtest.py
+|   |       |   |   |   testsubtypes.py
+|   |       |   |   |   testtransform.py
+|   |       |   |   |   testtypegen.py
+|   |       |   |   |   testtypes.py
+|   |       |   |   |   testutil.py
+|   |       |   |   |   test_config_parser.py
+|   |       |   |   |   test_find_sources.py
+|   |       |   |   |   test_ref_info.py
+|   |       |   |   |   typefixture.py
+|   |       |   |   |   update_data.py
+|   |       |   |   |   visitors.cp312-win_amd64.pyd
+|   |       |   |   |   visitors.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   +---meta
+|   |       |   |   |   |   test_diff_helper.py
+|   |       |   |   |   |   test_parse_data.py
+|   |       |   |   |   |   test_update_data.py
+|   |       |   |   |   |   _pytest.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           test_diff_helper.cpython-312.pyc
+|   |       |   |   |           test_parse_data.cpython-312.pyc
+|   |       |   |   |           test_update_data.cpython-312.pyc
+|   |       |   |   |           _pytest.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   \---__pycache__
+|   |       |   |           config.cpython-312.pyc
+|   |       |   |           data.cpython-312.pyc
+|   |       |   |           helpers.cpython-312.pyc
+|   |       |   |           testapi.cpython-312.pyc
+|   |       |   |           testargs.cpython-312.pyc
+|   |       |   |           testcheck.cpython-312.pyc
+|   |       |   |           testcmdline.cpython-312.pyc
+|   |       |   |           testconstraints.cpython-312.pyc
+|   |       |   |           testdaemon.cpython-312.pyc
+|   |       |   |           testdeps.cpython-312.pyc
+|   |       |   |           testdiff.cpython-312.pyc
+|   |       |   |           testerrorstream.cpython-312.pyc
+|   |       |   |           testfinegrained.cpython-312.pyc
+|   |       |   |           testfinegrainedcache.cpython-312.pyc
+|   |       |   |           testformatter.cpython-312.pyc
+|   |       |   |           testfscache.cpython-312.pyc
+|   |       |   |           testgraph.cpython-312.pyc
+|   |       |   |           testinfer.cpython-312.pyc
+|   |       |   |           testipc.cpython-312.pyc
+|   |       |   |           testmerge.cpython-312.pyc
+|   |       |   |           testmodulefinder.cpython-312.pyc
+|   |       |   |           testmypyc.cpython-312.pyc
+|   |       |   |           testoutput.cpython-312.pyc
+|   |       |   |           testparse.cpython-312.pyc
+|   |       |   |           testpep561.cpython-312.pyc
+|   |       |   |           testpythoneval.cpython-312.pyc
+|   |       |   |           testreports.cpython-312.pyc
+|   |       |   |           testsemanal.cpython-312.pyc
+|   |       |   |           testsolve.cpython-312.pyc
+|   |       |   |           teststubgen.cpython-312.pyc
+|   |       |   |           teststubinfo.cpython-312.pyc
+|   |       |   |           teststubtest.cpython-312.pyc
+|   |       |   |           testsubtypes.cpython-312.pyc
+|   |       |   |           testtransform.cpython-312.pyc
+|   |       |   |           testtypegen.cpython-312.pyc
+|   |       |   |           testtypes.cpython-312.pyc
+|   |       |   |           testutil.cpython-312.pyc
+|   |       |   |           test_config_parser.cpython-312.pyc
+|   |       |   |           test_find_sources.cpython-312.pyc
+|   |       |   |           test_ref_info.cpython-312.pyc
+|   |       |   |           typefixture.cpython-312.pyc
+|   |       |   |           update_data.cpython-312.pyc
+|   |       |   |           visitors.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---typeshed
+|   |       |   |   |   LICENSE
+|   |       |   |   |   
+|   |       |   |   +---stdlib
+|   |       |   |   |   |   abc.pyi
+|   |       |   |   |   |   aifc.pyi
+|   |       |   |   |   |   annotationlib.pyi
+|   |       |   |   |   |   antigravity.pyi
+|   |       |   |   |   |   argparse.pyi
+|   |       |   |   |   |   array.pyi
+|   |       |   |   |   |   ast.pyi
+|   |       |   |   |   |   asynchat.pyi
+|   |       |   |   |   |   asyncore.pyi
+|   |       |   |   |   |   atexit.pyi
+|   |       |   |   |   |   audioop.pyi
+|   |       |   |   |   |   base64.pyi
+|   |       |   |   |   |   bdb.pyi
+|   |       |   |   |   |   binascii.pyi
+|   |       |   |   |   |   binhex.pyi
+|   |       |   |   |   |   bisect.pyi
+|   |       |   |   |   |   builtins.pyi
+|   |       |   |   |   |   bz2.pyi
+|   |       |   |   |   |   calendar.pyi
+|   |       |   |   |   |   cgi.pyi
+|   |       |   |   |   |   cgitb.pyi
+|   |       |   |   |   |   chunk.pyi
+|   |       |   |   |   |   cmath.pyi
+|   |       |   |   |   |   cmd.pyi
+|   |       |   |   |   |   code.pyi
+|   |       |   |   |   |   codecs.pyi
+|   |       |   |   |   |   codeop.pyi
+|   |       |   |   |   |   colorsys.pyi
+|   |       |   |   |   |   compileall.pyi
+|   |       |   |   |   |   configparser.pyi
+|   |       |   |   |   |   contextlib.pyi
+|   |       |   |   |   |   contextvars.pyi
+|   |       |   |   |   |   copy.pyi
+|   |       |   |   |   |   copyreg.pyi
+|   |       |   |   |   |   cProfile.pyi
+|   |       |   |   |   |   crypt.pyi
+|   |       |   |   |   |   csv.pyi
+|   |       |   |   |   |   dataclasses.pyi
+|   |       |   |   |   |   datetime.pyi
+|   |       |   |   |   |   decimal.pyi
+|   |       |   |   |   |   difflib.pyi
+|   |       |   |   |   |   dis.pyi
+|   |       |   |   |   |   doctest.pyi
+|   |       |   |   |   |   enum.pyi
+|   |       |   |   |   |   errno.pyi
+|   |       |   |   |   |   faulthandler.pyi
+|   |       |   |   |   |   fcntl.pyi
+|   |       |   |   |   |   filecmp.pyi
+|   |       |   |   |   |   fileinput.pyi
+|   |       |   |   |   |   fnmatch.pyi
+|   |       |   |   |   |   formatter.pyi
+|   |       |   |   |   |   fractions.pyi
+|   |       |   |   |   |   ftplib.pyi
+|   |       |   |   |   |   functools.pyi
+|   |       |   |   |   |   gc.pyi
+|   |       |   |   |   |   genericpath.pyi
+|   |       |   |   |   |   getopt.pyi
+|   |       |   |   |   |   getpass.pyi
+|   |       |   |   |   |   gettext.pyi
+|   |       |   |   |   |   glob.pyi
+|   |       |   |   |   |   graphlib.pyi
+|   |       |   |   |   |   grp.pyi
+|   |       |   |   |   |   gzip.pyi
+|   |       |   |   |   |   hashlib.pyi
+|   |       |   |   |   |   heapq.pyi
+|   |       |   |   |   |   hmac.pyi
+|   |       |   |   |   |   imaplib.pyi
+|   |       |   |   |   |   imghdr.pyi
+|   |       |   |   |   |   imp.pyi
+|   |       |   |   |   |   inspect.pyi
+|   |       |   |   |   |   io.pyi
+|   |       |   |   |   |   ipaddress.pyi
+|   |       |   |   |   |   itertools.pyi
+|   |       |   |   |   |   keyword.pyi
+|   |       |   |   |   |   linecache.pyi
+|   |       |   |   |   |   locale.pyi
+|   |       |   |   |   |   lzma.pyi
+|   |       |   |   |   |   mailbox.pyi
+|   |       |   |   |   |   mailcap.pyi
+|   |       |   |   |   |   marshal.pyi
+|   |       |   |   |   |   math.pyi
+|   |       |   |   |   |   mimetypes.pyi
+|   |       |   |   |   |   mmap.pyi
+|   |       |   |   |   |   modulefinder.pyi
+|   |       |   |   |   |   msvcrt.pyi
+|   |       |   |   |   |   netrc.pyi
+|   |       |   |   |   |   nis.pyi
+|   |       |   |   |   |   nntplib.pyi
+|   |       |   |   |   |   nt.pyi
+|   |       |   |   |   |   ntpath.pyi
+|   |       |   |   |   |   nturl2path.pyi
+|   |       |   |   |   |   numbers.pyi
+|   |       |   |   |   |   opcode.pyi
+|   |       |   |   |   |   operator.pyi
+|   |       |   |   |   |   optparse.pyi
+|   |       |   |   |   |   ossaudiodev.pyi
+|   |       |   |   |   |   parser.pyi
+|   |       |   |   |   |   pdb.pyi
+|   |       |   |   |   |   pickle.pyi
+|   |       |   |   |   |   pickletools.pyi
+|   |       |   |   |   |   pipes.pyi
+|   |       |   |   |   |   pkgutil.pyi
+|   |       |   |   |   |   platform.pyi
+|   |       |   |   |   |   plistlib.pyi
+|   |       |   |   |   |   poplib.pyi
+|   |       |   |   |   |   posix.pyi
+|   |       |   |   |   |   posixpath.pyi
+|   |       |   |   |   |   pprint.pyi
+|   |       |   |   |   |   profile.pyi
+|   |       |   |   |   |   pstats.pyi
+|   |       |   |   |   |   pty.pyi
+|   |       |   |   |   |   pwd.pyi
+|   |       |   |   |   |   pyclbr.pyi
+|   |       |   |   |   |   pydoc.pyi
+|   |       |   |   |   |   py_compile.pyi
+|   |       |   |   |   |   queue.pyi
+|   |       |   |   |   |   quopri.pyi
+|   |       |   |   |   |   random.pyi
+|   |       |   |   |   |   re.pyi
+|   |       |   |   |   |   readline.pyi
+|   |       |   |   |   |   reprlib.pyi
+|   |       |   |   |   |   resource.pyi
+|   |       |   |   |   |   rlcompleter.pyi
+|   |       |   |   |   |   runpy.pyi
+|   |       |   |   |   |   sched.pyi
+|   |       |   |   |   |   secrets.pyi
+|   |       |   |   |   |   select.pyi
+|   |       |   |   |   |   selectors.pyi
+|   |       |   |   |   |   shelve.pyi
+|   |       |   |   |   |   shlex.pyi
+|   |       |   |   |   |   shutil.pyi
+|   |       |   |   |   |   signal.pyi
+|   |       |   |   |   |   site.pyi
+|   |       |   |   |   |   smtpd.pyi
+|   |       |   |   |   |   smtplib.pyi
+|   |       |   |   |   |   sndhdr.pyi
+|   |       |   |   |   |   socket.pyi
+|   |       |   |   |   |   socketserver.pyi
+|   |       |   |   |   |   spwd.pyi
+|   |       |   |   |   |   sre_compile.pyi
+|   |       |   |   |   |   sre_constants.pyi
+|   |       |   |   |   |   sre_parse.pyi
+|   |       |   |   |   |   ssl.pyi
+|   |       |   |   |   |   stat.pyi
+|   |       |   |   |   |   statistics.pyi
+|   |       |   |   |   |   stringprep.pyi
+|   |       |   |   |   |   struct.pyi
+|   |       |   |   |   |   subprocess.pyi
+|   |       |   |   |   |   sunau.pyi
+|   |       |   |   |   |   symbol.pyi
+|   |       |   |   |   |   symtable.pyi
+|   |       |   |   |   |   sysconfig.pyi
+|   |       |   |   |   |   syslog.pyi
+|   |       |   |   |   |   tabnanny.pyi
+|   |       |   |   |   |   tarfile.pyi
+|   |       |   |   |   |   telnetlib.pyi
+|   |       |   |   |   |   tempfile.pyi
+|   |       |   |   |   |   termios.pyi
+|   |       |   |   |   |   textwrap.pyi
+|   |       |   |   |   |   this.pyi
+|   |       |   |   |   |   threading.pyi
+|   |       |   |   |   |   time.pyi
+|   |       |   |   |   |   timeit.pyi
+|   |       |   |   |   |   token.pyi
+|   |       |   |   |   |   tokenize.pyi
+|   |       |   |   |   |   tomllib.pyi
+|   |       |   |   |   |   trace.pyi
+|   |       |   |   |   |   traceback.pyi
+|   |       |   |   |   |   tracemalloc.pyi
+|   |       |   |   |   |   tty.pyi
+|   |       |   |   |   |   turtle.pyi
+|   |       |   |   |   |   types.pyi
+|   |       |   |   |   |   typing.pyi
+|   |       |   |   |   |   typing_extensions.pyi
+|   |       |   |   |   |   unicodedata.pyi
+|   |       |   |   |   |   uu.pyi
+|   |       |   |   |   |   uuid.pyi
+|   |       |   |   |   |   VERSIONS
+|   |       |   |   |   |   warnings.pyi
+|   |       |   |   |   |   wave.pyi
+|   |       |   |   |   |   weakref.pyi
+|   |       |   |   |   |   webbrowser.pyi
+|   |       |   |   |   |   winreg.pyi
+|   |       |   |   |   |   winsound.pyi
+|   |       |   |   |   |   xdrlib.pyi
+|   |       |   |   |   |   xxlimited.pyi
+|   |       |   |   |   |   zipapp.pyi
+|   |       |   |   |   |   zipimport.pyi
+|   |       |   |   |   |   zlib.pyi
+|   |       |   |   |   |   _ast.pyi
+|   |       |   |   |   |   _asyncio.pyi
+|   |       |   |   |   |   _bisect.pyi
+|   |       |   |   |   |   _blake2.pyi
+|   |       |   |   |   |   _bootlocale.pyi
+|   |       |   |   |   |   _bz2.pyi
+|   |       |   |   |   |   _codecs.pyi
+|   |       |   |   |   |   _collections_abc.pyi
+|   |       |   |   |   |   _compat_pickle.pyi
+|   |       |   |   |   |   _compression.pyi
+|   |       |   |   |   |   _contextvars.pyi
+|   |       |   |   |   |   _csv.pyi
+|   |       |   |   |   |   _ctypes.pyi
+|   |       |   |   |   |   _curses.pyi
+|   |       |   |   |   |   _curses_panel.pyi
+|   |       |   |   |   |   _dbm.pyi
+|   |       |   |   |   |   _decimal.pyi
+|   |       |   |   |   |   _frozen_importlib.pyi
+|   |       |   |   |   |   _frozen_importlib_external.pyi
+|   |       |   |   |   |   _gdbm.pyi
+|   |       |   |   |   |   _hashlib.pyi
+|   |       |   |   |   |   _heapq.pyi
+|   |       |   |   |   |   _imp.pyi
+|   |       |   |   |   |   _interpchannels.pyi
+|   |       |   |   |   |   _interpqueues.pyi
+|   |       |   |   |   |   _interpreters.pyi
+|   |       |   |   |   |   _io.pyi
+|   |       |   |   |   |   _json.pyi
+|   |       |   |   |   |   _locale.pyi
+|   |       |   |   |   |   _lsprof.pyi
+|   |       |   |   |   |   _lzma.pyi
+|   |       |   |   |   |   _markupbase.pyi
+|   |       |   |   |   |   _msi.pyi
+|   |       |   |   |   |   _multibytecodec.pyi
+|   |       |   |   |   |   _operator.pyi
+|   |       |   |   |   |   _osx_support.pyi
+|   |       |   |   |   |   _pickle.pyi
+|   |       |   |   |   |   _posixsubprocess.pyi
+|   |       |   |   |   |   _pydecimal.pyi
+|   |       |   |   |   |   _py_abc.pyi
+|   |       |   |   |   |   _queue.pyi
+|   |       |   |   |   |   _random.pyi
+|   |       |   |   |   |   _sitebuiltins.pyi
+|   |       |   |   |   |   _socket.pyi
+|   |       |   |   |   |   _sqlite3.pyi
+|   |       |   |   |   |   _ssl.pyi
+|   |       |   |   |   |   _stat.pyi
+|   |       |   |   |   |   _struct.pyi
+|   |       |   |   |   |   _thread.pyi
+|   |       |   |   |   |   _threading_local.pyi
+|   |       |   |   |   |   _tkinter.pyi
+|   |       |   |   |   |   _tracemalloc.pyi
+|   |       |   |   |   |   _warnings.pyi
+|   |       |   |   |   |   _weakref.pyi
+|   |       |   |   |   |   _weakrefset.pyi
+|   |       |   |   |   |   _winapi.pyi
+|   |       |   |   |   |   __future__.pyi
+|   |       |   |   |   |   __main__.pyi
+|   |       |   |   |   |   
+|   |       |   |   |   +---asyncio
+|   |       |   |   |   |       base_events.pyi
+|   |       |   |   |   |       base_futures.pyi
+|   |       |   |   |   |       base_subprocess.pyi
+|   |       |   |   |   |       base_tasks.pyi
+|   |       |   |   |   |       constants.pyi
+|   |       |   |   |   |       coroutines.pyi
+|   |       |   |   |   |       events.pyi
+|   |       |   |   |   |       exceptions.pyi
+|   |       |   |   |   |       format_helpers.pyi
+|   |       |   |   |   |       futures.pyi
+|   |       |   |   |   |       graph.pyi
+|   |       |   |   |   |       locks.pyi
+|   |       |   |   |   |       log.pyi
+|   |       |   |   |   |       mixins.pyi
+|   |       |   |   |   |       proactor_events.pyi
+|   |       |   |   |   |       protocols.pyi
+|   |       |   |   |   |       queues.pyi
+|   |       |   |   |   |       runners.pyi
+|   |       |   |   |   |       selector_events.pyi
+|   |       |   |   |   |       sslproto.pyi
+|   |       |   |   |   |       staggered.pyi
+|   |       |   |   |   |       streams.pyi
+|   |       |   |   |   |       subprocess.pyi
+|   |       |   |   |   |       taskgroups.pyi
+|   |       |   |   |   |       tasks.pyi
+|   |       |   |   |   |       threads.pyi
+|   |       |   |   |   |       timeouts.pyi
+|   |       |   |   |   |       transports.pyi
+|   |       |   |   |   |       trsock.pyi
+|   |       |   |   |   |       unix_events.pyi
+|   |       |   |   |   |       windows_events.pyi
+|   |       |   |   |   |       windows_utils.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---collections
+|   |       |   |   |   |       abc.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---compression
+|   |       |   |   |   |   |   __init__.pyi
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   +---bz2
+|   |       |   |   |   |   |       __init__.pyi
+|   |       |   |   |   |   |       
+|   |       |   |   |   |   +---gzip
+|   |       |   |   |   |   |       __init__.pyi
+|   |       |   |   |   |   |       
+|   |       |   |   |   |   +---lzma
+|   |       |   |   |   |   |       __init__.pyi
+|   |       |   |   |   |   |       
+|   |       |   |   |   |   +---zlib
+|   |       |   |   |   |   |       __init__.pyi
+|   |       |   |   |   |   |       
+|   |       |   |   |   |   \---_common
+|   |       |   |   |   |           _streams.pyi
+|   |       |   |   |   |           __init__.pyi
+|   |       |   |   |   |           
+|   |       |   |   |   +---concurrent
+|   |       |   |   |   |   |   __init__.pyi
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---futures
+|   |       |   |   |   |           interpreter.pyi
+|   |       |   |   |   |           process.pyi
+|   |       |   |   |   |           thread.pyi
+|   |       |   |   |   |           _base.pyi
+|   |       |   |   |   |           __init__.pyi
+|   |       |   |   |   |           
+|   |       |   |   |   +---ctypes
+|   |       |   |   |   |   |   util.pyi
+|   |       |   |   |   |   |   wintypes.pyi
+|   |       |   |   |   |   |   _endian.pyi
+|   |       |   |   |   |   |   __init__.pyi
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---macholib
+|   |       |   |   |   |           dyld.pyi
+|   |       |   |   |   |           dylib.pyi
+|   |       |   |   |   |           framework.pyi
+|   |       |   |   |   |           __init__.pyi
+|   |       |   |   |   |           
+|   |       |   |   |   +---curses
+|   |       |   |   |   |       ascii.pyi
+|   |       |   |   |   |       has_key.pyi
+|   |       |   |   |   |       panel.pyi
+|   |       |   |   |   |       textpad.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---dbm
+|   |       |   |   |   |       dumb.pyi
+|   |       |   |   |   |       gnu.pyi
+|   |       |   |   |   |       ndbm.pyi
+|   |       |   |   |   |       sqlite3.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---distutils
+|   |       |   |   |   |   |   archive_util.pyi
+|   |       |   |   |   |   |   bcppcompiler.pyi
+|   |       |   |   |   |   |   ccompiler.pyi
+|   |       |   |   |   |   |   cmd.pyi
+|   |       |   |   |   |   |   config.pyi
+|   |       |   |   |   |   |   core.pyi
+|   |       |   |   |   |   |   cygwinccompiler.pyi
+|   |       |   |   |   |   |   debug.pyi
+|   |       |   |   |   |   |   dep_util.pyi
+|   |       |   |   |   |   |   dir_util.pyi
+|   |       |   |   |   |   |   dist.pyi
+|   |       |   |   |   |   |   errors.pyi
+|   |       |   |   |   |   |   extension.pyi
+|   |       |   |   |   |   |   fancy_getopt.pyi
+|   |       |   |   |   |   |   filelist.pyi
+|   |       |   |   |   |   |   file_util.pyi
+|   |       |   |   |   |   |   log.pyi
+|   |       |   |   |   |   |   msvccompiler.pyi
+|   |       |   |   |   |   |   spawn.pyi
+|   |       |   |   |   |   |   sysconfig.pyi
+|   |       |   |   |   |   |   text_file.pyi
+|   |       |   |   |   |   |   unixccompiler.pyi
+|   |       |   |   |   |   |   util.pyi
+|   |       |   |   |   |   |   version.pyi
+|   |       |   |   |   |   |   _msvccompiler.pyi
+|   |       |   |   |   |   |   __init__.pyi
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---command
+|   |       |   |   |   |           bdist.pyi
+|   |       |   |   |   |           bdist_dumb.pyi
+|   |       |   |   |   |           bdist_msi.pyi
+|   |       |   |   |   |           bdist_packager.pyi
+|   |       |   |   |   |           bdist_rpm.pyi
+|   |       |   |   |   |           bdist_wininst.pyi
+|   |       |   |   |   |           build.pyi
+|   |       |   |   |   |           build_clib.pyi
+|   |       |   |   |   |           build_ext.pyi
+|   |       |   |   |   |           build_py.pyi
+|   |       |   |   |   |           build_scripts.pyi
+|   |       |   |   |   |           check.pyi
+|   |       |   |   |   |           clean.pyi
+|   |       |   |   |   |           config.pyi
+|   |       |   |   |   |           install.pyi
+|   |       |   |   |   |           install_data.pyi
+|   |       |   |   |   |           install_egg_info.pyi
+|   |       |   |   |   |           install_headers.pyi
+|   |       |   |   |   |           install_lib.pyi
+|   |       |   |   |   |           install_scripts.pyi
+|   |       |   |   |   |           register.pyi
+|   |       |   |   |   |           sdist.pyi
+|   |       |   |   |   |           upload.pyi
+|   |       |   |   |   |           __init__.pyi
+|   |       |   |   |   |           
+|   |       |   |   |   +---email
+|   |       |   |   |   |   |   base64mime.pyi
+|   |       |   |   |   |   |   charset.pyi
+|   |       |   |   |   |   |   contentmanager.pyi
+|   |       |   |   |   |   |   encoders.pyi
+|   |       |   |   |   |   |   errors.pyi
+|   |       |   |   |   |   |   feedparser.pyi
+|   |       |   |   |   |   |   generator.pyi
+|   |       |   |   |   |   |   header.pyi
+|   |       |   |   |   |   |   headerregistry.pyi
+|   |       |   |   |   |   |   iterators.pyi
+|   |       |   |   |   |   |   message.pyi
+|   |       |   |   |   |   |   parser.pyi
+|   |       |   |   |   |   |   policy.pyi
+|   |       |   |   |   |   |   quoprimime.pyi
+|   |       |   |   |   |   |   utils.pyi
+|   |       |   |   |   |   |   _header_value_parser.pyi
+|   |       |   |   |   |   |   _policybase.pyi
+|   |       |   |   |   |   |   __init__.pyi
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---mime
+|   |       |   |   |   |           application.pyi
+|   |       |   |   |   |           audio.pyi
+|   |       |   |   |   |           base.pyi
+|   |       |   |   |   |           image.pyi
+|   |       |   |   |   |           message.pyi
+|   |       |   |   |   |           multipart.pyi
+|   |       |   |   |   |           nonmultipart.pyi
+|   |       |   |   |   |           text.pyi
+|   |       |   |   |   |           __init__.pyi
+|   |       |   |   |   |           
+|   |       |   |   |   +---encodings
+|   |       |   |   |   |       aliases.pyi
+|   |       |   |   |   |       ascii.pyi
+|   |       |   |   |   |       base64_codec.pyi
+|   |       |   |   |   |       big5.pyi
+|   |       |   |   |   |       big5hkscs.pyi
+|   |       |   |   |   |       bz2_codec.pyi
+|   |       |   |   |   |       charmap.pyi
+|   |       |   |   |   |       cp037.pyi
+|   |       |   |   |   |       cp1006.pyi
+|   |       |   |   |   |       cp1026.pyi
+|   |       |   |   |   |       cp1125.pyi
+|   |       |   |   |   |       cp1140.pyi
+|   |       |   |   |   |       cp1250.pyi
+|   |       |   |   |   |       cp1251.pyi
+|   |       |   |   |   |       cp1252.pyi
+|   |       |   |   |   |       cp1253.pyi
+|   |       |   |   |   |       cp1254.pyi
+|   |       |   |   |   |       cp1255.pyi
+|   |       |   |   |   |       cp1256.pyi
+|   |       |   |   |   |       cp1257.pyi
+|   |       |   |   |   |       cp1258.pyi
+|   |       |   |   |   |       cp273.pyi
+|   |       |   |   |   |       cp424.pyi
+|   |       |   |   |   |       cp437.pyi
+|   |       |   |   |   |       cp500.pyi
+|   |       |   |   |   |       cp720.pyi
+|   |       |   |   |   |       cp737.pyi
+|   |       |   |   |   |       cp775.pyi
+|   |       |   |   |   |       cp850.pyi
+|   |       |   |   |   |       cp852.pyi
+|   |       |   |   |   |       cp855.pyi
+|   |       |   |   |   |       cp856.pyi
+|   |       |   |   |   |       cp857.pyi
+|   |       |   |   |   |       cp858.pyi
+|   |       |   |   |   |       cp860.pyi
+|   |       |   |   |   |       cp861.pyi
+|   |       |   |   |   |       cp862.pyi
+|   |       |   |   |   |       cp863.pyi
+|   |       |   |   |   |       cp864.pyi
+|   |       |   |   |   |       cp865.pyi
+|   |       |   |   |   |       cp866.pyi
+|   |       |   |   |   |       cp869.pyi
+|   |       |   |   |   |       cp874.pyi
+|   |       |   |   |   |       cp875.pyi
+|   |       |   |   |   |       cp932.pyi
+|   |       |   |   |   |       cp949.pyi
+|   |       |   |   |   |       cp950.pyi
+|   |       |   |   |   |       euc_jisx0213.pyi
+|   |       |   |   |   |       euc_jis_2004.pyi
+|   |       |   |   |   |       euc_jp.pyi
+|   |       |   |   |   |       euc_kr.pyi
+|   |       |   |   |   |       gb18030.pyi
+|   |       |   |   |   |       gb2312.pyi
+|   |       |   |   |   |       gbk.pyi
+|   |       |   |   |   |       hex_codec.pyi
+|   |       |   |   |   |       hp_roman8.pyi
+|   |       |   |   |   |       hz.pyi
+|   |       |   |   |   |       idna.pyi
+|   |       |   |   |   |       iso2022_jp.pyi
+|   |       |   |   |   |       iso2022_jp_1.pyi
+|   |       |   |   |   |       iso2022_jp_2.pyi
+|   |       |   |   |   |       iso2022_jp_2004.pyi
+|   |       |   |   |   |       iso2022_jp_3.pyi
+|   |       |   |   |   |       iso2022_jp_ext.pyi
+|   |       |   |   |   |       iso2022_kr.pyi
+|   |       |   |   |   |       iso8859_1.pyi
+|   |       |   |   |   |       iso8859_10.pyi
+|   |       |   |   |   |       iso8859_11.pyi
+|   |       |   |   |   |       iso8859_13.pyi
+|   |       |   |   |   |       iso8859_14.pyi
+|   |       |   |   |   |       iso8859_15.pyi
+|   |       |   |   |   |       iso8859_16.pyi
+|   |       |   |   |   |       iso8859_2.pyi
+|   |       |   |   |   |       iso8859_3.pyi
+|   |       |   |   |   |       iso8859_4.pyi
+|   |       |   |   |   |       iso8859_5.pyi
+|   |       |   |   |   |       iso8859_6.pyi
+|   |       |   |   |   |       iso8859_7.pyi
+|   |       |   |   |   |       iso8859_8.pyi
+|   |       |   |   |   |       iso8859_9.pyi
+|   |       |   |   |   |       johab.pyi
+|   |       |   |   |   |       koi8_r.pyi
+|   |       |   |   |   |       koi8_t.pyi
+|   |       |   |   |   |       koi8_u.pyi
+|   |       |   |   |   |       kz1048.pyi
+|   |       |   |   |   |       latin_1.pyi
+|   |       |   |   |   |       mac_arabic.pyi
+|   |       |   |   |   |       mac_croatian.pyi
+|   |       |   |   |   |       mac_cyrillic.pyi
+|   |       |   |   |   |       mac_farsi.pyi
+|   |       |   |   |   |       mac_greek.pyi
+|   |       |   |   |   |       mac_iceland.pyi
+|   |       |   |   |   |       mac_latin2.pyi
+|   |       |   |   |   |       mac_roman.pyi
+|   |       |   |   |   |       mac_romanian.pyi
+|   |       |   |   |   |       mac_turkish.pyi
+|   |       |   |   |   |       mbcs.pyi
+|   |       |   |   |   |       oem.pyi
+|   |       |   |   |   |       palmos.pyi
+|   |       |   |   |   |       ptcp154.pyi
+|   |       |   |   |   |       punycode.pyi
+|   |       |   |   |   |       quopri_codec.pyi
+|   |       |   |   |   |       raw_unicode_escape.pyi
+|   |       |   |   |   |       rot_13.pyi
+|   |       |   |   |   |       shift_jis.pyi
+|   |       |   |   |   |       shift_jisx0213.pyi
+|   |       |   |   |   |       shift_jis_2004.pyi
+|   |       |   |   |   |       tis_620.pyi
+|   |       |   |   |   |       undefined.pyi
+|   |       |   |   |   |       unicode_escape.pyi
+|   |       |   |   |   |       utf_16.pyi
+|   |       |   |   |   |       utf_16_be.pyi
+|   |       |   |   |   |       utf_16_le.pyi
+|   |       |   |   |   |       utf_32.pyi
+|   |       |   |   |   |       utf_32_be.pyi
+|   |       |   |   |   |       utf_32_le.pyi
+|   |       |   |   |   |       utf_7.pyi
+|   |       |   |   |   |       utf_8.pyi
+|   |       |   |   |   |       utf_8_sig.pyi
+|   |       |   |   |   |       uu_codec.pyi
+|   |       |   |   |   |       zlib_codec.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---ensurepip
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---html
+|   |       |   |   |   |       entities.pyi
+|   |       |   |   |   |       parser.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---http
+|   |       |   |   |   |       client.pyi
+|   |       |   |   |   |       cookiejar.pyi
+|   |       |   |   |   |       cookies.pyi
+|   |       |   |   |   |       server.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---importlib
+|   |       |   |   |   |   |   abc.pyi
+|   |       |   |   |   |   |   machinery.pyi
+|   |       |   |   |   |   |   readers.pyi
+|   |       |   |   |   |   |   simple.pyi
+|   |       |   |   |   |   |   util.pyi
+|   |       |   |   |   |   |   _abc.pyi
+|   |       |   |   |   |   |   _bootstrap.pyi
+|   |       |   |   |   |   |   _bootstrap_external.pyi
+|   |       |   |   |   |   |   __init__.pyi
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   +---metadata
+|   |       |   |   |   |   |       diagnose.pyi
+|   |       |   |   |   |   |       _meta.pyi
+|   |       |   |   |   |   |       __init__.pyi
+|   |       |   |   |   |   |       
+|   |       |   |   |   |   \---resources
+|   |       |   |   |   |           abc.pyi
+|   |       |   |   |   |           readers.pyi
+|   |       |   |   |   |           simple.pyi
+|   |       |   |   |   |           _common.pyi
+|   |       |   |   |   |           _functional.pyi
+|   |       |   |   |   |           __init__.pyi
+|   |       |   |   |   |           
+|   |       |   |   |   +---json
+|   |       |   |   |   |       decoder.pyi
+|   |       |   |   |   |       encoder.pyi
+|   |       |   |   |   |       scanner.pyi
+|   |       |   |   |   |       tool.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---lib2to3
+|   |       |   |   |   |   |   btm_matcher.pyi
+|   |       |   |   |   |   |   fixer_base.pyi
+|   |       |   |   |   |   |   main.pyi
+|   |       |   |   |   |   |   pygram.pyi
+|   |       |   |   |   |   |   pytree.pyi
+|   |       |   |   |   |   |   refactor.pyi
+|   |       |   |   |   |   |   __init__.pyi
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   +---fixes
+|   |       |   |   |   |   |       fix_apply.pyi
+|   |       |   |   |   |   |       fix_asserts.pyi
+|   |       |   |   |   |   |       fix_basestring.pyi
+|   |       |   |   |   |   |       fix_buffer.pyi
+|   |       |   |   |   |   |       fix_dict.pyi
+|   |       |   |   |   |   |       fix_except.pyi
+|   |       |   |   |   |   |       fix_exec.pyi
+|   |       |   |   |   |   |       fix_execfile.pyi
+|   |       |   |   |   |   |       fix_exitfunc.pyi
+|   |       |   |   |   |   |       fix_filter.pyi
+|   |       |   |   |   |   |       fix_funcattrs.pyi
+|   |       |   |   |   |   |       fix_future.pyi
+|   |       |   |   |   |   |       fix_getcwdu.pyi
+|   |       |   |   |   |   |       fix_has_key.pyi
+|   |       |   |   |   |   |       fix_idioms.pyi
+|   |       |   |   |   |   |       fix_import.pyi
+|   |       |   |   |   |   |       fix_imports.pyi
+|   |       |   |   |   |   |       fix_imports2.pyi
+|   |       |   |   |   |   |       fix_input.pyi
+|   |       |   |   |   |   |       fix_intern.pyi
+|   |       |   |   |   |   |       fix_isinstance.pyi
+|   |       |   |   |   |   |       fix_itertools.pyi
+|   |       |   |   |   |   |       fix_itertools_imports.pyi
+|   |       |   |   |   |   |       fix_long.pyi
+|   |       |   |   |   |   |       fix_map.pyi
+|   |       |   |   |   |   |       fix_metaclass.pyi
+|   |       |   |   |   |   |       fix_methodattrs.pyi
+|   |       |   |   |   |   |       fix_ne.pyi
+|   |       |   |   |   |   |       fix_next.pyi
+|   |       |   |   |   |   |       fix_nonzero.pyi
+|   |       |   |   |   |   |       fix_numliterals.pyi
+|   |       |   |   |   |   |       fix_operator.pyi
+|   |       |   |   |   |   |       fix_paren.pyi
+|   |       |   |   |   |   |       fix_print.pyi
+|   |       |   |   |   |   |       fix_raise.pyi
+|   |       |   |   |   |   |       fix_raw_input.pyi
+|   |       |   |   |   |   |       fix_reduce.pyi
+|   |       |   |   |   |   |       fix_reload.pyi
+|   |       |   |   |   |   |       fix_renames.pyi
+|   |       |   |   |   |   |       fix_repr.pyi
+|   |       |   |   |   |   |       fix_set_literal.pyi
+|   |       |   |   |   |   |       fix_standarderror.pyi
+|   |       |   |   |   |   |       fix_sys_exc.pyi
+|   |       |   |   |   |   |       fix_throw.pyi
+|   |       |   |   |   |   |       fix_tuple_params.pyi
+|   |       |   |   |   |   |       fix_types.pyi
+|   |       |   |   |   |   |       fix_unicode.pyi
+|   |       |   |   |   |   |       fix_urllib.pyi
+|   |       |   |   |   |   |       fix_ws_comma.pyi
+|   |       |   |   |   |   |       fix_xrange.pyi
+|   |       |   |   |   |   |       fix_xreadlines.pyi
+|   |       |   |   |   |   |       fix_zip.pyi
+|   |       |   |   |   |   |       __init__.pyi
+|   |       |   |   |   |   |       
+|   |       |   |   |   |   \---pgen2
+|   |       |   |   |   |           driver.pyi
+|   |       |   |   |   |           grammar.pyi
+|   |       |   |   |   |           literals.pyi
+|   |       |   |   |   |           parse.pyi
+|   |       |   |   |   |           pgen.pyi
+|   |       |   |   |   |           token.pyi
+|   |       |   |   |   |           tokenize.pyi
+|   |       |   |   |   |           __init__.pyi
+|   |       |   |   |   |           
+|   |       |   |   |   +---logging
+|   |       |   |   |   |       config.pyi
+|   |       |   |   |   |       handlers.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---msilib
+|   |       |   |   |   |       schema.pyi
+|   |       |   |   |   |       sequence.pyi
+|   |       |   |   |   |       text.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---multiprocessing
+|   |       |   |   |   |   |   connection.pyi
+|   |       |   |   |   |   |   context.pyi
+|   |       |   |   |   |   |   forkserver.pyi
+|   |       |   |   |   |   |   heap.pyi
+|   |       |   |   |   |   |   managers.pyi
+|   |       |   |   |   |   |   pool.pyi
+|   |       |   |   |   |   |   popen_fork.pyi
+|   |       |   |   |   |   |   popen_forkserver.pyi
+|   |       |   |   |   |   |   popen_spawn_posix.pyi
+|   |       |   |   |   |   |   popen_spawn_win32.pyi
+|   |       |   |   |   |   |   process.pyi
+|   |       |   |   |   |   |   queues.pyi
+|   |       |   |   |   |   |   reduction.pyi
+|   |       |   |   |   |   |   resource_sharer.pyi
+|   |       |   |   |   |   |   resource_tracker.pyi
+|   |       |   |   |   |   |   sharedctypes.pyi
+|   |       |   |   |   |   |   shared_memory.pyi
+|   |       |   |   |   |   |   spawn.pyi
+|   |       |   |   |   |   |   synchronize.pyi
+|   |       |   |   |   |   |   util.pyi
+|   |       |   |   |   |   |   __init__.pyi
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---dummy
+|   |       |   |   |   |           connection.pyi
+|   |       |   |   |   |           __init__.pyi
+|   |       |   |   |   |           
+|   |       |   |   |   +---os
+|   |       |   |   |   |       path.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---pathlib
+|   |       |   |   |   |       types.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---pydoc_data
+|   |       |   |   |   |       topics.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---pyexpat
+|   |       |   |   |   |       errors.pyi
+|   |       |   |   |   |       model.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---sqlite3
+|   |       |   |   |   |       dbapi2.pyi
+|   |       |   |   |   |       dump.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---string
+|   |       |   |   |   |       templatelib.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---sys
+|   |       |   |   |   |       _monitoring.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---tkinter
+|   |       |   |   |   |       colorchooser.pyi
+|   |       |   |   |   |       commondialog.pyi
+|   |       |   |   |   |       constants.pyi
+|   |       |   |   |   |       dialog.pyi
+|   |       |   |   |   |       dnd.pyi
+|   |       |   |   |   |       filedialog.pyi
+|   |       |   |   |   |       font.pyi
+|   |       |   |   |   |       messagebox.pyi
+|   |       |   |   |   |       scrolledtext.pyi
+|   |       |   |   |   |       simpledialog.pyi
+|   |       |   |   |   |       tix.pyi
+|   |       |   |   |   |       ttk.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---unittest
+|   |       |   |   |   |       async_case.pyi
+|   |       |   |   |   |       case.pyi
+|   |       |   |   |   |       loader.pyi
+|   |       |   |   |   |       main.pyi
+|   |       |   |   |   |       mock.pyi
+|   |       |   |   |   |       result.pyi
+|   |       |   |   |   |       runner.pyi
+|   |       |   |   |   |       signals.pyi
+|   |       |   |   |   |       suite.pyi
+|   |       |   |   |   |       util.pyi
+|   |       |   |   |   |       _log.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---urllib
+|   |       |   |   |   |       error.pyi
+|   |       |   |   |   |       parse.pyi
+|   |       |   |   |   |       request.pyi
+|   |       |   |   |   |       response.pyi
+|   |       |   |   |   |       robotparser.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---venv
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---wsgiref
+|   |       |   |   |   |       handlers.pyi
+|   |       |   |   |   |       headers.pyi
+|   |       |   |   |   |       simple_server.pyi
+|   |       |   |   |   |       types.pyi
+|   |       |   |   |   |       util.pyi
+|   |       |   |   |   |       validate.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---xml
+|   |       |   |   |   |   |   __init__.pyi
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   +---dom
+|   |       |   |   |   |   |       domreg.pyi
+|   |       |   |   |   |   |       expatbuilder.pyi
+|   |       |   |   |   |   |       minicompat.pyi
+|   |       |   |   |   |   |       minidom.pyi
+|   |       |   |   |   |   |       NodeFilter.pyi
+|   |       |   |   |   |   |       pulldom.pyi
+|   |       |   |   |   |   |       xmlbuilder.pyi
+|   |       |   |   |   |   |       __init__.pyi
+|   |       |   |   |   |   |       
+|   |       |   |   |   |   +---etree
+|   |       |   |   |   |   |       cElementTree.pyi
+|   |       |   |   |   |   |       ElementInclude.pyi
+|   |       |   |   |   |   |       ElementPath.pyi
+|   |       |   |   |   |   |       ElementTree.pyi
+|   |       |   |   |   |   |       __init__.pyi
+|   |       |   |   |   |   |       
+|   |       |   |   |   |   +---parsers
+|   |       |   |   |   |   |   |   __init__.pyi
+|   |       |   |   |   |   |   |   
+|   |       |   |   |   |   |   \---expat
+|   |       |   |   |   |   |           errors.pyi
+|   |       |   |   |   |   |           model.pyi
+|   |       |   |   |   |   |           __init__.pyi
+|   |       |   |   |   |   |           
+|   |       |   |   |   |   \---sax
+|   |       |   |   |   |           expatreader.pyi
+|   |       |   |   |   |           handler.pyi
+|   |       |   |   |   |           saxutils.pyi
+|   |       |   |   |   |           xmlreader.pyi
+|   |       |   |   |   |           _exceptions.pyi
+|   |       |   |   |   |           __init__.pyi
+|   |       |   |   |   |           
+|   |       |   |   |   +---xmlrpc
+|   |       |   |   |   |       client.pyi
+|   |       |   |   |   |       server.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   +---zipfile
+|   |       |   |   |   |   |   __init__.pyi
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---_path
+|   |       |   |   |   |           glob.pyi
+|   |       |   |   |   |           __init__.pyi
+|   |       |   |   |   |           
+|   |       |   |   |   +---zoneinfo
+|   |       |   |   |   |       _common.pyi
+|   |       |   |   |   |       _tzpath.pyi
+|   |       |   |   |   |       __init__.pyi
+|   |       |   |   |   |       
+|   |       |   |   |   \---_typeshed
+|   |       |   |   |           dbapi.pyi
+|   |       |   |   |           importlib.pyi
+|   |       |   |   |           wsgi.pyi
+|   |       |   |   |           xml.pyi
+|   |       |   |   |           _type_checker_internals.pyi
+|   |       |   |   |           __init__.pyi
+|   |       |   |   |           
+|   |       |   |   \---stubs
+|   |       |   |       \---mypy-extensions
+|   |       |   |               mypy_extensions.pyi
+|   |       |   |               
+|   |       |   +---xml
+|   |       |   |       mypy-html.css
+|   |       |   |       mypy-html.xslt
+|   |       |   |       mypy-txt.xslt
+|   |       |   |       mypy.xsd
+|   |       |   |       
+|   |       |   \---__pycache__
+|   |       |           api.cpython-312.pyc
+|   |       |           applytype.cpython-312.pyc
+|   |       |           argmap.cpython-312.pyc
+|   |       |           binder.cpython-312.pyc
+|   |       |           bogus_type.cpython-312.pyc
+|   |       |           build.cpython-312.pyc
+|   |       |           checker.cpython-312.pyc
+|   |       |           checker_shared.cpython-312.pyc
+|   |       |           checker_state.cpython-312.pyc
+|   |       |           checkexpr.cpython-312.pyc
+|   |       |           checkmember.cpython-312.pyc
+|   |       |           checkpattern.cpython-312.pyc
+|   |       |           checkstrformat.cpython-312.pyc
+|   |       |           config_parser.cpython-312.pyc
+|   |       |           constant_fold.cpython-312.pyc
+|   |       |           constraints.cpython-312.pyc
+|   |       |           copytype.cpython-312.pyc
+|   |       |           defaults.cpython-312.pyc
+|   |       |           dmypy_os.cpython-312.pyc
+|   |       |           dmypy_server.cpython-312.pyc
+|   |       |           dmypy_util.cpython-312.pyc
+|   |       |           erasetype.cpython-312.pyc
+|   |       |           errorcodes.cpython-312.pyc
+|   |       |           errors.cpython-312.pyc
+|   |       |           error_formatter.cpython-312.pyc
+|   |       |           evalexpr.cpython-312.pyc
+|   |       |           expandtype.cpython-312.pyc
+|   |       |           exprtotype.cpython-312.pyc
+|   |       |           fastparse.cpython-312.pyc
+|   |       |           find_sources.cpython-312.pyc
+|   |       |           fixup.cpython-312.pyc
+|   |       |           freetree.cpython-312.pyc
+|   |       |           fscache.cpython-312.pyc
+|   |       |           fswatcher.cpython-312.pyc
+|   |       |           gclogger.cpython-312.pyc
+|   |       |           git.cpython-312.pyc
+|   |       |           graph_utils.cpython-312.pyc
+|   |       |           indirection.cpython-312.pyc
+|   |       |           infer.cpython-312.pyc
+|   |       |           inspections.cpython-312.pyc
+|   |       |           ipc.cpython-312.pyc
+|   |       |           join.cpython-312.pyc
+|   |       |           literals.cpython-312.pyc
+|   |       |           lookup.cpython-312.pyc
+|   |       |           main.cpython-312.pyc
+|   |       |           maptype.cpython-312.pyc
+|   |       |           meet.cpython-312.pyc
+|   |       |           memprofile.cpython-312.pyc
+|   |       |           messages.cpython-312.pyc
+|   |       |           message_registry.cpython-312.pyc
+|   |       |           metastore.cpython-312.pyc
+|   |       |           mixedtraverser.cpython-312.pyc
+|   |       |           modulefinder.cpython-312.pyc
+|   |       |           moduleinspect.cpython-312.pyc
+|   |       |           mro.cpython-312.pyc
+|   |       |           nodes.cpython-312.pyc
+|   |       |           operators.cpython-312.pyc
+|   |       |           options.cpython-312.pyc
+|   |       |           parse.cpython-312.pyc
+|   |       |           partially_defined.cpython-312.pyc
+|   |       |           patterns.cpython-312.pyc
+|   |       |           plugin.cpython-312.pyc
+|   |       |           pyinfo.cpython-312.pyc
+|   |       |           reachability.cpython-312.pyc
+|   |       |           refinfo.cpython-312.pyc
+|   |       |           renaming.cpython-312.pyc
+|   |       |           report.cpython-312.pyc
+|   |       |           scope.cpython-312.pyc
+|   |       |           semanal.cpython-312.pyc
+|   |       |           semanal_classprop.cpython-312.pyc
+|   |       |           semanal_enum.cpython-312.pyc
+|   |       |           semanal_infer.cpython-312.pyc
+|   |       |           semanal_main.cpython-312.pyc
+|   |       |           semanal_namedtuple.cpython-312.pyc
+|   |       |           semanal_newtype.cpython-312.pyc
+|   |       |           semanal_pass1.cpython-312.pyc
+|   |       |           semanal_shared.cpython-312.pyc
+|   |       |           semanal_typeargs.cpython-312.pyc
+|   |       |           semanal_typeddict.cpython-312.pyc
+|   |       |           sharedparse.cpython-312.pyc
+|   |       |           solve.cpython-312.pyc
+|   |       |           split_namespace.cpython-312.pyc
+|   |       |           state.cpython-312.pyc
+|   |       |           stats.cpython-312.pyc
+|   |       |           strconv.cpython-312.pyc
+|   |       |           stubdoc.cpython-312.pyc
+|   |       |           stubgen.cpython-312.pyc
+|   |       |           stubgenc.cpython-312.pyc
+|   |       |           stubinfo.cpython-312.pyc
+|   |       |           stubtest.cpython-312.pyc
+|   |       |           stubutil.cpython-312.pyc
+|   |       |           subtypes.cpython-312.pyc
+|   |       |           suggestions.cpython-312.pyc
+|   |       |           traverser.cpython-312.pyc
+|   |       |           treetransform.cpython-312.pyc
+|   |       |           tvar_scope.cpython-312.pyc
+|   |       |           typeanal.cpython-312.pyc
+|   |       |           typeops.cpython-312.pyc
+|   |       |           types.cpython-312.pyc
+|   |       |           typestate.cpython-312.pyc
+|   |       |           types_utils.cpython-312.pyc
+|   |       |           typetraverser.cpython-312.pyc
+|   |       |           typevars.cpython-312.pyc
+|   |       |           typevartuples.cpython-312.pyc
+|   |       |           type_visitor.cpython-312.pyc
+|   |       |           util.cpython-312.pyc
+|   |       |           version.cpython-312.pyc
+|   |       |           visitor.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           __main__.cpython-312.pyc
+|   |       |           
+|   |       +---mypy-1.17.1.dist-info
+|   |       |   |   entry_points.txt
+|   |       |   |   INSTALLER
+|   |       |   |   METADATA
+|   |       |   |   RECORD
+|   |       |   |   REQUESTED
+|   |       |   |   top_level.txt
+|   |       |   |   WHEEL
+|   |       |   |   
+|   |       |   \---licenses
+|   |       |           LICENSE
+|   |       |           
+|   |       +---mypyc
+|   |       |   |   annotate.cp312-win_amd64.pyd
+|   |       |   |   annotate.py
+|   |       |   |   build.cp312-win_amd64.pyd
+|   |       |   |   build.py
+|   |       |   |   common.cp312-win_amd64.pyd
+|   |       |   |   common.py
+|   |       |   |   crash.cp312-win_amd64.pyd
+|   |       |   |   crash.py
+|   |       |   |   errors.cp312-win_amd64.pyd
+|   |       |   |   errors.py
+|   |       |   |   namegen.cp312-win_amd64.pyd
+|   |       |   |   namegen.py
+|   |       |   |   options.cp312-win_amd64.pyd
+|   |       |   |   options.py
+|   |       |   |   py.typed
+|   |       |   |   rt_subtype.cp312-win_amd64.pyd
+|   |       |   |   rt_subtype.py
+|   |       |   |   sametype.cp312-win_amd64.pyd
+|   |       |   |   sametype.py
+|   |       |   |   subtype.cp312-win_amd64.pyd
+|   |       |   |   subtype.py
+|   |       |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   __init__.py
+|   |       |   |   __main__.py
+|   |       |   |   
+|   |       |   +---analysis
+|   |       |   |   |   attrdefined.cp312-win_amd64.pyd
+|   |       |   |   |   attrdefined.py
+|   |       |   |   |   blockfreq.cp312-win_amd64.pyd
+|   |       |   |   |   blockfreq.py
+|   |       |   |   |   dataflow.cp312-win_amd64.pyd
+|   |       |   |   |   dataflow.py
+|   |       |   |   |   ircheck.cp312-win_amd64.pyd
+|   |       |   |   |   ircheck.py
+|   |       |   |   |   selfleaks.cp312-win_amd64.pyd
+|   |       |   |   |   selfleaks.py
+|   |       |   |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           attrdefined.cpython-312.pyc
+|   |       |   |           blockfreq.cpython-312.pyc
+|   |       |   |           dataflow.cpython-312.pyc
+|   |       |   |           ircheck.cpython-312.pyc
+|   |       |   |           selfleaks.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---codegen
+|   |       |   |   |   cstring.cp312-win_amd64.pyd
+|   |       |   |   |   cstring.py
+|   |       |   |   |   emit.cp312-win_amd64.pyd
+|   |       |   |   |   emit.py
+|   |       |   |   |   emitclass.cp312-win_amd64.pyd
+|   |       |   |   |   emitclass.py
+|   |       |   |   |   emitfunc.cp312-win_amd64.pyd
+|   |       |   |   |   emitfunc.py
+|   |       |   |   |   emitmodule.cp312-win_amd64.pyd
+|   |       |   |   |   emitmodule.py
+|   |       |   |   |   emitwrapper.cp312-win_amd64.pyd
+|   |       |   |   |   emitwrapper.py
+|   |       |   |   |   literals.cp312-win_amd64.pyd
+|   |       |   |   |   literals.py
+|   |       |   |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           cstring.cpython-312.pyc
+|   |       |   |           emit.cpython-312.pyc
+|   |       |   |           emitclass.cpython-312.pyc
+|   |       |   |           emitfunc.cpython-312.pyc
+|   |       |   |           emitmodule.cpython-312.pyc
+|   |       |   |           emitwrapper.cpython-312.pyc
+|   |       |   |           literals.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---ir
+|   |       |   |   |   class_ir.cp312-win_amd64.pyd
+|   |       |   |   |   class_ir.py
+|   |       |   |   |   func_ir.cp312-win_amd64.pyd
+|   |       |   |   |   func_ir.py
+|   |       |   |   |   module_ir.cp312-win_amd64.pyd
+|   |       |   |   |   module_ir.py
+|   |       |   |   |   ops.cp312-win_amd64.pyd
+|   |       |   |   |   ops.py
+|   |       |   |   |   pprint.cp312-win_amd64.pyd
+|   |       |   |   |   pprint.py
+|   |       |   |   |   rtypes.cp312-win_amd64.pyd
+|   |       |   |   |   rtypes.py
+|   |       |   |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           class_ir.cpython-312.pyc
+|   |       |   |           func_ir.cpython-312.pyc
+|   |       |   |           module_ir.cpython-312.pyc
+|   |       |   |           ops.cpython-312.pyc
+|   |       |   |           pprint.cpython-312.pyc
+|   |       |   |           rtypes.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---irbuild
+|   |       |   |   |   ast_helpers.cp312-win_amd64.pyd
+|   |       |   |   |   ast_helpers.py
+|   |       |   |   |   builder.cp312-win_amd64.pyd
+|   |       |   |   |   builder.py
+|   |       |   |   |   callable_class.cp312-win_amd64.pyd
+|   |       |   |   |   callable_class.py
+|   |       |   |   |   classdef.cp312-win_amd64.pyd
+|   |       |   |   |   classdef.py
+|   |       |   |   |   constant_fold.cp312-win_amd64.pyd
+|   |       |   |   |   constant_fold.py
+|   |       |   |   |   context.cp312-win_amd64.pyd
+|   |       |   |   |   context.py
+|   |       |   |   |   env_class.cp312-win_amd64.pyd
+|   |       |   |   |   env_class.py
+|   |       |   |   |   expression.cp312-win_amd64.pyd
+|   |       |   |   |   expression.py
+|   |       |   |   |   format_str_tokenizer.cp312-win_amd64.pyd
+|   |       |   |   |   format_str_tokenizer.py
+|   |       |   |   |   for_helpers.cp312-win_amd64.pyd
+|   |       |   |   |   for_helpers.py
+|   |       |   |   |   function.cp312-win_amd64.pyd
+|   |       |   |   |   function.py
+|   |       |   |   |   generator.cp312-win_amd64.pyd
+|   |       |   |   |   generator.py
+|   |       |   |   |   ll_builder.cp312-win_amd64.pyd
+|   |       |   |   |   ll_builder.py
+|   |       |   |   |   main.cp312-win_amd64.pyd
+|   |       |   |   |   main.py
+|   |       |   |   |   mapper.cp312-win_amd64.pyd
+|   |       |   |   |   mapper.py
+|   |       |   |   |   match.cp312-win_amd64.pyd
+|   |       |   |   |   match.py
+|   |       |   |   |   missingtypevisitor.cp312-win_amd64.pyd
+|   |       |   |   |   missingtypevisitor.py
+|   |       |   |   |   nonlocalcontrol.cp312-win_amd64.pyd
+|   |       |   |   |   nonlocalcontrol.py
+|   |       |   |   |   prebuildvisitor.cp312-win_amd64.pyd
+|   |       |   |   |   prebuildvisitor.py
+|   |       |   |   |   prepare.cp312-win_amd64.pyd
+|   |       |   |   |   prepare.py
+|   |       |   |   |   specialize.cp312-win_amd64.pyd
+|   |       |   |   |   specialize.py
+|   |       |   |   |   statement.cp312-win_amd64.pyd
+|   |       |   |   |   statement.py
+|   |       |   |   |   targets.cp312-win_amd64.pyd
+|   |       |   |   |   targets.py
+|   |       |   |   |   util.cp312-win_amd64.pyd
+|   |       |   |   |   util.py
+|   |       |   |   |   visitor.cp312-win_amd64.pyd
+|   |       |   |   |   visitor.py
+|   |       |   |   |   vtable.cp312-win_amd64.pyd
+|   |       |   |   |   vtable.py
+|   |       |   |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           ast_helpers.cpython-312.pyc
+|   |       |   |           builder.cpython-312.pyc
+|   |       |   |           callable_class.cpython-312.pyc
+|   |       |   |           classdef.cpython-312.pyc
+|   |       |   |           constant_fold.cpython-312.pyc
+|   |       |   |           context.cpython-312.pyc
+|   |       |   |           env_class.cpython-312.pyc
+|   |       |   |           expression.cpython-312.pyc
+|   |       |   |           format_str_tokenizer.cpython-312.pyc
+|   |       |   |           for_helpers.cpython-312.pyc
+|   |       |   |           function.cpython-312.pyc
+|   |       |   |           generator.cpython-312.pyc
+|   |       |   |           ll_builder.cpython-312.pyc
+|   |       |   |           main.cpython-312.pyc
+|   |       |   |           mapper.cpython-312.pyc
+|   |       |   |           match.cpython-312.pyc
+|   |       |   |           missingtypevisitor.cpython-312.pyc
+|   |       |   |           nonlocalcontrol.cpython-312.pyc
+|   |       |   |           prebuildvisitor.cpython-312.pyc
+|   |       |   |           prepare.cpython-312.pyc
+|   |       |   |           specialize.cpython-312.pyc
+|   |       |   |           statement.cpython-312.pyc
+|   |       |   |           targets.cpython-312.pyc
+|   |       |   |           util.cpython-312.pyc
+|   |       |   |           visitor.cpython-312.pyc
+|   |       |   |           vtable.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---lib-rt
+|   |       |   |       bytes_ops.c
+|   |       |   |       CPy.h
+|   |       |   |       dict_ops.c
+|   |       |   |       exc_ops.c
+|   |       |   |       float_ops.c
+|   |       |   |       generic_ops.c
+|   |       |   |       getargs.c
+|   |       |   |       getargsfast.c
+|   |       |   |       init.c
+|   |       |   |       int_ops.c
+|   |       |   |       list_ops.c
+|   |       |   |       misc_ops.c
+|   |       |   |       module_shim.tmpl
+|   |       |   |       mypyc_util.h
+|   |       |   |       pythoncapi_compat.h
+|   |       |   |       pythonsupport.c
+|   |       |   |       pythonsupport.h
+|   |       |   |       set_ops.c
+|   |       |   |       str_ops.c
+|   |       |   |       tuple_ops.c
+|   |       |   |       
+|   |       |   +---lower
+|   |       |   |   |   int_ops.cp312-win_amd64.pyd
+|   |       |   |   |   int_ops.py
+|   |       |   |   |   list_ops.cp312-win_amd64.pyd
+|   |       |   |   |   list_ops.py
+|   |       |   |   |   misc_ops.cp312-win_amd64.pyd
+|   |       |   |   |   misc_ops.py
+|   |       |   |   |   registry.cp312-win_amd64.pyd
+|   |       |   |   |   registry.py
+|   |       |   |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           int_ops.cpython-312.pyc
+|   |       |   |           list_ops.cpython-312.pyc
+|   |       |   |           misc_ops.cpython-312.pyc
+|   |       |   |           registry.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---primitives
+|   |       |   |   |   bytes_ops.cp312-win_amd64.pyd
+|   |       |   |   |   bytes_ops.py
+|   |       |   |   |   dict_ops.cp312-win_amd64.pyd
+|   |       |   |   |   dict_ops.py
+|   |       |   |   |   exc_ops.cp312-win_amd64.pyd
+|   |       |   |   |   exc_ops.py
+|   |       |   |   |   float_ops.cp312-win_amd64.pyd
+|   |       |   |   |   float_ops.py
+|   |       |   |   |   generic_ops.cp312-win_amd64.pyd
+|   |       |   |   |   generic_ops.py
+|   |       |   |   |   int_ops.cp312-win_amd64.pyd
+|   |       |   |   |   int_ops.py
+|   |       |   |   |   list_ops.cp312-win_amd64.pyd
+|   |       |   |   |   list_ops.py
+|   |       |   |   |   misc_ops.cp312-win_amd64.pyd
+|   |       |   |   |   misc_ops.py
+|   |       |   |   |   registry.cp312-win_amd64.pyd
+|   |       |   |   |   registry.py
+|   |       |   |   |   set_ops.cp312-win_amd64.pyd
+|   |       |   |   |   set_ops.py
+|   |       |   |   |   str_ops.cp312-win_amd64.pyd
+|   |       |   |   |   str_ops.py
+|   |       |   |   |   tuple_ops.cp312-win_amd64.pyd
+|   |       |   |   |   tuple_ops.py
+|   |       |   |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           bytes_ops.cpython-312.pyc
+|   |       |   |           dict_ops.cpython-312.pyc
+|   |       |   |           exc_ops.cpython-312.pyc
+|   |       |   |           float_ops.cpython-312.pyc
+|   |       |   |           generic_ops.cpython-312.pyc
+|   |       |   |           int_ops.cpython-312.pyc
+|   |       |   |           list_ops.cpython-312.pyc
+|   |       |   |           misc_ops.cpython-312.pyc
+|   |       |   |           registry.cpython-312.pyc
+|   |       |   |           set_ops.cpython-312.pyc
+|   |       |   |           str_ops.cpython-312.pyc
+|   |       |   |           tuple_ops.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---test
+|   |       |   |   |   config.py
+|   |       |   |   |   testutil.py
+|   |       |   |   |   test_alwaysdefined.py
+|   |       |   |   |   test_analysis.py
+|   |       |   |   |   test_annotate.py
+|   |       |   |   |   test_cheader.py
+|   |       |   |   |   test_commandline.py
+|   |       |   |   |   test_emit.py
+|   |       |   |   |   test_emitclass.py
+|   |       |   |   |   test_emitfunc.py
+|   |       |   |   |   test_emitwrapper.py
+|   |       |   |   |   test_exceptions.py
+|   |       |   |   |   test_external.py
+|   |       |   |   |   test_irbuild.py
+|   |       |   |   |   test_ircheck.py
+|   |       |   |   |   test_literals.py
+|   |       |   |   |   test_lowering.py
+|   |       |   |   |   test_misc.py
+|   |       |   |   |   test_namegen.py
+|   |       |   |   |   test_optimizations.py
+|   |       |   |   |   test_pprint.py
+|   |       |   |   |   test_rarray.py
+|   |       |   |   |   test_refcount.py
+|   |       |   |   |   test_run.py
+|   |       |   |   |   test_serialization.py
+|   |       |   |   |   test_struct.py
+|   |       |   |   |   test_tuplename.py
+|   |       |   |   |   test_typeops.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           config.cpython-312.pyc
+|   |       |   |           testutil.cpython-312.pyc
+|   |       |   |           test_alwaysdefined.cpython-312.pyc
+|   |       |   |           test_analysis.cpython-312.pyc
+|   |       |   |           test_annotate.cpython-312.pyc
+|   |       |   |           test_cheader.cpython-312.pyc
+|   |       |   |           test_commandline.cpython-312.pyc
+|   |       |   |           test_emit.cpython-312.pyc
+|   |       |   |           test_emitclass.cpython-312.pyc
+|   |       |   |           test_emitfunc.cpython-312.pyc
+|   |       |   |           test_emitwrapper.cpython-312.pyc
+|   |       |   |           test_exceptions.cpython-312.pyc
+|   |       |   |           test_external.cpython-312.pyc
+|   |       |   |           test_irbuild.cpython-312.pyc
+|   |       |   |           test_ircheck.cpython-312.pyc
+|   |       |   |           test_literals.cpython-312.pyc
+|   |       |   |           test_lowering.cpython-312.pyc
+|   |       |   |           test_misc.cpython-312.pyc
+|   |       |   |           test_namegen.cpython-312.pyc
+|   |       |   |           test_optimizations.cpython-312.pyc
+|   |       |   |           test_pprint.cpython-312.pyc
+|   |       |   |           test_rarray.cpython-312.pyc
+|   |       |   |           test_refcount.cpython-312.pyc
+|   |       |   |           test_run.cpython-312.pyc
+|   |       |   |           test_serialization.cpython-312.pyc
+|   |       |   |           test_struct.cpython-312.pyc
+|   |       |   |           test_tuplename.cpython-312.pyc
+|   |       |   |           test_typeops.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---transform
+|   |       |   |   |   copy_propagation.cp312-win_amd64.pyd
+|   |       |   |   |   copy_propagation.py
+|   |       |   |   |   exceptions.cp312-win_amd64.pyd
+|   |       |   |   |   exceptions.py
+|   |       |   |   |   flag_elimination.cp312-win_amd64.pyd
+|   |       |   |   |   flag_elimination.py
+|   |       |   |   |   ir_transform.cp312-win_amd64.pyd
+|   |       |   |   |   ir_transform.py
+|   |       |   |   |   lower.cp312-win_amd64.pyd
+|   |       |   |   |   lower.py
+|   |       |   |   |   refcount.cp312-win_amd64.pyd
+|   |       |   |   |   refcount.py
+|   |       |   |   |   spill.cp312-win_amd64.pyd
+|   |       |   |   |   spill.py
+|   |       |   |   |   uninit.cp312-win_amd64.pyd
+|   |       |   |   |   uninit.py
+|   |       |   |   |   __init__.cp312-win_amd64.pyd
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           copy_propagation.cpython-312.pyc
+|   |       |   |           exceptions.cpython-312.pyc
+|   |       |   |           flag_elimination.cpython-312.pyc
+|   |       |   |           ir_transform.cpython-312.pyc
+|   |       |   |           lower.cpython-312.pyc
+|   |       |   |           refcount.cpython-312.pyc
+|   |       |   |           spill.cpython-312.pyc
+|   |       |   |           uninit.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   \---__pycache__
+|   |       |           annotate.cpython-312.pyc
+|   |       |           build.cpython-312.pyc
+|   |       |           common.cpython-312.pyc
+|   |       |           crash.cpython-312.pyc
+|   |       |           errors.cpython-312.pyc
+|   |       |           namegen.cpython-312.pyc
+|   |       |           options.cpython-312.pyc
+|   |       |           rt_subtype.cpython-312.pyc
+|   |       |           sametype.cpython-312.pyc
+|   |       |           subtype.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           __main__.cpython-312.pyc
+|   |       |           
+|   |       +---mypy_extensions-1.1.0.dist-info
+|   |       |   |   INSTALLER
+|   |       |   |   METADATA
+|   |       |   |   RECORD
+|   |       |   |   WHEEL
+|   |       |   |   
+|   |       |   \---licenses
+|   |       |           LICENSE
+|   |       |           
+|   |       +---nodeenv-1.9.1.dist-info
+|   |       |       AUTHORS
+|   |       |       entry_points.txt
+|   |       |       INSTALLER
+|   |       |       LICENSE
+|   |       |       METADATA
+|   |       |       RECORD
+|   |       |       top_level.txt
+|   |       |       WHEEL
+|   |       |       
+|   |       +---pathspec
+|   |       |   |   gitignore.py
+|   |       |   |   pathspec.py
+|   |       |   |   pattern.py
+|   |       |   |   py.typed
+|   |       |   |   util.py
+|   |       |   |   _meta.py
+|   |       |   |   __init__.py
+|   |       |   |   
+|   |       |   +---patterns
+|   |       |   |   |   gitwildmatch.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           gitwildmatch.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   \---__pycache__
+|   |       |           gitignore.cpython-312.pyc
+|   |       |           pathspec.cpython-312.pyc
+|   |       |           pattern.cpython-312.pyc
+|   |       |           util.cpython-312.pyc
+|   |       |           _meta.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           
+|   |       +---pathspec-0.12.1.dist-info
+|   |       |       INSTALLER
+|   |       |       LICENSE
+|   |       |       METADATA
+|   |       |       RECORD
+|   |       |       WHEEL
+|   |       |       
+|   |       +---pip
+|   |       |   |   py.typed
+|   |       |   |   __init__.py
+|   |       |   |   __main__.py
+|   |       |   |   __pip-runner__.py
+|   |       |   |   
+|   |       |   +---_internal
+|   |       |   |   |   build_env.py
+|   |       |   |   |   cache.py
+|   |       |   |   |   configuration.py
+|   |       |   |   |   exceptions.py
+|   |       |   |   |   main.py
+|   |       |   |   |   pyproject.py
+|   |       |   |   |   self_outdated_check.py
+|   |       |   |   |   wheel_builder.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   +---cli
+|   |       |   |   |   |   autocompletion.py
+|   |       |   |   |   |   base_command.py
+|   |       |   |   |   |   cmdoptions.py
+|   |       |   |   |   |   command_context.py
+|   |       |   |   |   |   main.py
+|   |       |   |   |   |   main_parser.py
+|   |       |   |   |   |   parser.py
+|   |       |   |   |   |   progress_bars.py
+|   |       |   |   |   |   req_command.py
+|   |       |   |   |   |   spinners.py
+|   |       |   |   |   |   status_codes.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           autocompletion.cpython-312.pyc
+|   |       |   |   |           base_command.cpython-312.pyc
+|   |       |   |   |           cmdoptions.cpython-312.pyc
+|   |       |   |   |           command_context.cpython-312.pyc
+|   |       |   |   |           main.cpython-312.pyc
+|   |       |   |   |           main_parser.cpython-312.pyc
+|   |       |   |   |           parser.cpython-312.pyc
+|   |       |   |   |           progress_bars.cpython-312.pyc
+|   |       |   |   |           req_command.cpython-312.pyc
+|   |       |   |   |           spinners.cpython-312.pyc
+|   |       |   |   |           status_codes.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---commands
+|   |       |   |   |   |   cache.py
+|   |       |   |   |   |   check.py
+|   |       |   |   |   |   completion.py
+|   |       |   |   |   |   configuration.py
+|   |       |   |   |   |   debug.py
+|   |       |   |   |   |   download.py
+|   |       |   |   |   |   freeze.py
+|   |       |   |   |   |   hash.py
+|   |       |   |   |   |   help.py
+|   |       |   |   |   |   index.py
+|   |       |   |   |   |   inspect.py
+|   |       |   |   |   |   install.py
+|   |       |   |   |   |   list.py
+|   |       |   |   |   |   search.py
+|   |       |   |   |   |   show.py
+|   |       |   |   |   |   uninstall.py
+|   |       |   |   |   |   wheel.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           cache.cpython-312.pyc
+|   |       |   |   |           check.cpython-312.pyc
+|   |       |   |   |           completion.cpython-312.pyc
+|   |       |   |   |           configuration.cpython-312.pyc
+|   |       |   |   |           debug.cpython-312.pyc
+|   |       |   |   |           download.cpython-312.pyc
+|   |       |   |   |           freeze.cpython-312.pyc
+|   |       |   |   |           hash.cpython-312.pyc
+|   |       |   |   |           help.cpython-312.pyc
+|   |       |   |   |           index.cpython-312.pyc
+|   |       |   |   |           inspect.cpython-312.pyc
+|   |       |   |   |           install.cpython-312.pyc
+|   |       |   |   |           list.cpython-312.pyc
+|   |       |   |   |           search.cpython-312.pyc
+|   |       |   |   |           show.cpython-312.pyc
+|   |       |   |   |           uninstall.cpython-312.pyc
+|   |       |   |   |           wheel.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---distributions
+|   |       |   |   |   |   base.py
+|   |       |   |   |   |   installed.py
+|   |       |   |   |   |   sdist.py
+|   |       |   |   |   |   wheel.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           base.cpython-312.pyc
+|   |       |   |   |           installed.cpython-312.pyc
+|   |       |   |   |           sdist.cpython-312.pyc
+|   |       |   |   |           wheel.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---index
+|   |       |   |   |   |   collector.py
+|   |       |   |   |   |   package_finder.py
+|   |       |   |   |   |   sources.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           collector.cpython-312.pyc
+|   |       |   |   |           package_finder.cpython-312.pyc
+|   |       |   |   |           sources.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---locations
+|   |       |   |   |   |   base.py
+|   |       |   |   |   |   _distutils.py
+|   |       |   |   |   |   _sysconfig.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           base.cpython-312.pyc
+|   |       |   |   |           _distutils.cpython-312.pyc
+|   |       |   |   |           _sysconfig.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---metadata
+|   |       |   |   |   |   base.py
+|   |       |   |   |   |   pkg_resources.py
+|   |       |   |   |   |   _json.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---importlib
+|   |       |   |   |   |   |   _compat.py
+|   |       |   |   |   |   |   _dists.py
+|   |       |   |   |   |   |   _envs.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           _compat.cpython-312.pyc
+|   |       |   |   |   |           _dists.cpython-312.pyc
+|   |       |   |   |   |           _envs.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           base.cpython-312.pyc
+|   |       |   |   |           pkg_resources.cpython-312.pyc
+|   |       |   |   |           _json.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---models
+|   |       |   |   |   |   candidate.py
+|   |       |   |   |   |   direct_url.py
+|   |       |   |   |   |   format_control.py
+|   |       |   |   |   |   index.py
+|   |       |   |   |   |   installation_report.py
+|   |       |   |   |   |   link.py
+|   |       |   |   |   |   scheme.py
+|   |       |   |   |   |   search_scope.py
+|   |       |   |   |   |   selection_prefs.py
+|   |       |   |   |   |   target_python.py
+|   |       |   |   |   |   wheel.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           candidate.cpython-312.pyc
+|   |       |   |   |           direct_url.cpython-312.pyc
+|   |       |   |   |           format_control.cpython-312.pyc
+|   |       |   |   |           index.cpython-312.pyc
+|   |       |   |   |           installation_report.cpython-312.pyc
+|   |       |   |   |           link.cpython-312.pyc
+|   |       |   |   |           scheme.cpython-312.pyc
+|   |       |   |   |           search_scope.cpython-312.pyc
+|   |       |   |   |           selection_prefs.cpython-312.pyc
+|   |       |   |   |           target_python.cpython-312.pyc
+|   |       |   |   |           wheel.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---network
+|   |       |   |   |   |   auth.py
+|   |       |   |   |   |   cache.py
+|   |       |   |   |   |   download.py
+|   |       |   |   |   |   lazy_wheel.py
+|   |       |   |   |   |   session.py
+|   |       |   |   |   |   utils.py
+|   |       |   |   |   |   xmlrpc.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           auth.cpython-312.pyc
+|   |       |   |   |           cache.cpython-312.pyc
+|   |       |   |   |           download.cpython-312.pyc
+|   |       |   |   |           lazy_wheel.cpython-312.pyc
+|   |       |   |   |           session.cpython-312.pyc
+|   |       |   |   |           utils.cpython-312.pyc
+|   |       |   |   |           xmlrpc.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---operations
+|   |       |   |   |   |   check.py
+|   |       |   |   |   |   freeze.py
+|   |       |   |   |   |   prepare.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---build
+|   |       |   |   |   |   |   build_tracker.py
+|   |       |   |   |   |   |   metadata.py
+|   |       |   |   |   |   |   metadata_editable.py
+|   |       |   |   |   |   |   metadata_legacy.py
+|   |       |   |   |   |   |   wheel.py
+|   |       |   |   |   |   |   wheel_editable.py
+|   |       |   |   |   |   |   wheel_legacy.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           build_tracker.cpython-312.pyc
+|   |       |   |   |   |           metadata.cpython-312.pyc
+|   |       |   |   |   |           metadata_editable.cpython-312.pyc
+|   |       |   |   |   |           metadata_legacy.cpython-312.pyc
+|   |       |   |   |   |           wheel.cpython-312.pyc
+|   |       |   |   |   |           wheel_editable.cpython-312.pyc
+|   |       |   |   |   |           wheel_legacy.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   +---install
+|   |       |   |   |   |   |   editable_legacy.py
+|   |       |   |   |   |   |   wheel.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           editable_legacy.cpython-312.pyc
+|   |       |   |   |   |           wheel.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           check.cpython-312.pyc
+|   |       |   |   |           freeze.cpython-312.pyc
+|   |       |   |   |           prepare.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---req
+|   |       |   |   |   |   constructors.py
+|   |       |   |   |   |   req_file.py
+|   |       |   |   |   |   req_install.py
+|   |       |   |   |   |   req_set.py
+|   |       |   |   |   |   req_uninstall.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           constructors.cpython-312.pyc
+|   |       |   |   |           req_file.cpython-312.pyc
+|   |       |   |   |           req_install.cpython-312.pyc
+|   |       |   |   |           req_set.cpython-312.pyc
+|   |       |   |   |           req_uninstall.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---resolution
+|   |       |   |   |   |   base.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---legacy
+|   |       |   |   |   |   |   resolver.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           resolver.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   +---resolvelib
+|   |       |   |   |   |   |   base.py
+|   |       |   |   |   |   |   candidates.py
+|   |       |   |   |   |   |   factory.py
+|   |       |   |   |   |   |   found_candidates.py
+|   |       |   |   |   |   |   provider.py
+|   |       |   |   |   |   |   reporter.py
+|   |       |   |   |   |   |   requirements.py
+|   |       |   |   |   |   |   resolver.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           base.cpython-312.pyc
+|   |       |   |   |   |           candidates.cpython-312.pyc
+|   |       |   |   |   |           factory.cpython-312.pyc
+|   |       |   |   |   |           found_candidates.cpython-312.pyc
+|   |       |   |   |   |           provider.cpython-312.pyc
+|   |       |   |   |   |           reporter.cpython-312.pyc
+|   |       |   |   |   |           requirements.cpython-312.pyc
+|   |       |   |   |   |           resolver.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           base.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---utils
+|   |       |   |   |   |   appdirs.py
+|   |       |   |   |   |   compat.py
+|   |       |   |   |   |   compatibility_tags.py
+|   |       |   |   |   |   datetime.py
+|   |       |   |   |   |   deprecation.py
+|   |       |   |   |   |   direct_url_helpers.py
+|   |       |   |   |   |   egg_link.py
+|   |       |   |   |   |   encoding.py
+|   |       |   |   |   |   entrypoints.py
+|   |       |   |   |   |   filesystem.py
+|   |       |   |   |   |   filetypes.py
+|   |       |   |   |   |   glibc.py
+|   |       |   |   |   |   hashes.py
+|   |       |   |   |   |   logging.py
+|   |       |   |   |   |   misc.py
+|   |       |   |   |   |   models.py
+|   |       |   |   |   |   packaging.py
+|   |       |   |   |   |   setuptools_build.py
+|   |       |   |   |   |   subprocess.py
+|   |       |   |   |   |   temp_dir.py
+|   |       |   |   |   |   unpacking.py
+|   |       |   |   |   |   urls.py
+|   |       |   |   |   |   virtualenv.py
+|   |       |   |   |   |   wheel.py
+|   |       |   |   |   |   _jaraco_text.py
+|   |       |   |   |   |   _log.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           appdirs.cpython-312.pyc
+|   |       |   |   |           compat.cpython-312.pyc
+|   |       |   |   |           compatibility_tags.cpython-312.pyc
+|   |       |   |   |           datetime.cpython-312.pyc
+|   |       |   |   |           deprecation.cpython-312.pyc
+|   |       |   |   |           direct_url_helpers.cpython-312.pyc
+|   |       |   |   |           egg_link.cpython-312.pyc
+|   |       |   |   |           encoding.cpython-312.pyc
+|   |       |   |   |           entrypoints.cpython-312.pyc
+|   |       |   |   |           filesystem.cpython-312.pyc
+|   |       |   |   |           filetypes.cpython-312.pyc
+|   |       |   |   |           glibc.cpython-312.pyc
+|   |       |   |   |           hashes.cpython-312.pyc
+|   |       |   |   |           logging.cpython-312.pyc
+|   |       |   |   |           misc.cpython-312.pyc
+|   |       |   |   |           models.cpython-312.pyc
+|   |       |   |   |           packaging.cpython-312.pyc
+|   |       |   |   |           setuptools_build.cpython-312.pyc
+|   |       |   |   |           subprocess.cpython-312.pyc
+|   |       |   |   |           temp_dir.cpython-312.pyc
+|   |       |   |   |           unpacking.cpython-312.pyc
+|   |       |   |   |           urls.cpython-312.pyc
+|   |       |   |   |           virtualenv.cpython-312.pyc
+|   |       |   |   |           wheel.cpython-312.pyc
+|   |       |   |   |           _jaraco_text.cpython-312.pyc
+|   |       |   |   |           _log.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---vcs
+|   |       |   |   |   |   bazaar.py
+|   |       |   |   |   |   git.py
+|   |       |   |   |   |   mercurial.py
+|   |       |   |   |   |   subversion.py
+|   |       |   |   |   |   versioncontrol.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           bazaar.cpython-312.pyc
+|   |       |   |   |           git.cpython-312.pyc
+|   |       |   |   |           mercurial.cpython-312.pyc
+|   |       |   |   |           subversion.cpython-312.pyc
+|   |       |   |   |           versioncontrol.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   \---__pycache__
+|   |       |   |           build_env.cpython-312.pyc
+|   |       |   |           cache.cpython-312.pyc
+|   |       |   |           configuration.cpython-312.pyc
+|   |       |   |           exceptions.cpython-312.pyc
+|   |       |   |           main.cpython-312.pyc
+|   |       |   |           pyproject.cpython-312.pyc
+|   |       |   |           self_outdated_check.cpython-312.pyc
+|   |       |   |           wheel_builder.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---_vendor
+|   |       |   |   |   six.py
+|   |       |   |   |   typing_extensions.py
+|   |       |   |   |   vendor.txt
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   +---cachecontrol
+|   |       |   |   |   |   adapter.py
+|   |       |   |   |   |   cache.py
+|   |       |   |   |   |   controller.py
+|   |       |   |   |   |   filewrapper.py
+|   |       |   |   |   |   heuristics.py
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   serialize.py
+|   |       |   |   |   |   wrapper.py
+|   |       |   |   |   |   _cmd.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---caches
+|   |       |   |   |   |   |   file_cache.py
+|   |       |   |   |   |   |   redis_cache.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           file_cache.cpython-312.pyc
+|   |       |   |   |   |           redis_cache.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           adapter.cpython-312.pyc
+|   |       |   |   |           cache.cpython-312.pyc
+|   |       |   |   |           controller.cpython-312.pyc
+|   |       |   |   |           filewrapper.cpython-312.pyc
+|   |       |   |   |           heuristics.cpython-312.pyc
+|   |       |   |   |           serialize.cpython-312.pyc
+|   |       |   |   |           wrapper.cpython-312.pyc
+|   |       |   |   |           _cmd.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---certifi
+|   |       |   |   |   |   cacert.pem
+|   |       |   |   |   |   core.py
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   __main__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           core.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           __main__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---chardet
+|   |       |   |   |   |   big5freq.py
+|   |       |   |   |   |   big5prober.py
+|   |       |   |   |   |   chardistribution.py
+|   |       |   |   |   |   charsetgroupprober.py
+|   |       |   |   |   |   charsetprober.py
+|   |       |   |   |   |   codingstatemachine.py
+|   |       |   |   |   |   codingstatemachinedict.py
+|   |       |   |   |   |   cp949prober.py
+|   |       |   |   |   |   enums.py
+|   |       |   |   |   |   escprober.py
+|   |       |   |   |   |   escsm.py
+|   |       |   |   |   |   eucjpprober.py
+|   |       |   |   |   |   euckrfreq.py
+|   |       |   |   |   |   euckrprober.py
+|   |       |   |   |   |   euctwfreq.py
+|   |       |   |   |   |   euctwprober.py
+|   |       |   |   |   |   gb2312freq.py
+|   |       |   |   |   |   gb2312prober.py
+|   |       |   |   |   |   hebrewprober.py
+|   |       |   |   |   |   jisfreq.py
+|   |       |   |   |   |   johabfreq.py
+|   |       |   |   |   |   johabprober.py
+|   |       |   |   |   |   jpcntx.py
+|   |       |   |   |   |   langbulgarianmodel.py
+|   |       |   |   |   |   langgreekmodel.py
+|   |       |   |   |   |   langhebrewmodel.py
+|   |       |   |   |   |   langhungarianmodel.py
+|   |       |   |   |   |   langrussianmodel.py
+|   |       |   |   |   |   langthaimodel.py
+|   |       |   |   |   |   langturkishmodel.py
+|   |       |   |   |   |   latin1prober.py
+|   |       |   |   |   |   macromanprober.py
+|   |       |   |   |   |   mbcharsetprober.py
+|   |       |   |   |   |   mbcsgroupprober.py
+|   |       |   |   |   |   mbcssm.py
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   resultdict.py
+|   |       |   |   |   |   sbcharsetprober.py
+|   |       |   |   |   |   sbcsgroupprober.py
+|   |       |   |   |   |   sjisprober.py
+|   |       |   |   |   |   universaldetector.py
+|   |       |   |   |   |   utf1632prober.py
+|   |       |   |   |   |   utf8prober.py
+|   |       |   |   |   |   version.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---cli
+|   |       |   |   |   |   |   chardetect.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           chardetect.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   +---metadata
+|   |       |   |   |   |   |   languages.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           languages.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           big5freq.cpython-312.pyc
+|   |       |   |   |           big5prober.cpython-312.pyc
+|   |       |   |   |           chardistribution.cpython-312.pyc
+|   |       |   |   |           charsetgroupprober.cpython-312.pyc
+|   |       |   |   |           charsetprober.cpython-312.pyc
+|   |       |   |   |           codingstatemachine.cpython-312.pyc
+|   |       |   |   |           codingstatemachinedict.cpython-312.pyc
+|   |       |   |   |           cp949prober.cpython-312.pyc
+|   |       |   |   |           enums.cpython-312.pyc
+|   |       |   |   |           escprober.cpython-312.pyc
+|   |       |   |   |           escsm.cpython-312.pyc
+|   |       |   |   |           eucjpprober.cpython-312.pyc
+|   |       |   |   |           euckrfreq.cpython-312.pyc
+|   |       |   |   |           euckrprober.cpython-312.pyc
+|   |       |   |   |           euctwfreq.cpython-312.pyc
+|   |       |   |   |           euctwprober.cpython-312.pyc
+|   |       |   |   |           gb2312freq.cpython-312.pyc
+|   |       |   |   |           gb2312prober.cpython-312.pyc
+|   |       |   |   |           hebrewprober.cpython-312.pyc
+|   |       |   |   |           jisfreq.cpython-312.pyc
+|   |       |   |   |           johabfreq.cpython-312.pyc
+|   |       |   |   |           johabprober.cpython-312.pyc
+|   |       |   |   |           jpcntx.cpython-312.pyc
+|   |       |   |   |           langbulgarianmodel.cpython-312.pyc
+|   |       |   |   |           langgreekmodel.cpython-312.pyc
+|   |       |   |   |           langhebrewmodel.cpython-312.pyc
+|   |       |   |   |           langhungarianmodel.cpython-312.pyc
+|   |       |   |   |           langrussianmodel.cpython-312.pyc
+|   |       |   |   |           langthaimodel.cpython-312.pyc
+|   |       |   |   |           langturkishmodel.cpython-312.pyc
+|   |       |   |   |           latin1prober.cpython-312.pyc
+|   |       |   |   |           macromanprober.cpython-312.pyc
+|   |       |   |   |           mbcharsetprober.cpython-312.pyc
+|   |       |   |   |           mbcsgroupprober.cpython-312.pyc
+|   |       |   |   |           mbcssm.cpython-312.pyc
+|   |       |   |   |           resultdict.cpython-312.pyc
+|   |       |   |   |           sbcharsetprober.cpython-312.pyc
+|   |       |   |   |           sbcsgroupprober.cpython-312.pyc
+|   |       |   |   |           sjisprober.cpython-312.pyc
+|   |       |   |   |           universaldetector.cpython-312.pyc
+|   |       |   |   |           utf1632prober.cpython-312.pyc
+|   |       |   |   |           utf8prober.cpython-312.pyc
+|   |       |   |   |           version.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---colorama
+|   |       |   |   |   |   ansi.py
+|   |       |   |   |   |   ansitowin32.py
+|   |       |   |   |   |   initialise.py
+|   |       |   |   |   |   win32.py
+|   |       |   |   |   |   winterm.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---tests
+|   |       |   |   |   |   |   ansitowin32_test.py
+|   |       |   |   |   |   |   ansi_test.py
+|   |       |   |   |   |   |   initialise_test.py
+|   |       |   |   |   |   |   isatty_test.py
+|   |       |   |   |   |   |   utils.py
+|   |       |   |   |   |   |   winterm_test.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           ansitowin32_test.cpython-312.pyc
+|   |       |   |   |   |           ansi_test.cpython-312.pyc
+|   |       |   |   |   |           initialise_test.cpython-312.pyc
+|   |       |   |   |   |           isatty_test.cpython-312.pyc
+|   |       |   |   |   |           utils.cpython-312.pyc
+|   |       |   |   |   |           winterm_test.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           ansi.cpython-312.pyc
+|   |       |   |   |           ansitowin32.cpython-312.pyc
+|   |       |   |   |           initialise.cpython-312.pyc
+|   |       |   |   |           win32.cpython-312.pyc
+|   |       |   |   |           winterm.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---distlib
+|   |       |   |   |   |   compat.py
+|   |       |   |   |   |   database.py
+|   |       |   |   |   |   index.py
+|   |       |   |   |   |   locators.py
+|   |       |   |   |   |   manifest.py
+|   |       |   |   |   |   markers.py
+|   |       |   |   |   |   metadata.py
+|   |       |   |   |   |   resources.py
+|   |       |   |   |   |   scripts.py
+|   |       |   |   |   |   t32.exe
+|   |       |   |   |   |   t64-arm.exe
+|   |       |   |   |   |   t64.exe
+|   |       |   |   |   |   util.py
+|   |       |   |   |   |   version.py
+|   |       |   |   |   |   w32.exe
+|   |       |   |   |   |   w64-arm.exe
+|   |       |   |   |   |   w64.exe
+|   |       |   |   |   |   wheel.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           compat.cpython-312.pyc
+|   |       |   |   |           database.cpython-312.pyc
+|   |       |   |   |           index.cpython-312.pyc
+|   |       |   |   |           locators.cpython-312.pyc
+|   |       |   |   |           manifest.cpython-312.pyc
+|   |       |   |   |           markers.cpython-312.pyc
+|   |       |   |   |           metadata.cpython-312.pyc
+|   |       |   |   |           resources.cpython-312.pyc
+|   |       |   |   |           scripts.cpython-312.pyc
+|   |       |   |   |           util.cpython-312.pyc
+|   |       |   |   |           version.cpython-312.pyc
+|   |       |   |   |           wheel.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---distro
+|   |       |   |   |   |   distro.py
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   __main__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           distro.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           __main__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---idna
+|   |       |   |   |   |   codec.py
+|   |       |   |   |   |   compat.py
+|   |       |   |   |   |   core.py
+|   |       |   |   |   |   idnadata.py
+|   |       |   |   |   |   intranges.py
+|   |       |   |   |   |   package_data.py
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   uts46data.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           codec.cpython-312.pyc
+|   |       |   |   |           compat.cpython-312.pyc
+|   |       |   |   |           core.cpython-312.pyc
+|   |       |   |   |           idnadata.cpython-312.pyc
+|   |       |   |   |           intranges.cpython-312.pyc
+|   |       |   |   |           package_data.cpython-312.pyc
+|   |       |   |   |           uts46data.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---msgpack
+|   |       |   |   |   |   exceptions.py
+|   |       |   |   |   |   ext.py
+|   |       |   |   |   |   fallback.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           exceptions.cpython-312.pyc
+|   |       |   |   |           ext.cpython-312.pyc
+|   |       |   |   |           fallback.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---packaging
+|   |       |   |   |   |   markers.py
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   requirements.py
+|   |       |   |   |   |   specifiers.py
+|   |       |   |   |   |   tags.py
+|   |       |   |   |   |   utils.py
+|   |       |   |   |   |   version.py
+|   |       |   |   |   |   _manylinux.py
+|   |       |   |   |   |   _musllinux.py
+|   |       |   |   |   |   _structures.py
+|   |       |   |   |   |   __about__.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           markers.cpython-312.pyc
+|   |       |   |   |           requirements.cpython-312.pyc
+|   |       |   |   |           specifiers.cpython-312.pyc
+|   |       |   |   |           tags.cpython-312.pyc
+|   |       |   |   |           utils.cpython-312.pyc
+|   |       |   |   |           version.cpython-312.pyc
+|   |       |   |   |           _manylinux.cpython-312.pyc
+|   |       |   |   |           _musllinux.cpython-312.pyc
+|   |       |   |   |           _structures.cpython-312.pyc
+|   |       |   |   |           __about__.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---pkg_resources
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---platformdirs
+|   |       |   |   |   |   android.py
+|   |       |   |   |   |   api.py
+|   |       |   |   |   |   macos.py
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   unix.py
+|   |       |   |   |   |   version.py
+|   |       |   |   |   |   windows.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   __main__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           android.cpython-312.pyc
+|   |       |   |   |           api.cpython-312.pyc
+|   |       |   |   |           macos.cpython-312.pyc
+|   |       |   |   |           unix.cpython-312.pyc
+|   |       |   |   |           version.cpython-312.pyc
+|   |       |   |   |           windows.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           __main__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---pygments
+|   |       |   |   |   |   cmdline.py
+|   |       |   |   |   |   console.py
+|   |       |   |   |   |   filter.py
+|   |       |   |   |   |   formatter.py
+|   |       |   |   |   |   lexer.py
+|   |       |   |   |   |   modeline.py
+|   |       |   |   |   |   plugin.py
+|   |       |   |   |   |   regexopt.py
+|   |       |   |   |   |   scanner.py
+|   |       |   |   |   |   sphinxext.py
+|   |       |   |   |   |   style.py
+|   |       |   |   |   |   token.py
+|   |       |   |   |   |   unistring.py
+|   |       |   |   |   |   util.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   __main__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---filters
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   +---formatters
+|   |       |   |   |   |   |   bbcode.py
+|   |       |   |   |   |   |   groff.py
+|   |       |   |   |   |   |   html.py
+|   |       |   |   |   |   |   img.py
+|   |       |   |   |   |   |   irc.py
+|   |       |   |   |   |   |   latex.py
+|   |       |   |   |   |   |   other.py
+|   |       |   |   |   |   |   pangomarkup.py
+|   |       |   |   |   |   |   rtf.py
+|   |       |   |   |   |   |   svg.py
+|   |       |   |   |   |   |   terminal.py
+|   |       |   |   |   |   |   terminal256.py
+|   |       |   |   |   |   |   _mapping.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           bbcode.cpython-312.pyc
+|   |       |   |   |   |           groff.cpython-312.pyc
+|   |       |   |   |   |           html.cpython-312.pyc
+|   |       |   |   |   |           img.cpython-312.pyc
+|   |       |   |   |   |           irc.cpython-312.pyc
+|   |       |   |   |   |           latex.cpython-312.pyc
+|   |       |   |   |   |           other.cpython-312.pyc
+|   |       |   |   |   |           pangomarkup.cpython-312.pyc
+|   |       |   |   |   |           rtf.cpython-312.pyc
+|   |       |   |   |   |           svg.cpython-312.pyc
+|   |       |   |   |   |           terminal.cpython-312.pyc
+|   |       |   |   |   |           terminal256.cpython-312.pyc
+|   |       |   |   |   |           _mapping.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   +---lexers
+|   |       |   |   |   |   |   python.py
+|   |       |   |   |   |   |   _mapping.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           python.cpython-312.pyc
+|   |       |   |   |   |           _mapping.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   +---styles
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           cmdline.cpython-312.pyc
+|   |       |   |   |           console.cpython-312.pyc
+|   |       |   |   |           filter.cpython-312.pyc
+|   |       |   |   |           formatter.cpython-312.pyc
+|   |       |   |   |           lexer.cpython-312.pyc
+|   |       |   |   |           modeline.cpython-312.pyc
+|   |       |   |   |           plugin.cpython-312.pyc
+|   |       |   |   |           regexopt.cpython-312.pyc
+|   |       |   |   |           scanner.cpython-312.pyc
+|   |       |   |   |           sphinxext.cpython-312.pyc
+|   |       |   |   |           style.cpython-312.pyc
+|   |       |   |   |           token.cpython-312.pyc
+|   |       |   |   |           unistring.cpython-312.pyc
+|   |       |   |   |           util.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           __main__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---pyparsing
+|   |       |   |   |   |   actions.py
+|   |       |   |   |   |   common.py
+|   |       |   |   |   |   core.py
+|   |       |   |   |   |   exceptions.py
+|   |       |   |   |   |   helpers.py
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   results.py
+|   |       |   |   |   |   testing.py
+|   |       |   |   |   |   unicode.py
+|   |       |   |   |   |   util.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---diagram
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           actions.cpython-312.pyc
+|   |       |   |   |           common.cpython-312.pyc
+|   |       |   |   |           core.cpython-312.pyc
+|   |       |   |   |           exceptions.cpython-312.pyc
+|   |       |   |   |           helpers.cpython-312.pyc
+|   |       |   |   |           results.cpython-312.pyc
+|   |       |   |   |           testing.cpython-312.pyc
+|   |       |   |   |           unicode.cpython-312.pyc
+|   |       |   |   |           util.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---pyproject_hooks
+|   |       |   |   |   |   _compat.py
+|   |       |   |   |   |   _impl.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---_in_process
+|   |       |   |   |   |   |   _in_process.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           _in_process.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           _compat.cpython-312.pyc
+|   |       |   |   |           _impl.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---requests
+|   |       |   |   |   |   adapters.py
+|   |       |   |   |   |   api.py
+|   |       |   |   |   |   auth.py
+|   |       |   |   |   |   certs.py
+|   |       |   |   |   |   compat.py
+|   |       |   |   |   |   cookies.py
+|   |       |   |   |   |   exceptions.py
+|   |       |   |   |   |   help.py
+|   |       |   |   |   |   hooks.py
+|   |       |   |   |   |   models.py
+|   |       |   |   |   |   packages.py
+|   |       |   |   |   |   sessions.py
+|   |       |   |   |   |   status_codes.py
+|   |       |   |   |   |   structures.py
+|   |       |   |   |   |   utils.py
+|   |       |   |   |   |   _internal_utils.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   __version__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           adapters.cpython-312.pyc
+|   |       |   |   |           api.cpython-312.pyc
+|   |       |   |   |           auth.cpython-312.pyc
+|   |       |   |   |           certs.cpython-312.pyc
+|   |       |   |   |           compat.cpython-312.pyc
+|   |       |   |   |           cookies.cpython-312.pyc
+|   |       |   |   |           exceptions.cpython-312.pyc
+|   |       |   |   |           help.cpython-312.pyc
+|   |       |   |   |           hooks.cpython-312.pyc
+|   |       |   |   |           models.cpython-312.pyc
+|   |       |   |   |           packages.cpython-312.pyc
+|   |       |   |   |           sessions.cpython-312.pyc
+|   |       |   |   |           status_codes.cpython-312.pyc
+|   |       |   |   |           structures.cpython-312.pyc
+|   |       |   |   |           utils.cpython-312.pyc
+|   |       |   |   |           _internal_utils.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           __version__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---resolvelib
+|   |       |   |   |   |   providers.py
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   reporters.py
+|   |       |   |   |   |   resolvers.py
+|   |       |   |   |   |   structs.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---compat
+|   |       |   |   |   |   |   collections_abc.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           collections_abc.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           providers.cpython-312.pyc
+|   |       |   |   |           reporters.cpython-312.pyc
+|   |       |   |   |           resolvers.cpython-312.pyc
+|   |       |   |   |           structs.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---rich
+|   |       |   |   |   |   abc.py
+|   |       |   |   |   |   align.py
+|   |       |   |   |   |   ansi.py
+|   |       |   |   |   |   bar.py
+|   |       |   |   |   |   box.py
+|   |       |   |   |   |   cells.py
+|   |       |   |   |   |   color.py
+|   |       |   |   |   |   color_triplet.py
+|   |       |   |   |   |   columns.py
+|   |       |   |   |   |   console.py
+|   |       |   |   |   |   constrain.py
+|   |       |   |   |   |   containers.py
+|   |       |   |   |   |   control.py
+|   |       |   |   |   |   default_styles.py
+|   |       |   |   |   |   diagnose.py
+|   |       |   |   |   |   emoji.py
+|   |       |   |   |   |   errors.py
+|   |       |   |   |   |   filesize.py
+|   |       |   |   |   |   file_proxy.py
+|   |       |   |   |   |   highlighter.py
+|   |       |   |   |   |   json.py
+|   |       |   |   |   |   jupyter.py
+|   |       |   |   |   |   layout.py
+|   |       |   |   |   |   live.py
+|   |       |   |   |   |   live_render.py
+|   |       |   |   |   |   logging.py
+|   |       |   |   |   |   markup.py
+|   |       |   |   |   |   measure.py
+|   |       |   |   |   |   padding.py
+|   |       |   |   |   |   pager.py
+|   |       |   |   |   |   palette.py
+|   |       |   |   |   |   panel.py
+|   |       |   |   |   |   pretty.py
+|   |       |   |   |   |   progress.py
+|   |       |   |   |   |   progress_bar.py
+|   |       |   |   |   |   prompt.py
+|   |       |   |   |   |   protocol.py
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   region.py
+|   |       |   |   |   |   repr.py
+|   |       |   |   |   |   rule.py
+|   |       |   |   |   |   scope.py
+|   |       |   |   |   |   screen.py
+|   |       |   |   |   |   segment.py
+|   |       |   |   |   |   spinner.py
+|   |       |   |   |   |   status.py
+|   |       |   |   |   |   style.py
+|   |       |   |   |   |   styled.py
+|   |       |   |   |   |   syntax.py
+|   |       |   |   |   |   table.py
+|   |       |   |   |   |   terminal_theme.py
+|   |       |   |   |   |   text.py
+|   |       |   |   |   |   theme.py
+|   |       |   |   |   |   themes.py
+|   |       |   |   |   |   traceback.py
+|   |       |   |   |   |   tree.py
+|   |       |   |   |   |   _cell_widths.py
+|   |       |   |   |   |   _emoji_codes.py
+|   |       |   |   |   |   _emoji_replace.py
+|   |       |   |   |   |   _export_format.py
+|   |       |   |   |   |   _extension.py
+|   |       |   |   |   |   _fileno.py
+|   |       |   |   |   |   _inspect.py
+|   |       |   |   |   |   _log_render.py
+|   |       |   |   |   |   _loop.py
+|   |       |   |   |   |   _null_file.py
+|   |       |   |   |   |   _palettes.py
+|   |       |   |   |   |   _pick.py
+|   |       |   |   |   |   _ratio.py
+|   |       |   |   |   |   _spinners.py
+|   |       |   |   |   |   _stack.py
+|   |       |   |   |   |   _timer.py
+|   |       |   |   |   |   _win32_console.py
+|   |       |   |   |   |   _windows.py
+|   |       |   |   |   |   _windows_renderer.py
+|   |       |   |   |   |   _wrap.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   __main__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           abc.cpython-312.pyc
+|   |       |   |   |           align.cpython-312.pyc
+|   |       |   |   |           ansi.cpython-312.pyc
+|   |       |   |   |           bar.cpython-312.pyc
+|   |       |   |   |           box.cpython-312.pyc
+|   |       |   |   |           cells.cpython-312.pyc
+|   |       |   |   |           color.cpython-312.pyc
+|   |       |   |   |           color_triplet.cpython-312.pyc
+|   |       |   |   |           columns.cpython-312.pyc
+|   |       |   |   |           console.cpython-312.pyc
+|   |       |   |   |           constrain.cpython-312.pyc
+|   |       |   |   |           containers.cpython-312.pyc
+|   |       |   |   |           control.cpython-312.pyc
+|   |       |   |   |           default_styles.cpython-312.pyc
+|   |       |   |   |           diagnose.cpython-312.pyc
+|   |       |   |   |           emoji.cpython-312.pyc
+|   |       |   |   |           errors.cpython-312.pyc
+|   |       |   |   |           filesize.cpython-312.pyc
+|   |       |   |   |           file_proxy.cpython-312.pyc
+|   |       |   |   |           highlighter.cpython-312.pyc
+|   |       |   |   |           json.cpython-312.pyc
+|   |       |   |   |           jupyter.cpython-312.pyc
+|   |       |   |   |           layout.cpython-312.pyc
+|   |       |   |   |           live.cpython-312.pyc
+|   |       |   |   |           live_render.cpython-312.pyc
+|   |       |   |   |           logging.cpython-312.pyc
+|   |       |   |   |           markup.cpython-312.pyc
+|   |       |   |   |           measure.cpython-312.pyc
+|   |       |   |   |           padding.cpython-312.pyc
+|   |       |   |   |           pager.cpython-312.pyc
+|   |       |   |   |           palette.cpython-312.pyc
+|   |       |   |   |           panel.cpython-312.pyc
+|   |       |   |   |           pretty.cpython-312.pyc
+|   |       |   |   |           progress.cpython-312.pyc
+|   |       |   |   |           progress_bar.cpython-312.pyc
+|   |       |   |   |           prompt.cpython-312.pyc
+|   |       |   |   |           protocol.cpython-312.pyc
+|   |       |   |   |           region.cpython-312.pyc
+|   |       |   |   |           repr.cpython-312.pyc
+|   |       |   |   |           rule.cpython-312.pyc
+|   |       |   |   |           scope.cpython-312.pyc
+|   |       |   |   |           screen.cpython-312.pyc
+|   |       |   |   |           segment.cpython-312.pyc
+|   |       |   |   |           spinner.cpython-312.pyc
+|   |       |   |   |           status.cpython-312.pyc
+|   |       |   |   |           style.cpython-312.pyc
+|   |       |   |   |           styled.cpython-312.pyc
+|   |       |   |   |           syntax.cpython-312.pyc
+|   |       |   |   |           table.cpython-312.pyc
+|   |       |   |   |           terminal_theme.cpython-312.pyc
+|   |       |   |   |           text.cpython-312.pyc
+|   |       |   |   |           theme.cpython-312.pyc
+|   |       |   |   |           themes.cpython-312.pyc
+|   |       |   |   |           traceback.cpython-312.pyc
+|   |       |   |   |           tree.cpython-312.pyc
+|   |       |   |   |           _cell_widths.cpython-312.pyc
+|   |       |   |   |           _emoji_codes.cpython-312.pyc
+|   |       |   |   |           _emoji_replace.cpython-312.pyc
+|   |       |   |   |           _export_format.cpython-312.pyc
+|   |       |   |   |           _extension.cpython-312.pyc
+|   |       |   |   |           _fileno.cpython-312.pyc
+|   |       |   |   |           _inspect.cpython-312.pyc
+|   |       |   |   |           _log_render.cpython-312.pyc
+|   |       |   |   |           _loop.cpython-312.pyc
+|   |       |   |   |           _null_file.cpython-312.pyc
+|   |       |   |   |           _palettes.cpython-312.pyc
+|   |       |   |   |           _pick.cpython-312.pyc
+|   |       |   |   |           _ratio.cpython-312.pyc
+|   |       |   |   |           _spinners.cpython-312.pyc
+|   |       |   |   |           _stack.cpython-312.pyc
+|   |       |   |   |           _timer.cpython-312.pyc
+|   |       |   |   |           _win32_console.cpython-312.pyc
+|   |       |   |   |           _windows.cpython-312.pyc
+|   |       |   |   |           _windows_renderer.cpython-312.pyc
+|   |       |   |   |           _wrap.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           __main__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---tenacity
+|   |       |   |   |   |   after.py
+|   |       |   |   |   |   before.py
+|   |       |   |   |   |   before_sleep.py
+|   |       |   |   |   |   nap.py
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   retry.py
+|   |       |   |   |   |   stop.py
+|   |       |   |   |   |   tornadoweb.py
+|   |       |   |   |   |   wait.py
+|   |       |   |   |   |   _asyncio.py
+|   |       |   |   |   |   _utils.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           after.cpython-312.pyc
+|   |       |   |   |           before.cpython-312.pyc
+|   |       |   |   |           before_sleep.cpython-312.pyc
+|   |       |   |   |           nap.cpython-312.pyc
+|   |       |   |   |           retry.cpython-312.pyc
+|   |       |   |   |           stop.cpython-312.pyc
+|   |       |   |   |           tornadoweb.cpython-312.pyc
+|   |       |   |   |           wait.cpython-312.pyc
+|   |       |   |   |           _asyncio.cpython-312.pyc
+|   |       |   |   |           _utils.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---tomli
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   _parser.py
+|   |       |   |   |   |   _re.py
+|   |       |   |   |   |   _types.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           _parser.cpython-312.pyc
+|   |       |   |   |           _re.cpython-312.pyc
+|   |       |   |   |           _types.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---truststore
+|   |       |   |   |   |   py.typed
+|   |       |   |   |   |   _api.py
+|   |       |   |   |   |   _macos.py
+|   |       |   |   |   |   _openssl.py
+|   |       |   |   |   |   _ssl_constants.py
+|   |       |   |   |   |   _windows.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           _api.cpython-312.pyc
+|   |       |   |   |           _macos.cpython-312.pyc
+|   |       |   |   |           _openssl.cpython-312.pyc
+|   |       |   |   |           _ssl_constants.cpython-312.pyc
+|   |       |   |   |           _windows.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---urllib3
+|   |       |   |   |   |   connection.py
+|   |       |   |   |   |   connectionpool.py
+|   |       |   |   |   |   exceptions.py
+|   |       |   |   |   |   fields.py
+|   |       |   |   |   |   filepost.py
+|   |       |   |   |   |   poolmanager.py
+|   |       |   |   |   |   request.py
+|   |       |   |   |   |   response.py
+|   |       |   |   |   |   _collections.py
+|   |       |   |   |   |   _version.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---contrib
+|   |       |   |   |   |   |   appengine.py
+|   |       |   |   |   |   |   ntlmpool.py
+|   |       |   |   |   |   |   pyopenssl.py
+|   |       |   |   |   |   |   securetransport.py
+|   |       |   |   |   |   |   socks.py
+|   |       |   |   |   |   |   _appengine_environ.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   +---_securetransport
+|   |       |   |   |   |   |   |   bindings.py
+|   |       |   |   |   |   |   |   low_level.py
+|   |       |   |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   |   
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |           bindings.cpython-312.pyc
+|   |       |   |   |   |   |           low_level.cpython-312.pyc
+|   |       |   |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |   |           
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           appengine.cpython-312.pyc
+|   |       |   |   |   |           ntlmpool.cpython-312.pyc
+|   |       |   |   |   |           pyopenssl.cpython-312.pyc
+|   |       |   |   |   |           securetransport.cpython-312.pyc
+|   |       |   |   |   |           socks.cpython-312.pyc
+|   |       |   |   |   |           _appengine_environ.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   +---packages
+|   |       |   |   |   |   |   six.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   +---backports
+|   |       |   |   |   |   |   |   makefile.py
+|   |       |   |   |   |   |   |   weakref_finalize.py
+|   |       |   |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   |   
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |           makefile.cpython-312.pyc
+|   |       |   |   |   |   |           weakref_finalize.cpython-312.pyc
+|   |       |   |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |   |           
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           six.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   +---util
+|   |       |   |   |   |   |   connection.py
+|   |       |   |   |   |   |   proxy.py
+|   |       |   |   |   |   |   queue.py
+|   |       |   |   |   |   |   request.py
+|   |       |   |   |   |   |   response.py
+|   |       |   |   |   |   |   retry.py
+|   |       |   |   |   |   |   ssltransport.py
+|   |       |   |   |   |   |   ssl_.py
+|   |       |   |   |   |   |   ssl_match_hostname.py
+|   |       |   |   |   |   |   timeout.py
+|   |       |   |   |   |   |   url.py
+|   |       |   |   |   |   |   wait.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           connection.cpython-312.pyc
+|   |       |   |   |   |           proxy.cpython-312.pyc
+|   |       |   |   |   |           queue.cpython-312.pyc
+|   |       |   |   |   |           request.cpython-312.pyc
+|   |       |   |   |   |           response.cpython-312.pyc
+|   |       |   |   |   |           retry.cpython-312.pyc
+|   |       |   |   |   |           ssltransport.cpython-312.pyc
+|   |       |   |   |   |           ssl_.cpython-312.pyc
+|   |       |   |   |   |           ssl_match_hostname.cpython-312.pyc
+|   |       |   |   |   |           timeout.cpython-312.pyc
+|   |       |   |   |   |           url.cpython-312.pyc
+|   |       |   |   |   |           wait.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           connection.cpython-312.pyc
+|   |       |   |   |           connectionpool.cpython-312.pyc
+|   |       |   |   |           exceptions.cpython-312.pyc
+|   |       |   |   |           fields.cpython-312.pyc
+|   |       |   |   |           filepost.cpython-312.pyc
+|   |       |   |   |           poolmanager.cpython-312.pyc
+|   |       |   |   |           request.cpython-312.pyc
+|   |       |   |   |           response.cpython-312.pyc
+|   |       |   |   |           _collections.cpython-312.pyc
+|   |       |   |   |           _version.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---webencodings
+|   |       |   |   |   |   labels.py
+|   |       |   |   |   |   mklabels.py
+|   |       |   |   |   |   tests.py
+|   |       |   |   |   |   x_user_defined.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           labels.cpython-312.pyc
+|   |       |   |   |           mklabels.cpython-312.pyc
+|   |       |   |   |           tests.cpython-312.pyc
+|   |       |   |   |           x_user_defined.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   \---__pycache__
+|   |       |   |           six.cpython-312.pyc
+|   |       |   |           typing_extensions.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   \---__pycache__
+|   |       |           __init__.cpython-312.pyc
+|   |       |           __main__.cpython-312.pyc
+|   |       |           __pip-runner__.cpython-312.pyc
+|   |       |           
+|   |       +---pip-24.0.dist-info
+|   |       |       AUTHORS.txt
+|   |       |       entry_points.txt
+|   |       |       INSTALLER
+|   |       |       LICENSE.txt
+|   |       |       METADATA
+|   |       |       RECORD
+|   |       |       REQUESTED
+|   |       |       top_level.txt
+|   |       |       WHEEL
+|   |       |       
+|   |       +---platformdirs
+|   |       |   |   android.py
+|   |       |   |   api.py
+|   |       |   |   macos.py
+|   |       |   |   py.typed
+|   |       |   |   unix.py
+|   |       |   |   version.py
+|   |       |   |   windows.py
+|   |       |   |   __init__.py
+|   |       |   |   __main__.py
+|   |       |   |   
+|   |       |   \---__pycache__
+|   |       |           android.cpython-312.pyc
+|   |       |           api.cpython-312.pyc
+|   |       |           macos.cpython-312.pyc
+|   |       |           unix.cpython-312.pyc
+|   |       |           version.cpython-312.pyc
+|   |       |           windows.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           __main__.cpython-312.pyc
+|   |       |           
+|   |       +---platformdirs-4.3.8.dist-info
+|   |       |   |   INSTALLER
+|   |       |   |   METADATA
+|   |       |   |   RECORD
+|   |       |   |   WHEEL
+|   |       |   |   
+|   |       |   \---licenses
+|   |       |           LICENSE
+|   |       |           
+|   |       +---pre_commit
+|   |       |   |   all_languages.py
+|   |       |   |   clientlib.py
+|   |       |   |   color.py
+|   |       |   |   constants.py
+|   |       |   |   envcontext.py
+|   |       |   |   errors.py
+|   |       |   |   error_handler.py
+|   |       |   |   file_lock.py
+|   |       |   |   git.py
+|   |       |   |   hook.py
+|   |       |   |   lang_base.py
+|   |       |   |   logging_handler.py
+|   |       |   |   main.py
+|   |       |   |   output.py
+|   |       |   |   parse_shebang.py
+|   |       |   |   prefix.py
+|   |       |   |   repository.py
+|   |       |   |   staged_files_only.py
+|   |       |   |   store.py
+|   |       |   |   util.py
+|   |       |   |   xargs.py
+|   |       |   |   yaml.py
+|   |       |   |   yaml_rewrite.py
+|   |       |   |   __init__.py
+|   |       |   |   __main__.py
+|   |       |   |   
+|   |       |   +---commands
+|   |       |   |   |   autoupdate.py
+|   |       |   |   |   clean.py
+|   |       |   |   |   gc.py
+|   |       |   |   |   hook_impl.py
+|   |       |   |   |   init_templatedir.py
+|   |       |   |   |   install_uninstall.py
+|   |       |   |   |   migrate_config.py
+|   |       |   |   |   run.py
+|   |       |   |   |   sample_config.py
+|   |       |   |   |   try_repo.py
+|   |       |   |   |   validate_config.py
+|   |       |   |   |   validate_manifest.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           autoupdate.cpython-312.pyc
+|   |       |   |           clean.cpython-312.pyc
+|   |       |   |           gc.cpython-312.pyc
+|   |       |   |           hook_impl.cpython-312.pyc
+|   |       |   |           init_templatedir.cpython-312.pyc
+|   |       |   |           install_uninstall.cpython-312.pyc
+|   |       |   |           migrate_config.cpython-312.pyc
+|   |       |   |           run.cpython-312.pyc
+|   |       |   |           sample_config.cpython-312.pyc
+|   |       |   |           try_repo.cpython-312.pyc
+|   |       |   |           validate_config.cpython-312.pyc
+|   |       |   |           validate_manifest.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---languages
+|   |       |   |   |   conda.py
+|   |       |   |   |   coursier.py
+|   |       |   |   |   dart.py
+|   |       |   |   |   docker.py
+|   |       |   |   |   docker_image.py
+|   |       |   |   |   dotnet.py
+|   |       |   |   |   fail.py
+|   |       |   |   |   golang.py
+|   |       |   |   |   haskell.py
+|   |       |   |   |   julia.py
+|   |       |   |   |   lua.py
+|   |       |   |   |   node.py
+|   |       |   |   |   perl.py
+|   |       |   |   |   pygrep.py
+|   |       |   |   |   python.py
+|   |       |   |   |   r.py
+|   |       |   |   |   ruby.py
+|   |       |   |   |   rust.py
+|   |       |   |   |   script.py
+|   |       |   |   |   swift.py
+|   |       |   |   |   system.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           conda.cpython-312.pyc
+|   |       |   |           coursier.cpython-312.pyc
+|   |       |   |           dart.cpython-312.pyc
+|   |       |   |           docker.cpython-312.pyc
+|   |       |   |           docker_image.cpython-312.pyc
+|   |       |   |           dotnet.cpython-312.pyc
+|   |       |   |           fail.cpython-312.pyc
+|   |       |   |           golang.cpython-312.pyc
+|   |       |   |           haskell.cpython-312.pyc
+|   |       |   |           julia.cpython-312.pyc
+|   |       |   |           lua.cpython-312.pyc
+|   |       |   |           node.cpython-312.pyc
+|   |       |   |           perl.cpython-312.pyc
+|   |       |   |           pygrep.cpython-312.pyc
+|   |       |   |           python.cpython-312.pyc
+|   |       |   |           r.cpython-312.pyc
+|   |       |   |           ruby.cpython-312.pyc
+|   |       |   |           rust.cpython-312.pyc
+|   |       |   |           script.cpython-312.pyc
+|   |       |   |           swift.cpython-312.pyc
+|   |       |   |           system.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---meta_hooks
+|   |       |   |   |   check_hooks_apply.py
+|   |       |   |   |   check_useless_excludes.py
+|   |       |   |   |   identity.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           check_hooks_apply.cpython-312.pyc
+|   |       |   |           check_useless_excludes.cpython-312.pyc
+|   |       |   |           identity.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---resources
+|   |       |   |   |   empty_template_.npmignore
+|   |       |   |   |   empty_template_activate.R
+|   |       |   |   |   empty_template_Cargo.toml
+|   |       |   |   |   empty_template_environment.yml
+|   |       |   |   |   empty_template_go.mod
+|   |       |   |   |   empty_template_LICENSE.renv
+|   |       |   |   |   empty_template_main.go
+|   |       |   |   |   empty_template_main.rs
+|   |       |   |   |   empty_template_Makefile.PL
+|   |       |   |   |   empty_template_package.json
+|   |       |   |   |   empty_template_pre-commit-package-dev-1.rockspec
+|   |       |   |   |   empty_template_pre_commit_placeholder_package.gemspec
+|   |       |   |   |   empty_template_pubspec.yaml
+|   |       |   |   |   empty_template_renv.lock
+|   |       |   |   |   empty_template_setup.py
+|   |       |   |   |   hook-tmpl
+|   |       |   |   |   rbenv.tar.gz
+|   |       |   |   |   ruby-build.tar.gz
+|   |       |   |   |   ruby-download.tar.gz
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           empty_template_setup.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   \---__pycache__
+|   |       |           all_languages.cpython-312.pyc
+|   |       |           clientlib.cpython-312.pyc
+|   |       |           color.cpython-312.pyc
+|   |       |           constants.cpython-312.pyc
+|   |       |           envcontext.cpython-312.pyc
+|   |       |           errors.cpython-312.pyc
+|   |       |           error_handler.cpython-312.pyc
+|   |       |           file_lock.cpython-312.pyc
+|   |       |           git.cpython-312.pyc
+|   |       |           hook.cpython-312.pyc
+|   |       |           lang_base.cpython-312.pyc
+|   |       |           logging_handler.cpython-312.pyc
+|   |       |           main.cpython-312.pyc
+|   |       |           output.cpython-312.pyc
+|   |       |           parse_shebang.cpython-312.pyc
+|   |       |           prefix.cpython-312.pyc
+|   |       |           repository.cpython-312.pyc
+|   |       |           staged_files_only.cpython-312.pyc
+|   |       |           store.cpython-312.pyc
+|   |       |           util.cpython-312.pyc
+|   |       |           xargs.cpython-312.pyc
+|   |       |           yaml.cpython-312.pyc
+|   |       |           yaml_rewrite.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           __main__.cpython-312.pyc
+|   |       |           
+|   |       +---pre_commit-4.3.0.dist-info
+|   |       |       entry_points.txt
+|   |       |       INSTALLER
+|   |       |       LICENSE
+|   |       |       METADATA
+|   |       |       RECORD
+|   |       |       REQUESTED
+|   |       |       top_level.txt
+|   |       |       WHEEL
+|   |       |       
+|   |       +---PyYAML-6.0.2.dist-info
+|   |       |       INSTALLER
+|   |       |       LICENSE
+|   |       |       METADATA
+|   |       |       RECORD
+|   |       |       top_level.txt
+|   |       |       WHEEL
+|   |       |       
+|   |       +---requests
+|   |       |   |   adapters.py
+|   |       |   |   api.py
+|   |       |   |   auth.py
+|   |       |   |   certs.py
+|   |       |   |   compat.py
+|   |       |   |   cookies.py
+|   |       |   |   exceptions.py
+|   |       |   |   help.py
+|   |       |   |   hooks.py
+|   |       |   |   models.py
+|   |       |   |   packages.py
+|   |       |   |   sessions.py
+|   |       |   |   status_codes.py
+|   |       |   |   structures.py
+|   |       |   |   utils.py
+|   |       |   |   _internal_utils.py
+|   |       |   |   __init__.py
+|   |       |   |   __version__.py
+|   |       |   |   
+|   |       |   \---__pycache__
+|   |       |           adapters.cpython-312.pyc
+|   |       |           api.cpython-312.pyc
+|   |       |           auth.cpython-312.pyc
+|   |       |           certs.cpython-312.pyc
+|   |       |           compat.cpython-312.pyc
+|   |       |           cookies.cpython-312.pyc
+|   |       |           exceptions.cpython-312.pyc
+|   |       |           help.cpython-312.pyc
+|   |       |           hooks.cpython-312.pyc
+|   |       |           models.cpython-312.pyc
+|   |       |           packages.cpython-312.pyc
+|   |       |           sessions.cpython-312.pyc
+|   |       |           status_codes.cpython-312.pyc
+|   |       |           structures.cpython-312.pyc
+|   |       |           utils.cpython-312.pyc
+|   |       |           _internal_utils.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           __version__.cpython-312.pyc
+|   |       |           
+|   |       +---requests-2.32.4.dist-info
+|   |       |   |   INSTALLER
+|   |       |   |   METADATA
+|   |       |   |   RECORD
+|   |       |   |   REQUESTED
+|   |       |   |   top_level.txt
+|   |       |   |   WHEEL
+|   |       |   |   
+|   |       |   \---licenses
+|   |       |           LICENSE
+|   |       |           
+|   |       +---typing_extensions-4.14.1.dist-info
+|   |       |   |   INSTALLER
+|   |       |   |   METADATA
+|   |       |   |   RECORD
+|   |       |   |   WHEEL
+|   |       |   |   
+|   |       |   \---licenses
+|   |       |           LICENSE
+|   |       |           
+|   |       +---urllib3
+|   |       |   |   connection.py
+|   |       |   |   connectionpool.py
+|   |       |   |   exceptions.py
+|   |       |   |   fields.py
+|   |       |   |   filepost.py
+|   |       |   |   poolmanager.py
+|   |       |   |   py.typed
+|   |       |   |   response.py
+|   |       |   |   _base_connection.py
+|   |       |   |   _collections.py
+|   |       |   |   _request_methods.py
+|   |       |   |   _version.py
+|   |       |   |   __init__.py
+|   |       |   |   
+|   |       |   +---contrib
+|   |       |   |   |   pyopenssl.py
+|   |       |   |   |   socks.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   +---emscripten
+|   |       |   |   |   |   connection.py
+|   |       |   |   |   |   emscripten_fetch_worker.js
+|   |       |   |   |   |   fetch.py
+|   |       |   |   |   |   request.py
+|   |       |   |   |   |   response.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           connection.cpython-312.pyc
+|   |       |   |   |           fetch.cpython-312.pyc
+|   |       |   |   |           request.cpython-312.pyc
+|   |       |   |   |           response.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   \---__pycache__
+|   |       |   |           pyopenssl.cpython-312.pyc
+|   |       |   |           socks.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---http2
+|   |       |   |   |   connection.py
+|   |       |   |   |   probe.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           connection.cpython-312.pyc
+|   |       |   |           probe.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---util
+|   |       |   |   |   connection.py
+|   |       |   |   |   proxy.py
+|   |       |   |   |   request.py
+|   |       |   |   |   response.py
+|   |       |   |   |   retry.py
+|   |       |   |   |   ssltransport.py
+|   |       |   |   |   ssl_.py
+|   |       |   |   |   ssl_match_hostname.py
+|   |       |   |   |   timeout.py
+|   |       |   |   |   url.py
+|   |       |   |   |   util.py
+|   |       |   |   |   wait.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           connection.cpython-312.pyc
+|   |       |   |           proxy.cpython-312.pyc
+|   |       |   |           request.cpython-312.pyc
+|   |       |   |           response.cpython-312.pyc
+|   |       |   |           retry.cpython-312.pyc
+|   |       |   |           ssltransport.cpython-312.pyc
+|   |       |   |           ssl_.cpython-312.pyc
+|   |       |   |           ssl_match_hostname.cpython-312.pyc
+|   |       |   |           timeout.cpython-312.pyc
+|   |       |   |           url.cpython-312.pyc
+|   |       |   |           util.cpython-312.pyc
+|   |       |   |           wait.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   \---__pycache__
+|   |       |           connection.cpython-312.pyc
+|   |       |           connectionpool.cpython-312.pyc
+|   |       |           exceptions.cpython-312.pyc
+|   |       |           fields.cpython-312.pyc
+|   |       |           filepost.cpython-312.pyc
+|   |       |           poolmanager.cpython-312.pyc
+|   |       |           response.cpython-312.pyc
+|   |       |           _base_connection.cpython-312.pyc
+|   |       |           _collections.cpython-312.pyc
+|   |       |           _request_methods.cpython-312.pyc
+|   |       |           _version.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           
+|   |       +---urllib3-2.5.0.dist-info
+|   |       |   |   INSTALLER
+|   |       |   |   METADATA
+|   |       |   |   RECORD
+|   |       |   |   WHEEL
+|   |       |   |   
+|   |       |   \---licenses
+|   |       |           LICENSE.txt
+|   |       |           
+|   |       +---virtualenv
+|   |       |   |   info.py
+|   |       |   |   report.py
+|   |       |   |   version.py
+|   |       |   |   __init__.py
+|   |       |   |   __main__.py
+|   |       |   |   
+|   |       |   +---activation
+|   |       |   |   |   activator.py
+|   |       |   |   |   via_template.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   +---bash
+|   |       |   |   |   |   activate.sh
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---batch
+|   |       |   |   |   |   activate.bat
+|   |       |   |   |   |   deactivate.bat
+|   |       |   |   |   |   pydoc.bat
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---cshell
+|   |       |   |   |   |   activate.csh
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---fish
+|   |       |   |   |   |   activate.fish
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---nushell
+|   |       |   |   |   |   activate.nu
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---powershell
+|   |       |   |   |   |   activate.ps1
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---python
+|   |       |   |   |   |   activate_this.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           activate_this.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   \---__pycache__
+|   |       |   |           activator.cpython-312.pyc
+|   |       |   |           via_template.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---app_data
+|   |       |   |   |   base.py
+|   |       |   |   |   na.py
+|   |       |   |   |   read_only.py
+|   |       |   |   |   via_disk_folder.py
+|   |       |   |   |   via_tempdir.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           base.cpython-312.pyc
+|   |       |   |           na.cpython-312.pyc
+|   |       |   |           read_only.cpython-312.pyc
+|   |       |   |           via_disk_folder.cpython-312.pyc
+|   |       |   |           via_tempdir.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---cache
+|   |       |   |   |   cache.py
+|   |       |   |   |   file_cache.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   \---__pycache__
+|   |       |   |           cache.cpython-312.pyc
+|   |       |   |           file_cache.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---config
+|   |       |   |   |   convert.py
+|   |       |   |   |   env_var.py
+|   |       |   |   |   ini.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   +---cli
+|   |       |   |   |   |   parser.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           parser.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   \---__pycache__
+|   |       |   |           convert.cpython-312.pyc
+|   |       |   |           env_var.cpython-312.pyc
+|   |       |   |           ini.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---create
+|   |       |   |   |   creator.py
+|   |       |   |   |   debug.py
+|   |       |   |   |   describe.py
+|   |       |   |   |   pyenv_cfg.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   +---via_global_ref
+|   |       |   |   |   |   api.py
+|   |       |   |   |   |   store.py
+|   |       |   |   |   |   venv.py
+|   |       |   |   |   |   _virtualenv.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---builtin
+|   |       |   |   |   |   |   builtin_way.py
+|   |       |   |   |   |   |   ref.py
+|   |       |   |   |   |   |   via_global_self_do.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   +---cpython
+|   |       |   |   |   |   |   |   common.py
+|   |       |   |   |   |   |   |   cpython3.py
+|   |       |   |   |   |   |   |   mac_os.py
+|   |       |   |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   |   
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |           common.cpython-312.pyc
+|   |       |   |   |   |   |           cpython3.cpython-312.pyc
+|   |       |   |   |   |   |           mac_os.cpython-312.pyc
+|   |       |   |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |   |           
+|   |       |   |   |   |   +---graalpy
+|   |       |   |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   |   
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |   |           
+|   |       |   |   |   |   +---pypy
+|   |       |   |   |   |   |   |   common.py
+|   |       |   |   |   |   |   |   pypy3.py
+|   |       |   |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   |   
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |           common.cpython-312.pyc
+|   |       |   |   |   |   |           pypy3.cpython-312.pyc
+|   |       |   |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |   |           
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           builtin_way.cpython-312.pyc
+|   |       |   |   |   |           ref.cpython-312.pyc
+|   |       |   |   |   |           via_global_self_do.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           api.cpython-312.pyc
+|   |       |   |   |           store.cpython-312.pyc
+|   |       |   |   |           venv.cpython-312.pyc
+|   |       |   |   |           _virtualenv.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   \---__pycache__
+|   |       |   |           creator.cpython-312.pyc
+|   |       |   |           debug.cpython-312.pyc
+|   |       |   |           describe.cpython-312.pyc
+|   |       |   |           pyenv_cfg.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---discovery
+|   |       |   |   |   builtin.py
+|   |       |   |   |   cached_py_info.py
+|   |       |   |   |   discover.py
+|   |       |   |   |   info.py
+|   |       |   |   |   py_info.py
+|   |       |   |   |   py_spec.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   +---windows
+|   |       |   |   |   |   pep514.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           pep514.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   \---__pycache__
+|   |       |   |           builtin.cpython-312.pyc
+|   |       |   |           cached_py_info.cpython-312.pyc
+|   |       |   |           discover.cpython-312.pyc
+|   |       |   |           info.cpython-312.pyc
+|   |       |   |           py_info.cpython-312.pyc
+|   |       |   |           py_spec.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---run
+|   |       |   |   |   session.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   +---plugin
+|   |       |   |   |   |   activators.py
+|   |       |   |   |   |   base.py
+|   |       |   |   |   |   creators.py
+|   |       |   |   |   |   discovery.py
+|   |       |   |   |   |   seeders.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           activators.cpython-312.pyc
+|   |       |   |   |           base.cpython-312.pyc
+|   |       |   |   |           creators.cpython-312.pyc
+|   |       |   |   |           discovery.cpython-312.pyc
+|   |       |   |   |           seeders.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   \---__pycache__
+|   |       |   |           session.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---seed
+|   |       |   |   |   seeder.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   +---embed
+|   |       |   |   |   |   base_embed.py
+|   |       |   |   |   |   pip_invoke.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---via_app_data
+|   |       |   |   |   |   |   via_app_data.py
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   +---pip_install
+|   |       |   |   |   |   |   |   base.py
+|   |       |   |   |   |   |   |   copy.py
+|   |       |   |   |   |   |   |   symlink.py
+|   |       |   |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   |   
+|   |       |   |   |   |   |   \---__pycache__
+|   |       |   |   |   |   |           base.cpython-312.pyc
+|   |       |   |   |   |   |           copy.cpython-312.pyc
+|   |       |   |   |   |   |           symlink.cpython-312.pyc
+|   |       |   |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |   |           
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           via_app_data.cpython-312.pyc
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           base_embed.cpython-312.pyc
+|   |       |   |   |           pip_invoke.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---wheels
+|   |       |   |   |   |   acquire.py
+|   |       |   |   |   |   bundle.py
+|   |       |   |   |   |   periodic_update.py
+|   |       |   |   |   |   util.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   +---embed
+|   |       |   |   |   |   |   pip-25.0.1-py3-none-any.whl
+|   |       |   |   |   |   |   pip-25.2-py3-none-any.whl
+|   |       |   |   |   |   |   setuptools-75.3.2-py3-none-any.whl
+|   |       |   |   |   |   |   setuptools-80.9.0-py3-none-any.whl
+|   |       |   |   |   |   |   wheel-0.45.1-py3-none-any.whl
+|   |       |   |   |   |   |   __init__.py
+|   |       |   |   |   |   |   
+|   |       |   |   |   |   \---__pycache__
+|   |       |   |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |   |           
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           acquire.cpython-312.pyc
+|   |       |   |   |           bundle.cpython-312.pyc
+|   |       |   |   |           periodic_update.cpython-312.pyc
+|   |       |   |   |           util.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   \---__pycache__
+|   |       |   |           seeder.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   +---util
+|   |       |   |   |   error.py
+|   |       |   |   |   lock.py
+|   |       |   |   |   zipapp.py
+|   |       |   |   |   __init__.py
+|   |       |   |   |   
+|   |       |   |   +---path
+|   |       |   |   |   |   _permission.py
+|   |       |   |   |   |   _sync.py
+|   |       |   |   |   |   _win.py
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           _permission.cpython-312.pyc
+|   |       |   |   |           _sync.cpython-312.pyc
+|   |       |   |   |           _win.cpython-312.pyc
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   +---subprocess
+|   |       |   |   |   |   __init__.py
+|   |       |   |   |   |   
+|   |       |   |   |   \---__pycache__
+|   |       |   |   |           __init__.cpython-312.pyc
+|   |       |   |   |           
+|   |       |   |   \---__pycache__
+|   |       |   |           error.cpython-312.pyc
+|   |       |   |           lock.cpython-312.pyc
+|   |       |   |           zipapp.cpython-312.pyc
+|   |       |   |           __init__.cpython-312.pyc
+|   |       |   |           
+|   |       |   \---__pycache__
+|   |       |           info.cpython-312.pyc
+|   |       |           report.cpython-312.pyc
+|   |       |           version.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           __main__.cpython-312.pyc
+|   |       |           
+|   |       +---virtualenv-20.34.0.dist-info
+|   |       |   |   entry_points.txt
+|   |       |   |   INSTALLER
+|   |       |   |   METADATA
+|   |       |   |   RECORD
+|   |       |   |   WHEEL
+|   |       |   |   
+|   |       |   \---licenses
+|   |       |           LICENSE
+|   |       |           
+|   |       +---yaml
+|   |       |   |   composer.py
+|   |       |   |   constructor.py
+|   |       |   |   cyaml.py
+|   |       |   |   dumper.py
+|   |       |   |   emitter.py
+|   |       |   |   error.py
+|   |       |   |   events.py
+|   |       |   |   loader.py
+|   |       |   |   nodes.py
+|   |       |   |   parser.py
+|   |       |   |   reader.py
+|   |       |   |   representer.py
+|   |       |   |   resolver.py
+|   |       |   |   scanner.py
+|   |       |   |   serializer.py
+|   |       |   |   tokens.py
+|   |       |   |   _yaml.cp312-win_amd64.pyd
+|   |       |   |   __init__.py
+|   |       |   |   
+|   |       |   \---__pycache__
+|   |       |           composer.cpython-312.pyc
+|   |       |           constructor.cpython-312.pyc
+|   |       |           cyaml.cpython-312.pyc
+|   |       |           dumper.cpython-312.pyc
+|   |       |           emitter.cpython-312.pyc
+|   |       |           error.cpython-312.pyc
+|   |       |           events.cpython-312.pyc
+|   |       |           loader.cpython-312.pyc
+|   |       |           nodes.cpython-312.pyc
+|   |       |           parser.cpython-312.pyc
+|   |       |           reader.cpython-312.pyc
+|   |       |           representer.cpython-312.pyc
+|   |       |           resolver.cpython-312.pyc
+|   |       |           scanner.cpython-312.pyc
+|   |       |           serializer.cpython-312.pyc
+|   |       |           tokens.cpython-312.pyc
+|   |       |           __init__.cpython-312.pyc
+|   |       |           
+|   |       +---_yaml
+|   |       |   |   __init__.py
+|   |       |   |   
+|   |       |   \---__pycache__
+|   |       |           __init__.cpython-312.pyc
+|   |       |           
+|   |       \---__pycache__
+|   |               cfgv.cpython-312.pyc
+|   |               mypy_extensions.cpython-312.pyc
+|   |               nodeenv.cpython-312.pyc
+|   |               typing_extensions.cpython-312.pyc
+|   |               
+|   \---Scripts
+|           activate
+|           activate.bat
+|           Activate.ps1
+|           deactivate.bat
+|           dmypy.exe
+|           identify-cli.exe
+|           mypy.exe
+|           mypyc.exe
+|           nodeenv.exe
+|           normalizer.exe
+|           pip.exe
+|           pip3.12.exe
+|           pip3.exe
+|           pre-commit.exe
+|           python.exe
+|           pythonw.exe
+|           stubgen.exe
+|           stubtest.exe
+|           virtualenv.exe
+|           
++---config
+|       app.toml
+|       ig.toml
+|       openai.toml
+|       
++---credentials
+|       ig.toml
+|       openai.toml
+|       
++---data
+|   |   .gitkeep
+|   |   sample_prices.csv
+|   |   
+|   \---logs
+|       |   backtest_equity.csv
+|       |   health.html
+|       |   run_loop_2025-08-18.log
+|       |   run_loop_2025-08-19.log
+|       |   trades_fills.csv
+|       |   trade_log.csv
+|       |   trade_log.csv.bak.20250818_210047
+|       |   
+|       +---test1
+|       |       fills.csv
+|       |       trades.csv
+|       |       
+|       +---test2
+|       |       fills.csv
+|       |       trades.csv
+|       |       
+|       +---test3
+|       |       fills.csv
+|       |       trades.csv
+|       |       
+|       \---test4
+|               fills.csv
+|               trades.csv
+|               
++---reports
+|       health.html
+|       
++---scripts
+|   |   append_synthetic_trades.py
+|   |   dump_structure.py
+|   |   install_scheduler.ps1
+|   |   install_scheduler.py
+|   |   repair_trade_log.py
+|   |   run_checks.ps1
+|   |   run_loop_daemon.py
+|   |   run_loop_runner.py
+|   |   run_loop_wrapper.ps1
+|   |   
+|   \---__pycache__
+|           install_scheduler.cpython-312.pyc
+|           
++---src
+|   \---app
+|       |   __init__.py
+|       |   
+|       +---backtest
+|       |   |   engine.py
+|       |   |   indicators.py
+|       |   |   strategy.py
+|       |   |   __init__.py
+|       |   |   
+|       |   \---__pycache__
+|       |           engine.cpython-312.pyc
+|       |           indicators.cpython-312.pyc
+|       |           strategy.cpython-312.pyc
+|       |           __init__.cpython-312.pyc
+|       |           
+|       +---cli
+|       |   |   backtest_cmd.py
+|       |   |   config_cmd.py
+|       |   |   diag_cmd.py
+|       |   |   health_cmd.py
+|       |   |   ig_cmd.py
+|       |   |   market_cmd.py
+|       |   |   openai_cmd.py
+|       |   |   run_loop_cmd.py
+|       |   |   run_once_cmd.py
+|       |   |   sentiment_cmd.py
+|       |   |   __init__.py
+|       |   |   __main__.py
+|       |   |   
+|       |   \---__pycache__
+|       |           backtest_cmd.cpython-312.pyc
+|       |           config_cmd.cpython-312.pyc
+|       |           diag_cmd.cpython-312.pyc
+|       |           health_cmd.cpython-312.pyc
+|       |           ig_cmd.cpython-312.pyc
+|       |           market_cmd.cpython-312.pyc
+|       |           openai_cmd.cpython-312.pyc
+|       |           run_loop_cmd.cpython-312.pyc
+|       |           run_once_cmd.cpython-312.pyc
+|       |           sentiment_cmd.cpython-312.pyc
+|       |           __init__.cpython-312.pyc
+|       |           __main__.cpython-312.pyc
+|       |           
+|       +---config
+|       |   |   credentials.py
+|       |   |   ig.example.toml
+|       |   |   loader.py
+|       |   |   openai.example.toml
+|       |   |   __init__.py
+|       |   |   
+|       |   \---__pycache__
+|       |           config_cmd.cpython-312.pyc
+|       |           credentials.cpython-312.pyc
+|       |           loader.cpython-312.pyc
+|       |           __init__.cpython-312.pyc
+|       |           
+|       +---core
+|       |   |   config.py
+|       |   |   gates.py
+|       |   |   run_once.py
+|       |   |   time_windows.py
+|       |   |   
+|       |   \---__pycache__
+|       |           config.cpython-312.pyc
+|       |           gates.cpython-312.pyc
+|       |           run_once.cpython-312.pyc
+|       |           time_windows.cpython-312.pyc
+|       |           
+|       +---health
+|       |   |   summary.py
+|       |   |   __init__.py
+|       |   |   
+|       |   \---__pycache__
+|       |           summary.cpython-312.pyc
+|       |           __init__.cpython-312.pyc
+|       |           
+|       +---run_once
+|       |   |   confirm.py
+|       |   |   logging.py
+|       |   |   risk.py
+|       |   |   trade_log.py
+|       |   |   
+|       |   \---__pycache__
+|       |           confirm.cpython-312.pyc
+|       |           logging.cpython-312.pyc
+|       |           risk.cpython-312.pyc
+|       |           trade_log.cpython-312.pyc
+|       |           
+|       +---sentiment
+|       |   |   analyzer.py
+|       |   |   lexicon.py
+|       |   |   __init__.py
+|       |   |   
+|       |   \---__pycache__
+|       |           analyzer.cpython-312.pyc
+|       |           lexicon.cpython-312.pyc
+|       |           __init__.cpython-312.pyc
+|       |           
+|       +---util
+|       |   |   toml_loader.py
+|       |   |   __init__.py
+|       |   |   
+|       |   \---__pycache__
+|       |           toml_loader.cpython-312.pyc
+|       |           __init__.cpython-312.pyc
+|       |           
+|       \---__pycache__
+|               __init__.cpython-312.pyc
+|               
++---tests
+|   |   conftest.py
+|   |   test_backtest_basic.py
+|   |   test_backtest_encoding.py
+|   |   test_cli_help.py
+|   |   test_config_validate.py
+|   |   test_confirm_enrich.py
+|   |   test_diag.py
+|   |   test_diag_json.py
+|   |   test_exit_codes.py
+|   |   test_health.py
+|   |   test_ig_health.py
+|   |   test_imports.py
+|   |   test_login_json.py
+|   |   test_market_echo.py
+|   |   test_openai_health.py
+|   |   test_risk.py
+|   |   test_risk_log.py
+|   |   test_run_loop.py
+|   |   test_run_loop_stop_flags.py
+|   |   test_run_once_echo.py
+|   |   test_run_once_logging.py
+|   |   test_run_once_risk.py
+|   |   test_run_once_sentiment.py
+|   |   test_run_wait_logging.py
+|   |   test_scheduler_install.py
+|   |   test_sentiment_cli.py
+|   |   test_sentiment_gate.py
+|   |   test_sentiment_score_override.py
+|   |   test_time_windows.py
+|   |   
+|   \---__pycache__
+|           conftest.cpython-312-pytest-8.4.1.pyc
+|           test_backtest_basic.cpython-312-pytest-8.4.1.pyc
+|           test_backtest_encoding.cpython-312-pytest-8.4.1.pyc
+|           test_cli_help.cpython-312-pytest-8.4.1.pyc
+|           test_config_validate.cpython-312-pytest-8.4.1.pyc
+|           test_confirm_enrich.cpython-312-pytest-8.4.1.pyc
+|           test_diag.cpython-312-pytest-8.4.1.pyc
+|           test_diag_json.cpython-312-pytest-8.4.1.pyc
+|           test_exit_codes.cpython-312-pytest-8.4.1.pyc
+|           test_health.cpython-312-pytest-8.4.1.pyc
+|           test_ig_health.cpython-312-pytest-8.4.1.pyc
+|           test_imports.cpython-312-pytest-8.4.1.pyc
+|           test_login_json.cpython-312-pytest-8.4.1.pyc
+|           test_market_echo.cpython-312-pytest-8.4.1.pyc
+|           test_openai_health.cpython-312-pytest-8.4.1.pyc
+|           test_risk.cpython-312-pytest-8.4.1.pyc
+|           test_risk_log.cpython-312-pytest-8.4.1.pyc
+|           test_run_loop.cpython-312-pytest-8.4.1.pyc
+|           test_run_loop_stop_flags.cpython-312-pytest-8.4.1.pyc
+|           test_run_once_echo.cpython-312-pytest-8.4.1.pyc
+|           test_run_once_logging.cpython-312-pytest-8.4.1.pyc
+|           test_run_once_risk.cpython-312-pytest-8.4.1.pyc
+|           test_run_once_sentiment.cpython-312-pytest-8.4.1.pyc
+|           test_run_wait_logging.cpython-312-pytest-8.4.1.pyc
+|           test_scheduler_install.cpython-312-pytest-8.4.1.pyc
+|           test_sentiment_cli.cpython-312-pytest-8.4.1.pyc
+|           test_sentiment_gate.cpython-312-pytest-8.4.1.pyc
+|           test_sentiment_score_override.cpython-312-pytest-8.4.1.pyc
+|           
++---_dump
+|       py_tree.json
+|       run_once_cmd.ln.txt
+|       
+\---_tmplogs
+        fills.csv
+        trades.csv
+        

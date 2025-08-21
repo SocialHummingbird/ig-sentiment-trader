@@ -1,0 +1,6 @@
+[risk]
+max_trades_per_day = 5
+cooldown_minutes = 5
+include_dry_run_in_counts = true
+# Placeholders (≤0 blocks):
+# max_concurrent_positions, max_trades_per_run, daily_loss_limit_gbp
