@@ -1,4 +1,6 @@
-import subprocess, sys
+import subprocess
+import sys
+
 
 def test_ig_health_zero_exit():
     # Should exit 0 when credentials/ig.toml has required keys

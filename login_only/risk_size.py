@@ -16,7 +16,8 @@ Notes:
   and suggest a fallback if the value looks missing/odd.
 """
 
-import argparse, sys
+import argparse
+import sys
 from typing import Dict, Any
 from math import floor, ceil
 

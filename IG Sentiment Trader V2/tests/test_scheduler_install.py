@@ -39,8 +39,12 @@ def test_recreate_invokes_delete_and_create(monkeypatch):
     assert code == 0
 
     flat = [" ".join(c) for c in calls]
-    assert any("schtasks" in x and "/Delete" in x and "IG_Sentiment_Trader_RunLoop" in x for x in flat)
-    assert any("schtasks" in x and "/Create" in x and "IG_Sentiment_Trader_RunLoop" in x for x in flat)
+    assert any(
+        "schtasks" in x and "/Delete" in x and "IG_Sentiment_Trader_RunLoop" in x for x in flat
+    )
+    assert any(
+        "schtasks" in x and "/Create" in x and "IG_Sentiment_Trader_RunLoop" in x for x in flat
+    )
 
 
 def test_query_emits_output(monkeypatch, capsys):
@@ -91,6 +95,7 @@ def test_run_wait_prints_tail(monkeypatch, capsys):
         now = time.time() + 2
         Path.touch(logf)  # touch still uses current time; we force below
         import os
+
         os.utime(logf, (now, now))
         return types.SimpleNamespace(returncode=0, stdout="", stderr="")
 

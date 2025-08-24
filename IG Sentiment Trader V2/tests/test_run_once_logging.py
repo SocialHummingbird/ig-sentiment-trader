@@ -1,7 +1,12 @@
+# NOTE:
+# trades.csv is intentionally LEAN and STABLE: exactly 7 columns
+#   ["timestamp","epic","decision","final_decision","score","size","dry"]
+# Risk metadata (ok/which/reason/metrics) is returned in the JSON result ONLY,
+# not persisted to trades.csv. Keep header assertions aligned to this schema.
+
+
 from __future__ import annotations
 import csv
-from pathlib import Path
-import io
 
 import src.app.core.run_once as run_once_mod
 from src.app.core.run_once import run_once_logic
@@ -12,7 +17,8 @@ def test_run_once_logs_no_trade_when_risk_block(tmp_path, monkeypatch):
 
     # Force a BUY gate, but block via risk
     monkeypatch.setattr(
-        run_once_mod, "risk_check_all",
+        run_once_mod,
+        "risk_check_all",
         lambda _: {"which": "test_guard", "reason": "blocked for test", "metrics": {"k": 1}},
         raising=True,
     )
@@ -92,5 +98,3 @@ def test_run_once_logging_appends_without_duplicate_header(tmp_path):
     assert len(rows) == 2
     epics = {r["epic"] for r in rows}
     assert {"TEST.EPIC.A", "TEST.EPIC.B"} <= epics
-
-

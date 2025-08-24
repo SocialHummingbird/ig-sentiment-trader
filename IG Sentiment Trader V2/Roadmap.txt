@@ -1,0 +1,117 @@
+Roadmap – IG Sentiment Trader V3
+================================
+
+Note: This file lists plans that are NOT in V2. It is focused only on V3 features.
+
+---
+
+Architectural Refactor
+----------------------
+- Split monolithic CLI (`cli/run_once_cmd.py` ~503 lines) into cohesive modules.
+- Introduce domain boundaries: `core/decision`, `core/gates`, `core/risk`, `infra/logging`, `infra/config`.
+- Plugin architecture for gates/risk/brokers.
+
+Complexity: 6/10
+Priority: 10/10
+
+---
+
+AI Workflow & Tooling
+---------------------
+- Deep VS Code integration with AI coding agent (full-project context, inline refactors, test-aware).
+- Repo-level static checks before suggestions.
+
+Complexity: 7/10
+Priority: 6/10
+
+---
+
+Observability & Ops
+-------------------
+- Structured telemetry (OpenTelemetry events, metrics, traces).
+- Metrics export (Prometheus/Grafana).
+- Live web UI with realtime trade/guard/fills view.
+
+Complexity: 8/10
+Priority: 9/10
+
+---
+
+Backtesting & Research
+----------------------
+- Multi-strategy runner with sentiment gating.
+- Walk-forward & cross-validation harness.
+- Realistic cost model library (slippage, borrow fees, spreads).
+- Monte-Carlo resampling, paper-trading orchestrator.
+
+Complexity: 9/10
+Priority: 8/10
+
+---
+
+Risk & Sizing (portfolio-level)
+-------------------------------
+- Volatility targeting & risk parity sizing.
+- Drawdown brakes and cooldowns.
+- Per-asset and portfolio concurrency budgets.
+- Kelly-lite sizing with regime filters.
+
+Complexity: 8/10
+Priority: 9/10
+
+---
+
+Data & Model (ML v3)
+--------------------
+- Multi-source ingest + feature store.
+- Scheduled retraining pipeline with drift detection & model registry.
+- Online learning + rollback.
+- Explainability (feature attributions).
+- Model governance/versioning.
+
+Complexity: 10/10
+Priority: 8/10
+
+---
+
+Deployment (cloud-native)
+-------------------------
+- Containers + IaC (Terraform).
+- Blue-green/canary deploys.
+- Central secrets vault.
+
+Complexity: 7/10
+Priority: 7/10
+
+---
+
+Commercialisation & APIs
+------------------------
+- Real-time API productisation (plans, quotas, usage).
+- Admin portal for keys, usage, billing.
+- Plugins/connectors for TradingView/MetaTrader.
+
+Complexity: 8/10
+Priority: 6/10
+
+---
+
+Reliability & Testing
+---------------------
+- Durable job queue (backoff, dedupe, exactly-once).
+- End-to-end scenario tests.
+- Chaos testing (fault injection).
+
+Complexity: 7/10
+Priority: 8/10
+
+---
+
+Security & Compliance
+---------------------
+- Audit logging with immutable store.
+- PII/secret handling policy.
+- Optional SOC2-friendly controls.
+
+Complexity: 6/10
+Priority: 5/10

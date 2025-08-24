@@ -1,74 +1,70 @@
+#!/usr/bin/env python3
 from __future__ import annotations
-import csv, datetime as dt
+
+import csv
 from pathlib import Path
+from datetime import datetime, timezone, timedelta
 
-# Must match the repair tool’s header
-FIELDS = [
-    "timestamp",
-    "epic",
-    "decision",
-    "raw_decision",
-    "final_decision",
-    "score",
-    "risk.ok",
-    "risk.reason",
-]
+# Canonical trades.csv schema (7 columns)
+FIELDS = ["timestamp", "epic", "decision", "final_decision", "score", "size", "dry"]
 
-def ensure_header(csv_path: Path) -> None:
-    if not csv_path.exists() or csv_path.read_text(encoding="utf-8").strip() == "":
-        csv_path.parent.mkdir(parents=True, exist_ok=True)
-        with csv_path.open("w", encoding="utf-8", newline="") as f:
-            w = csv.writer(f)
-            w.writerow(FIELDS)
 
-def append_rows(csv_path: Path, rows: list[dict]) -> None:
-    ensure_header(csv_path)
-    with csv_path.open("a", encoding="utf-8", newline="") as f:
+def _ensure_header(p: Path) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    if not p.exists() or p.read_text(encoding="utf-8").strip() == "":
+        with p.open("w", encoding="utf-8", newline="") as f:
+            csv.writer(f).writerow(FIELDS)
+
+
+def _append(p: Path, rows: list[dict]) -> None:
+    _ensure_header(p)
+    with p.open("a", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
         for r in rows:
             w.writerow(r)
 
+
 def main() -> int:
-    now = dt.datetime.now()
-    t = lambda m: (now + dt.timedelta(minutes=m)).strftime("%Y-%m-%d %H:%M:%S")
+    base = datetime.now(timezone.utc)
+
+    def ts(off_min: int) -> str:
+        return (base + timedelta(minutes=off_min)).isoformat().replace("+00:00", "Z")
 
     rows = [
         {
-            "timestamp": t(0),
+            "timestamp": ts(0),
             "epic": "TEST.EPIC",
             "decision": "buy",
-            "raw_decision": "BUY",
             "final_decision": "BUY",
-            "score": "0.80",
-            "risk.ok": "true",
-            "risk.reason": "",
+            "score": 0.8,
+            "size": 1,
+            "dry": False,
         },
         {
-            "timestamp": t(5),
+            "timestamp": ts(5),
             "epic": "TEST.EPIC",
             "decision": "hold",
-            "raw_decision": "NO_TRADE",
             "final_decision": "NO_TRADE",
-            "score": "0.00",
-            "risk.ok": "true",
-            "risk.reason": "",
+            "score": 0.0,
+            "size": 0,
+            "dry": False,
         },
         {
-            "timestamp": t(10),
+            "timestamp": ts(10),
             "epic": "TEST.EPIC",
             "decision": "sell",
-            "raw_decision": "SELL",
             "final_decision": "SELL",
-            "score": "-0.70",
-            "risk.ok": "true",
-            "risk.reason": "",
+            "score": -0.7,
+            "size": 1,
+            "dry": False,
         },
     ]
 
-    csv_path = Path("data/logs/trade_log.csv")
-    append_rows(csv_path, rows)
-    print(f"Appended {len(rows)} rows to {csv_path}")
+    out = Path("data") / "logs" / "trades.csv"
+    _append(out, rows)
+    print(f"Appended {len(rows)} rows to {out}")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

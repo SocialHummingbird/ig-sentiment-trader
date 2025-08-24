@@ -1,4 +1,13 @@
-import json
+# NOTE:
+# risk.check_all reads data/logs/trade_log.csv by default but tests point TRADE_LOG to a temp file.
+# Timestamp parsing is tolerant:
+#   - Full ISO with/without tzinfo, and simple 'YYYY-MM-DDTHH:MM:SS'.
+#   - For daily counts, a 'YYYY-MM-DD' DATE PREFIX match is sufficient.
+# Legacy headers are supported:
+#   - 'direction,size,dry_run' => dry_run treated like canonical 'dry'.
+# Dry-run counting is controlled by include_dry_run_in_counts (default False).
+
+
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from src.app.run_once import risk
@@ -31,8 +40,7 @@ def test_cooldown_blocks_when_recent_trade(tmp_path: Path):
     now = datetime.now(timezone.utc)
     recent = (now - timedelta(minutes=2)).replace(tzinfo=None).isoformat()
     log.write_text(
-        "timestamp,epic,direction,size,reason,dry_run\n"
-        f"{recent},TEST,SELL,1.0,ok,false\n",
+        "timestamp,epic,direction,size,reason,dry_run\n" f"{recent},TEST,SELL,1.0,ok,false\n",
         encoding="utf-8",
     )
 

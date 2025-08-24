@@ -1,6 +1,7 @@
 from pathlib import Path
 import tomllib
 
+
 def load_toml(path: str | Path) -> dict:
     p = Path(path)
     if not p.exists():

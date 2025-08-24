@@ -1,5 +1,7 @@
 import json
-import subprocess, sys
+import subprocess
+import sys
+
 
 def test_diag_json_and_exitcode():
     out = subprocess.check_output([sys.executable, "-m", "src.app.cli", "diag"])

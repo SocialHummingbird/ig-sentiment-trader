@@ -22,7 +22,9 @@ def _load_toml(path: str) -> dict:
 
 def _utc_today_bounds(now_utc: datetime):
     start = now_utc.replace(hour=0, minute=0, second=0, microsecond=0)
-    return start, start.replace(day=start.day)  # same day; end exclusive not needed for equality check
+    return start, start.replace(
+        day=start.day
+    )  # same day; end exclusive not needed for equality check
 
 
 def _parse_bool(val: str) -> bool:
@@ -126,7 +128,11 @@ def check_all(config_path: Optional[str]):
             return {
                 "which": "max_trades_per_day",
                 "reason": f"trades today {trades_today} reached limit {mtd}",
-                "metrics": {"trades_today": trades_today, "limit": int(mtd), "include_dry_run": include_dry},
+                "metrics": {
+                    "trades_today": trades_today,
+                    "limit": int(mtd),
+                    "include_dry_run": include_dry,
+                },
             }
 
     # 2) Global cooldown since last trade (any epic)
@@ -159,7 +165,11 @@ def check_all(config_path: Optional[str]):
                 return {
                     "which": "cooldown",
                     "reason": f"cooldown active: last trade {elapsed_min:.1f} min ago; need {cd_min} min",
-                    "metrics": {"elapsed_minutes": round(elapsed_min, 3), "required_minutes": float(cd_min), "wait_more": round(wait_more, 3)},
+                    "metrics": {
+                        "elapsed_minutes": round(elapsed_min, 3),
+                        "required_minutes": float(cd_min),
+                        "wait_more": round(wait_more, 3),
+                    },
                 }
 
     # Allowed

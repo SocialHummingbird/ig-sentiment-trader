@@ -2,8 +2,10 @@ from __future__ import annotations
 from pathlib import Path
 import tomllib
 
+
 class ConfigError(ValueError):
     pass
+
 
 def load_config(path: str | Path) -> dict:
     p = Path(path)
@@ -11,6 +13,7 @@ def load_config(path: str | Path) -> dict:
         raise ConfigError(f"Config not found: {p}")
     with p.open("rb") as f:
         return tomllib.load(f)
+
 
 def validate_config(cfg: dict) -> dict:
     if not isinstance(cfg, dict):

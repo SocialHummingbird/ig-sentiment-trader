@@ -1,5 +1,6 @@
 # Tests/smoke_test_sentiment_gate.py
-import os, sys, json
+import sys
+import json
 from pathlib import Path
 
 # --- Add the project path(s) BEFORE any other imports ---

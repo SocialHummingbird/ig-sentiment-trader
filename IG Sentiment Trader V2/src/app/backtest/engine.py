@@ -1,5 +1,7 @@
 from __future__ import annotations
-import csv, math, io
+import csv
+import math
+import io
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Dict, Any, Tuple
@@ -11,10 +13,10 @@ from .strategy import GateCfg, TechCfg, decide
 @dataclass
 class BTConfig:
     start_cash: float = 10_000.0
-    fee_perc: float = 0.0005      # 5 bps per trade (spread/fees combined proxy)
-    slip_perc: float = 0.0005     # 5 bps slippage proxy
-    position_frac: float = 1.0    # 1.0 = fully invested when BUY
-    allow_short: bool = False     # reserved (not used yet)
+    fee_perc: float = 0.0005  # 5 bps per trade (spread/fees combined proxy)
+    slip_perc: float = 0.0005  # 5 bps slippage proxy
+    position_frac: float = 1.0  # 1.0 = fully invested when BUY
+    allow_short: bool = False  # reserved (not used yet)
 
 
 @dataclass
@@ -32,6 +34,7 @@ class BTMetrics:
 
 # ---------- helpers ----------
 
+
 def _drawdown(equity: List[float]) -> float:
     peak, max_dd = -math.inf, 0.0
     for v in equity:
@@ -44,7 +47,11 @@ def _drawdown(equity: List[float]) -> float:
 def _sharpe_daily(equity: List[float]) -> float:
     if len(equity) < 2:
         return 0.0
-    rets = [(equity[i] - equity[i - 1]) / equity[i - 1] for i in range(1, len(equity)) if equity[i - 1] > 0]
+    rets = [
+        (equity[i] - equity[i - 1]) / equity[i - 1]
+        for i in range(1, len(equity))
+        if equity[i - 1] > 0
+    ]
     if not rets:
         return 0.0
     mu = sum(rets) / len(rets)
@@ -80,6 +87,7 @@ def _safe_float(name: str, value: Any, row_idx: int) -> float:
 
 # ---------- IO / enrichment ----------
 
+
 def load_price_sentiment(csv_path: Path) -> List[Dict[str, Any]]:
     """
     Expected columns (case-insensitive, trimmed): timestamp, close, [sentiment]
@@ -111,7 +119,9 @@ def load_price_sentiment(csv_path: Path) -> List[Dict[str, Any]]:
     return rows
 
 
-def enrich_indicators(rows: List[Dict[str, Any]], sma_fast: int, sma_slow: int, rsi_win: int) -> None:
+def enrich_indicators(
+    rows: List[Dict[str, Any]], sma_fast: int, sma_slow: int, rsi_win: int
+) -> None:
     if not rows:
         return
     closes = [row["close"] for row in rows]
@@ -126,7 +136,10 @@ def enrich_indicators(rows: List[Dict[str, Any]], sma_fast: int, sma_slow: int, 
 
 # ---------- engine ----------
 
-def run_backtest(rows: List[Dict[str, Any]], gate: GateCfg, tech: TechCfg, cfg: BTConfig) -> Tuple[List[Dict[str, Any]], BTMetrics]:
+
+def run_backtest(
+    rows: List[Dict[str, Any]], gate: GateCfg, tech: TechCfg, cfg: BTConfig
+) -> Tuple[List[Dict[str, Any]], BTMetrics]:
     cash = cfg.start_cash
     qty = 0.0
     entry_price: float | None = None
@@ -201,7 +214,17 @@ def run_backtest(rows: List[Dict[str, Any]], gate: GateCfg, tech: TechCfg, cfg: 
 def write_equity_csv(out_path: Path, rows: List[Dict[str, Any]]) -> None:
     if not rows:
         return
-    cols = ["timestamp", "close", "sma_fast", "sma_slow", "rsi", "sentiment", "decision", "reason", "equity"]
+    cols = [
+        "timestamp",
+        "close",
+        "sma_fast",
+        "sma_slow",
+        "rsi",
+        "sentiment",
+        "decision",
+        "reason",
+        "equity",
+    ]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)

@@ -1,5 +1,7 @@
 # Tests/test_sentiment_gate.py
-import os, sys, json
+import os
+import sys
+import json
 from pathlib import Path
 import pytest
 

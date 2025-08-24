@@ -1,7 +1,8 @@
 # login_probe.py
 # Direct /session probe using requests, to debug API key vs. environment vs. stray whitespace.
 
-import requests, json
+import requests
+import json
 from pathlib import Path
 
 CFG = Path(__file__).resolve().parent / "ig_credentials.cfg"

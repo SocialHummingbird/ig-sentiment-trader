@@ -18,11 +18,15 @@ def main_openai_login(args):
     try:
         creds = load_openai_credentials()
         if getattr(args, "json", False):
-            print(json.dumps({
-                "stage": "ok",
-                "env": creds.get("env", "unknown"),
-                "has_api_key": bool(creds.get("api_key")),
-            }))
+            print(
+                json.dumps(
+                    {
+                        "stage": "ok",
+                        "env": creds.get("env", "unknown"),
+                        "has_api_key": bool(creds.get("api_key")),
+                    }
+                )
+            )
         else:
             print(f"OpenAI credentials ok (env={creds.get('env', 'unknown')})")
         return 0

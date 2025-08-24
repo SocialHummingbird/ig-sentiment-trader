@@ -1,5 +1,8 @@
 from __future__ import annotations
-import argparse, csv, shutil, sys, time
+import argparse
+import csv
+import shutil
+import time
 from pathlib import Path
 
 EXPECTED_FIELDS = [
@@ -12,6 +15,7 @@ EXPECTED_FIELDS = [
     "risk.ok",
     "risk.reason",
 ]
+
 
 def detect_header(path: Path) -> list[str] | None:
     if not path.exists():
@@ -30,11 +34,13 @@ def detect_header(path: Path) -> list[str] | None:
     except Exception:
         return None
 
+
 def has_expected(cols: list[str] | None) -> bool:
     if not cols:
         return False
     s = set(cols)
     return any(h in s for h in EXPECTED_FIELDS)
+
 
 def rewrite_header(path: Path, backup: bool = True) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -49,10 +55,13 @@ def rewrite_header(path: Path, backup: bool = True) -> None:
         w.writerow(EXPECTED_FIELDS)
     print(f"[write] header -> {path}")
 
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Repair trade_log.csv header if malformed.")
     ap.add_argument("--logs-dir", default="data/logs", help="Directory containing trade_log.csv")
-    ap.add_argument("--no-backup", action="store_true", help="Do not write a .bak copy before rewriting")
+    ap.add_argument(
+        "--no-backup", action="store_true", help="Do not write a .bak copy before rewriting"
+    )
     args = ap.parse_args(argv)
 
     logs = Path(args.logs_dir)
@@ -66,6 +75,7 @@ def main(argv=None) -> int:
     print(f"[fix] Rewriting header for {trade_csv} (was: {cols})")
     rewrite_header(trade_csv, backup=not args.no_backup)
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

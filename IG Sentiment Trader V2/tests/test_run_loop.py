@@ -15,16 +15,16 @@ def _parse_json_stream(s: str):
     in_obj = False
 
     for ch in s:
-        if ch == '{':
+        if ch == "{":
             depth += 1
             in_obj = True
         if in_obj:
             buf.append(ch)
-        if ch == '}':
+        if ch == "}":
             depth -= 1
             if depth == 0 and in_obj:
                 try:
-                    objs.append(json.loads(''.join(buf)))
+                    objs.append(json.loads("".join(buf)))
                 finally:
                     buf = []
                     in_obj = False
@@ -34,14 +34,25 @@ def _parse_json_stream(s: str):
 def test_run_loop_max_runs(tmp_path: Path):
     # 2 quick dry runs; should emit 2 JSON objects
     cmd = [
-        sys.executable, "-m", "src.app.cli", "run-loop",
-        "--epic", "TEST.EPIC",
-        "--lookback", "5",
-        "--buy-thr", "0.005", "--sell-thr", "-0.005",
-        "--score", "0.9",
+        sys.executable,
+        "-m",
+        "src.app.cli",
+        "run-loop",
+        "--epic",
+        "TEST.EPIC",
+        "--lookback",
+        "5",
+        "--buy-thr",
+        "0.005",
+        "--sell-thr",
+        "-0.005",
+        "--score",
+        "0.9",
         "--dry",
-        "--interval", "1",
-        "--max-runs", "2",
+        "--interval",
+        "1",
+        "--max-runs",
+        "2",
     ]
     out = subprocess.check_output(cmd).decode("utf-8", errors="replace")
     objs = _parse_json_stream(out)
@@ -59,14 +70,25 @@ def test_run_loop_stop_on_no_trade(tmp_path: Path):
     cfg.write_text("[risk]\nmax_trades_per_run=0\n", encoding="utf-8")
 
     cmd = [
-        sys.executable, "-m", "src.app.cli", "run-loop",
-        "--config", str(cfg),
-        "--epic", "TEST.EPIC",
-        "--lookback", "5",
-        "--buy-thr", "0.005", "--sell-thr", "-0.005",
-        "--score", "0.9",
+        sys.executable,
+        "-m",
+        "src.app.cli",
+        "run-loop",
+        "--config",
+        str(cfg),
+        "--epic",
+        "TEST.EPIC",
+        "--lookback",
+        "5",
+        "--buy-thr",
+        "0.005",
+        "--sell-thr",
+        "-0.005",
+        "--score",
+        "0.9",
         "--dry",
-        "--interval", "1",
+        "--interval",
+        "1",
         "--stop-on-no-trade",
     ]
     out = subprocess.check_output(cmd).decode("utf-8", errors="replace")
@@ -79,17 +101,25 @@ def test_run_loop_stop_on_no_trade(tmp_path: Path):
     assert o["final_decision"] == "NO_TRADE"
     assert "risk" in o and o["risk"].get("ok") is False
 
+
 def test_run_loop_stop_on_skip(tmp_path: Path):
     """
     Verify the loop stops after a 'skip/NO_TRADE' path.
     It should print the run result + a stop summary.
     """
     cmd = [
-        sys.executable, "-m", "src.app.cli", "run-loop",
-        "--epic", "",                 # empty epic → treated as skip
-        "--lookback", "5",
-        "--score", "0.0",
-        "--interval", "0.1",
+        sys.executable,
+        "-m",
+        "src.app.cli",
+        "run-loop",
+        "--epic",
+        "",  # empty epic → treated as skip
+        "--lookback",
+        "5",
+        "--score",
+        "0.0",
+        "--interval",
+        "0.1",
         "--stop-on-skip",
     ]
     out = subprocess.check_output(cmd).decode("utf-8", errors="replace")

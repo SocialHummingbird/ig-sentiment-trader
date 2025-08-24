@@ -8,13 +8,14 @@ from typing import Any, Dict, Optional
 try:
     from .trade_log import ensure_parent_dir
 except ImportError:
+
     def ensure_parent_dir(path: str | Path) -> None:
         p = Path(path)
         target = p if p.suffix == "" else p.parent
         target.mkdir(parents=True, exist_ok=True)
 
-from .logging import append_trade_fill_row
 
+from .logging import append_trade_fill_row
 
 
 @dataclass(frozen=True)
@@ -42,8 +43,12 @@ def confirm_order_offline(order_result: Dict[str, Any]) -> ConfirmResult:
     """
     dr = _extract_deal_ref(order_result) if order_result else None
     if not dr:
-        return ConfirmResult(ok=False, reason="no_deal_reference", deal_reference=None, payload={"confirmed": False})
-    return ConfirmResult(ok=True, reason="ok", deal_reference=dr, payload={"confirmed": True, "dealReference": dr})
+        return ConfirmResult(
+            ok=False, reason="no_deal_reference", deal_reference=None, payload={"confirmed": False}
+        )
+    return ConfirmResult(
+        ok=True, reason="ok", deal_reference=dr, payload={"confirmed": True, "dealReference": dr}
+    )
 
 
 def confirm_and_enrich(

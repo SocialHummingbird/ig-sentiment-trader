@@ -1,6 +1,5 @@
 import json
 from types import SimpleNamespace
-from pathlib import Path
 
 import src.app.cli.run_once_cmd as cmd
 
@@ -59,11 +58,14 @@ def test_enrich_called_on_actionable_buy(monkeypatch, tmp_path, capsys):
 
 def test_skips_on_non_actionable(monkeypatch, tmp_path, capsys):
     calls = {"n": 0}
-    monkeypatch.setattr(cmd, "confirm_and_enrich",
-                        lambda *a, **k: (_ for _ in ()).throw(RuntimeError("should not be called")))
+    monkeypatch.setattr(
+        cmd,
+        "confirm_and_enrich",
+        lambda *a, **k: (_ for _ in ()).throw(RuntimeError("should not be called")),
+    )
 
     args = _ns()
-    args.score = 0.00               # will yield HOLD/NO_TRADE with thresholds below
+    args.score = 0.00  # will yield HOLD/NO_TRADE with thresholds below
     args.buy_thr = 0.60
     args.sell_thr = -0.60
     args.log_dir = str(tmp_path)
@@ -86,7 +88,7 @@ def test_skips_when_no_enrich_flag(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(cmd, "confirm_and_enrich", fake_confirm_and_enrich)
 
     args = _ns()
-    args.score = 0.95               # actionable
+    args.score = 0.95  # actionable
     args.no_enrich = True
     args.log_dir = str(tmp_path)
 

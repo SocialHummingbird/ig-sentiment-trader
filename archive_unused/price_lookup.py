@@ -1,7 +1,6 @@
 # price_lookup.py
 import argparse
 import json
-import sys
 from typing import List, Dict, Any
 
 from requests import HTTPError

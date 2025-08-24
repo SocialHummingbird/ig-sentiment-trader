@@ -8,7 +8,9 @@ Examples:
   python rest_positions.py --close-epic IX.D.FTSE.CFD.IP
 """
 
-import argparse, json, time, requests
+import argparse
+import json
+import requests
 from typing import Dict, Any, List
 
 from rest_prices import rest_login  # reuse your working login helper

@@ -8,7 +8,9 @@ Examples:
   python rest_amend.py --deal <DEAL_ID> --remove-limit
 """
 
-import argparse, json, requests
+import argparse
+import json
+import requests
 from typing import Dict, Any, Optional
 from rest_prices import rest_login, rest_market_by_epic
 

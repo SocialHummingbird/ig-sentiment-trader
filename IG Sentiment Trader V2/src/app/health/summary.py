@@ -1,16 +1,33 @@
 from __future__ import annotations
-import csv, datetime as dt, json
+import csv
+import datetime as dt
+import json
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Iterable, Tuple
+from typing import Dict, Any, List, Optional
 
 Row = Dict[str, str]
 EXPECTED_COLS = {
-    "decision","raw_decision","final_decision","score","epic","symbol","ticker",
-    "risk.ok","risk_ok","risk.reason","risk_reason","risk.which","risk_which",
-    "timestamp","time","ts","datetime"
+    "decision",
+    "raw_decision",
+    "final_decision",
+    "score",
+    "epic",
+    "symbol",
+    "ticker",
+    "risk.ok",
+    "risk_ok",
+    "risk.reason",
+    "risk_reason",
+    "risk.which",
+    "risk_which",
+    "timestamp",
+    "time",
+    "ts",
+    "datetime",
 }
 
 # ------------------ parsing helpers ------------------
+
 
 def _parse_date(s: str) -> Optional[dt.datetime]:
     """
@@ -41,6 +58,7 @@ def _parse_date(s: str) -> Optional[dt.datetime]:
             pass
     return None
 
+
 def _parse_since(since: Optional[str]) -> Optional[dt.datetime]:
     if not since:
         return None
@@ -48,6 +66,7 @@ def _parse_since(since: Optional[str]) -> Optional[dt.datetime]:
     if s.endswith("d") and s[:-1].isdigit():
         return dt.datetime.now() - dt.timedelta(days=int(s[:-1]))
     return _parse_date(s)
+
 
 def _read_csv_rows(trade_csv: Path) -> List[Row]:
     """Robust CSV reader: trims keys/values, drops None keys, coerces None values; BOM-safe."""
@@ -73,16 +92,17 @@ def _read_csv_rows(trade_csv: Path) -> List[Row]:
                 rows.append(cleaned)
     return rows
 
+
 def _flatten_log_obj(obj: Dict[str, Any]) -> Row:
     """Flatten a run_loop JSON object into a CSV-like row."""
     out: Row = {}
     # timestamp: not always present; best-effort
-    for k in ("timestamp","time","ts","datetime"):
+    for k in ("timestamp", "time", "ts", "datetime"):
         if k in obj:
             out[k] = str(obj[k])
             break
     # basic fields
-    for k in ("decision","raw_decision","final_decision","score","epic","symbol","ticker"):
+    for k in ("decision", "raw_decision", "final_decision", "score", "epic", "symbol", "ticker"):
         if k in obj and obj[k] is not None:
             out[k] = str(obj[k])
     # sentiment score sometimes stored under "sentiment": {"score": ...}
@@ -92,10 +112,11 @@ def _flatten_log_obj(obj: Dict[str, Any]) -> Row:
     if "risk" in obj and isinstance(obj["risk"], dict):
         if "ok" in obj["risk"]:
             out["risk.ok"] = str(obj["risk"]["ok"]).lower()
-        for k in ("reason","which"):
-            if k in obj["risk"] and obj["risk"][k] not in (None,""):
+        for k in ("reason", "which"):
+            if k in obj["risk"] and obj["risk"][k] not in (None, ""):
                 out[f"risk.{k}"] = str(obj["risk"][k])
     return out
+
 
 def _read_runloop_json_logs(logs_dir: Path, max_days: int = 14) -> List[Row]:
     """Read recent run_loop_YYYY-MM-DD.log files and extract JSON lines."""
@@ -121,43 +142,58 @@ def _read_runloop_json_logs(logs_dir: Path, max_days: int = 14) -> List[Row]:
             continue
     return out
 
+
 def _flt(v: Optional[str]) -> Optional[float]:
     try:
-        return float(v) if v not in (None, "",) else None
+        return (
+            float(v)
+            if v
+            not in (
+                None,
+                "",
+            )
+            else None
+        )
     except Exception:
         return None
 
+
 # ------------------ main API ------------------
 
-def summarize(*, logs_dir: Path, since: Optional[str] = None, epic: Optional[str] = None, tail: int = 20) -> Dict[str, Any]:
+
+def summarize(
+    *, logs_dir: Path, since: Optional[str] = None, epic: Optional[str] = None, tail: int = 20
+) -> Dict[str, Any]:
+    # prefer canonical trades.csv; fall back to legacy trade_log.csv
+    trades_csv = logs_dir / "trades.csv"
     trade_log = logs_dir / "trade_log.csv"
     fills_log = logs_dir / "trades_fills.csv"
 
     since_dt = _parse_since(since)
 
-    # 1) Try CSV first
-    csv_rows: List[Row] = _read_csv_rows(trade_log)
+    # 1) Try CSV first (canonical preferred)
+    path = trades_csv if trades_csv.exists() else trade_log
+    csv_rows: List[Row] = _read_csv_rows(path)
 
     # 2) If CSV looks malformed (no expected columns), fall back to run_loop logs
     cols_in_csv = set(k for r in csv_rows for k in r.keys())
     looks_bad = (not cols_in_csv) or (cols_in_csv.isdisjoint(EXPECTED_COLS))
     if looks_bad:
-        json_rows = _read_runloop_json_logs(logs_dir)
-        rows: List[Row] = json_rows
+        rows: List[Row] = _read_runloop_json_logs(logs_dir)
         source = "run_loop_logs"
     else:
         rows = csv_rows
-        source = "trade_log.csv"
+        source = "trades.csv" if path == trades_csv else "trade_log.csv"
 
     # Time filter (best-effort)
     if since_dt and rows:
-        ts_col = next((c for c in ("timestamp","time","ts","datetime") if c in rows[0]), None)
+        ts_col = next((c for c in ("timestamp", "time", "ts", "datetime") if c in rows[0]), None)
         if ts_col:
             rows = [r for r in rows if (d := _parse_date(r.get(ts_col, ""))) and d >= since_dt]
 
     # Epic filter (best-effort)
     if epic and rows:
-        epic_col = next((c for c in ("epic","symbol","ticker") if c in rows[0]), None)
+        epic_col = next((c for c in ("epic", "symbol", "ticker") if c in rows[0]), None)
         if epic_col:
             rows = [r for r in rows if r.get(epic_col, "").upper() == epic.upper()]
 
@@ -169,20 +205,22 @@ def summarize(*, logs_dir: Path, since: Optional[str] = None, epic: Optional[str
     cols = set(k for r in rows for k in r.keys())
 
     # Action vs. outcome:
-    action_col = next((c for c in ("decision","raw_decision","final_decision") if c in cols), None)
-    final_col  = "final_decision" if "final_decision" in cols else None
+    action_col = next(
+        (c for c in ("decision", "raw_decision", "final_decision") if c in cols), None
+    )
+    final_col = "final_decision" if "final_decision" in cols else None
 
     score_col = "score" if "score" in cols else None
     risk_ok_col = "risk.ok" if "risk.ok" in cols else ("risk_ok" if "risk_ok" in cols else None)
-    risk_reason_col = next((c for c in ("risk.reason","risk_reason") if c in cols), None)
-    risk_which_col  = next((c for c in ("risk.which","risk_which") if c in cols), None)
+    risk_reason_col = next((c for c in ("risk.reason", "risk_reason") if c in cols), None)
+    risk_which_col = next((c for c in ("risk.which", "risk_which") if c in cols), None)
 
     for r in rows:
         totals["total"] += 1
 
         # ACTION COUNTS
         action = (r.get(action_col, "") if action_col else "").upper()
-        if action in ("BUY","SELL","HOLD"):
+        if action in ("BUY", "SELL", "HOLD"):
             totals[action.lower()] += 1
 
         # OUTCOME COUNTS (NO_TRADE)
@@ -197,17 +235,19 @@ def summarize(*, logs_dir: Path, since: Optional[str] = None, epic: Optional[str
 
         # BLOCKED detection
         blocked = False
-        if risk_ok_col and r.get(risk_ok_col, "").lower() in ("false","0","no"):
+        if risk_ok_col and r.get(risk_ok_col, "").lower() in ("false", "0", "no"):
             blocked = True
         if (not blocked) and (outcome == "NO_TRADE"):
             # treat presence of reason/which as block signals
-            if (risk_reason_col and r.get(risk_reason_col)) or (risk_which_col and r.get(risk_which_col)):
+            if (risk_reason_col and r.get(risk_reason_col)) or (
+                risk_which_col and r.get(risk_which_col)
+            ):
                 blocked = True
 
         if blocked:
             totals["blocked"] += 1
             reason = (r.get(risk_reason_col, "") if risk_reason_col else "") or "unknown"
-            which  = (r.get(risk_which_col,  "") if risk_which_col  else "") or "unknown"
+            which = (r.get(risk_which_col, "") if risk_which_col else "") or "unknown"
             blocked_by_reason[reason] = blocked_by_reason.get(reason, 0) + 1
             risk_by_which[which] = risk_by_which.get(which, 0) + 1
 
@@ -218,7 +258,15 @@ def summarize(*, logs_dir: Path, since: Optional[str] = None, epic: Optional[str
         for r in reversed(recent):
             ok_val = (r.get("risk.ok") or r.get("risk_ok") or "").lower()
             final = (r.get("final_decision") or "").upper()
-            if (ok_val in ("false","0","no")) or (final == "NO_TRADE" and (r.get("risk.reason") or r.get("risk_reason") or r.get("risk.which") or r.get("risk_which"))):
+            if (ok_val in ("false", "0", "no")) or (
+                final == "NO_TRADE"
+                and (
+                    r.get("risk.reason")
+                    or r.get("risk_reason")
+                    or r.get("risk.which")
+                    or r.get("risk_which")
+                )
+            ):
                 blocked_tail.append(r)
             if len(blocked_tail) >= tail:
                 break
@@ -230,14 +278,15 @@ def summarize(*, logs_dir: Path, since: Optional[str] = None, epic: Optional[str
         "risk_blocked_total": totals["blocked"],
         "score": {
             "n": len(scores),
-            "mean": (sum(scores)/len(scores)) if scores else None,
-            "median": (sorted(scores)[len(scores)//2] if scores else None),
+            "mean": (sum(scores) / len(scores)) if scores else None,
+            "median": (sorted(scores)[len(scores) // 2] if scores else None),
             "min": (min(scores) if scores else None),
             "max": (max(scores) if scores else None),
         },
         "blocked_by_reason": blocked_by_reason,
         "risk_by_which": risk_by_which,
         "files": {
+            "trades.csv": trades_csv.exists(),
             "trade_log.csv": trade_log.exists(),
             "trades_fills.csv": fills_log.exists(),
         },
@@ -251,16 +300,24 @@ def summarize(*, logs_dir: Path, since: Optional[str] = None, epic: Optional[str
         },
     }
 
+
 def to_text(summary: Dict[str, Any]) -> str:
-    c = summary["counts"]; s = summary["score"]
+    c = summary["counts"]
+    s = summary["score"]
     lines = []
     lines.append("HEALTH DASHBOARD")
-    lines.append(f"logs_dir: {summary['inputs']['logs_dir']}  since: {summary['inputs']['since']}  epic: {summary['inputs']['epic']}")
+    lines.append(
+        f"logs_dir: {summary['inputs']['logs_dir']}  since: {summary['inputs']['since']}  epic: {summary['inputs']['epic']}"
+    )
     lines.append("")
     lines.append("Counts:")
-    lines.append(f"  total={c['total']}  buy={c['buy']}  sell={c['sell']}  hold={c['hold']}  no_trade={c['no_trade']}  blocked={c['blocked']}")
+    lines.append(
+        f"  total={c['total']}  buy={c['buy']}  sell={c['sell']}  hold={c['hold']}  no_trade={c['no_trade']}  blocked={c['blocked']}"
+    )
     lines.append("Scores:")
-    lines.append(f"  n={s['n']}  mean={s['mean']!r}  median={s['median']!r}  min={s['min']!r}  max={s['max']!r}")
+    lines.append(
+        f"  n={s['n']}  mean={s['mean']!r}  median={s['median']!r}  min={s['min']!r}  max={s['max']!r}"
+    )
     if summary["blocked_by_reason"] or summary.get("risk_by_which"):
         lines.append("Risk blocks:")
         if summary.get("risk_by_which"):
@@ -269,13 +326,17 @@ def to_text(summary: Dict[str, Any]) -> str:
                 lines.append(f"    {k}: {v}")
         if summary["blocked_by_reason"]:
             lines.append("  by reason:")
-            for k, v in sorted(summary["blocked_by_reason"].items(), key=lambda kv: (-kv[1], kv[0])):
+            for k, v in sorted(
+                summary["blocked_by_reason"].items(), key=lambda kv: (-kv[1], kv[0])
+            ):
                 lines.append(f"    {k}: {v}")
     lines.append("")
     lines.append("Hygiene:")
-    lines.append(f"  trade_log.csv={summary['files']['trade_log.csv']}  trades_fills.csv={summary['files']['trades_fills.csv']}")
-    src = summary["hygiene"].get("source","")
-    cols = ', '.join(summary["hygiene"].get("columns", []))
+    lines.append(
+        f"  trades.csv={summary['files']['trades.csv']}  trade_log.csv={summary['files']['trade_log.csv']}  trades_fills.csv={summary['files']['trades_fills.csv']}"
+    )
+    src = summary["hygiene"].get("source", "")
+    cols = ", ".join(summary["hygiene"].get("columns", []))
     lines.append(f"  rows={summary['hygiene']['rows']}  columns={cols or '(none)'}  source={src}")
     lines.append("")
     lines.append("Recent tail (all):")
@@ -292,23 +353,42 @@ def to_text(summary: Dict[str, Any]) -> str:
             ts = r.get("timestamp") or r.get("time") or r.get("ts") or ""
             ep = r.get("epic") or r.get("symbol") or r.get("ticker") or ""
             action = r.get("decision") or r.get("raw_decision") or r.get("final_decision") or ""
-            reason = r.get("risk.reason") or r.get("risk_reason") or r.get("risk.which") or r.get("risk_which") or ""
+            reason = (
+                r.get("risk.reason")
+                or r.get("risk_reason")
+                or r.get("risk.which")
+                or r.get("risk_which")
+                or ""
+            )
             lines.append(f"  {ts} {ep} {action} [{reason}]")
     return "\n".join(lines)
 
+
 def to_html(summary: Dict[str, Any]) -> str:
     def esc(x: Any) -> str:
-        return str(x).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
-    c = summary["counts"]; s = summary["score"]
+        return str(x).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+    c = summary["counts"]
+    s = summary["score"]
     rec = summary.get("recent_tail", [])
     rec_blocked = summary.get("recent_tail_blocked", [])
     cols: List[str] = summary["hygiene"].get("columns", [])
     rows_html = []
     for r in rec:
-        tds = "".join(f"<td>{esc(r.get(col,''))}</td>" for col in cols) if cols else "".join(f"<td>{esc(v)}</td>" for v in r.values())
+        tds = (
+            "".join(f"<td>{esc(r.get(col,''))}</td>" for col in cols)
+            if cols
+            else "".join(f"<td>{esc(v)}</td>" for v in r.values())
+        )
         rows_html.append(f"<tr>{tds}</tr>")
-    blocked_rows = "".join(f"<tr><td>{esc(k)}</td><td>{v}</td></tr>" for k,v in sorted(summary["blocked_by_reason"].items(), key=lambda kv: (-kv[1], kv[0])))
-    which_rows = "".join(f"<tr><td>{esc(k)}</td><td>{v}</td></tr>" for k,v in sorted(summary.get("risk_by_which", {}).items(), key=lambda kv: (-kv[1], kv[0])))
+    blocked_rows = "".join(
+        f"<tr><td>{esc(k)}</td><td>{v}</td></tr>"
+        for k, v in sorted(summary["blocked_by_reason"].items(), key=lambda kv: (-kv[1], kv[0]))
+    )
+    which_rows = "".join(
+        f"<tr><td>{esc(k)}</td><td>{v}</td></tr>"
+        for k, v in sorted(summary.get("risk_by_which", {}).items(), key=lambda kv: (-kv[1], kv[0]))
+    )
     blocked_tail_html = "".join(
         f"<tr><td>{esc(r.get('timestamp') or r.get('time') or r.get('ts') or '')}</td>"
         f"<td>{esc(r.get('epic') or r.get('symbol') or r.get('ticker') or '')}</td>"

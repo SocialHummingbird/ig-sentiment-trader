@@ -1,5 +1,8 @@
 # sentiment_client.py
-import os, json, requests, traceback
+import os
+import json
+import requests
+import traceback
 
 OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 

@@ -6,15 +6,47 @@ from typing import Iterable
 
 
 _POSITIVE = {
-    "good", "great", "excellent", "positive", "profit", "profits",
-    "win", "wins", "bull", "bullish", "love", "awesome", "up",
-    "gain", "gains", "green", "beat", "surge", "rally"
+    "good",
+    "great",
+    "excellent",
+    "positive",
+    "profit",
+    "profits",
+    "win",
+    "wins",
+    "bull",
+    "bullish",
+    "love",
+    "awesome",
+    "up",
+    "gain",
+    "gains",
+    "green",
+    "beat",
+    "surge",
+    "rally",
 }
 
 _NEGATIVE = {
-    "bad", "terrible", "poor", "negative", "loss", "losses",
-    "lose", "losing", "bear", "bearish", "hate", "awful", "down",
-    "drop", "drops", "red", "miss", "plunge", "selloff"
+    "bad",
+    "terrible",
+    "poor",
+    "negative",
+    "loss",
+    "losses",
+    "lose",
+    "losing",
+    "bear",
+    "bearish",
+    "hate",
+    "awful",
+    "down",
+    "drop",
+    "drops",
+    "red",
+    "miss",
+    "plunge",
+    "selloff",
 }
 
 
@@ -23,8 +55,8 @@ _WORD_RE = re.compile(r"[A-Za-z']+")
 
 @dataclass(frozen=True)
 class SentimentResult:
-    score: float      # normalized sentiment in [-1, 1]
-    magnitude: int    # count of matched sentiment terms
+    score: float  # normalized sentiment in [-1, 1]
+    magnitude: int  # count of matched sentiment terms
     positives: int
     negatives: int
 

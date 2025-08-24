@@ -18,13 +18,17 @@ def main_ig_login(args):
     try:
         creds = load_ig_credentials()
         if getattr(args, "json", False):
-            print(json.dumps({
-                "stage": "ok",
-                "env": creds.get("env", "unknown"),
-                "has_identifier": bool(creds.get("identifier")),
-                "has_password": bool(creds.get("password")),
-                "has_api_key": bool(creds.get("api_key")),
-            }))
+            print(
+                json.dumps(
+                    {
+                        "stage": "ok",
+                        "env": creds.get("env", "unknown"),
+                        "has_identifier": bool(creds.get("identifier")),
+                        "has_password": bool(creds.get("password")),
+                        "has_api_key": bool(creds.get("api_key")),
+                    }
+                )
+            )
         else:
             print(f"IG credentials ok (env={creds.get('env', 'unknown')})")
         return 0

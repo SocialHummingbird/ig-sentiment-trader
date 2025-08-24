@@ -36,8 +36,8 @@ def build_parser() -> argparse.ArgumentParser:
     add_run_once_subparser(subs)
     add_sentiment_subparser(subs)
     build_run_loop_parser(subs)
-    build_health_parser(subs)         # FIXED: call build_parser from health_cmd
-    build_backtest_parser(subs)       # NEW: backtest CLI
+    build_health_parser(subs)  # FIXED: call build_parser from health_cmd
+    build_backtest_parser(subs)  # NEW: backtest CLI
 
     return parser
 

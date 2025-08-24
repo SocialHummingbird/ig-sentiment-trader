@@ -7,7 +7,10 @@
 #   from sentiment_llm import score_texts_aggregate
 
 from __future__ import annotations
-import os, json, argparse, sys
+import os
+import json
+import argparse
+import sys
 from dataclasses import dataclass, asdict
 from typing import List, Dict, Any
 from datetime import datetime, timezone
@@ -15,7 +18,7 @@ from datetime import datetime, timezone
 # ---- LLM client (OpenAI python package >=1.0)
 try:
     from openai import OpenAI
-except Exception as e:
+except Exception:
     OpenAI = None
 
 

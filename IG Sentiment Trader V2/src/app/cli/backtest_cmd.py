@@ -1,12 +1,20 @@
 from __future__ import annotations
-import argparse, json
+import argparse
+import json
 from argparse import _SubParsersAction
 from pathlib import Path
 
-from ..backtest.engine import load_price_sentiment, enrich_indicators, run_backtest, write_equity_csv, BTConfig
+from ..backtest.engine import (
+    load_price_sentiment,
+    enrich_indicators,
+    run_backtest,
+    write_equity_csv,
+    BTConfig,
+)
 from ..backtest.strategy import GateCfg, TechCfg
 
 SUBCOMMAND_NAME = "backtest"
+
 
 def build_parser(subs: _SubParsersAction) -> None:
     if hasattr(subs, "choices") and SUBCOMMAND_NAME in getattr(subs, "choices", {}):
@@ -25,6 +33,7 @@ def build_parser(subs: _SubParsersAction) -> None:
     p.add_argument("--pos-frac", type=float, default=1.0)
     p.add_argument("--json", action="store_true", help="Print JSON summary to stdout")
     p.set_defaults(func=run)
+
 
 def run(args: argparse.Namespace) -> int:
     csv_path = Path(args.csv)

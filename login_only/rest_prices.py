@@ -18,7 +18,6 @@ Usage:
 """
 
 import argparse
-import json
 from typing import Dict, Any, List, Tuple, Optional
 
 import requests
@@ -49,7 +48,7 @@ def rest_login() -> Tuple[str, Dict[str, str]]:
     )
     try:
         r.raise_for_status()
-    except requests.HTTPError as e:
+    except requests.HTTPError:
         print("[LOGIN ERROR]", r.status_code, r.text)
         raise
     sess = r.json()

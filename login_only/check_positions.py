@@ -8,7 +8,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, List
 
 # Allow running directly from project root or anywhere
 ROOT = Path(__file__).resolve().parent.parent

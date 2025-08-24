@@ -8,4 +8,3 @@ and add `login_only/ig_credentials.cfg` / `openai_credentials.cfg` (not in Git).
 
 ## Run
 python .\login_only\trade_once.py --config bot_config.json
-

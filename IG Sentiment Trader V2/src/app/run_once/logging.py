@@ -91,11 +91,14 @@ class TradeLogger:
         with self.jsonl_path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(row) + "\n")
 
+
 # ---- Fills logging (post-order confirm/enrich) ----------------------------
+
 
 def _fills_path(log_dir: Path | None = None) -> Path:
     base = Path("data/logs") if log_dir is None else Path(log_dir)
     return base / "trades_fills.csv"
+
 
 def _json_dumps_safe(obj: Any) -> str:
     try:
@@ -103,10 +106,11 @@ def _json_dumps_safe(obj: Any) -> str:
     except Exception:
         return "{}"
 
+
 def append_trade_fill_row(
     *,
     log_dir: Path,
-    when: datetime,           # uses the existing import: from datetime import datetime, timezone
+    when: datetime,  # uses the existing import: from datetime import datetime, timezone
     deal_reference: str,
     status: str,
     meta: dict[str, Any] | None = None,

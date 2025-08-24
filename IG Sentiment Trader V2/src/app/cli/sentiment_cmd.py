@@ -39,12 +39,13 @@ def main_sentiment(args) -> int:
         print(json.dumps({"stage": "error", "reason": str(e)}))
         return 2
 
+
 def add_sentiment_subparser(subs: _SubParsersAction[ArgumentParser]) -> None:
     """Register the `sentiment` subcommand."""
     p: ArgumentParser = subs.add_parser(
         "sentiment",
         help="Analyze sentiment from text or a file (no network)",
-        description="Lexicon-based sentiment: outputs score in [-1,1] and magnitude."
+        description="Lexicon-based sentiment: outputs score in [-1,1] and magnitude.",
     )
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--text", type=str, help="Raw text to analyze")

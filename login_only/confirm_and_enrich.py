@@ -4,7 +4,10 @@
 #  - Falls back to open positions (match by epic+direction [+closest size])
 
 from __future__ import annotations
-import csv, json, argparse, time
+import csv
+import json
+import argparse
+import time
 from datetime import datetime, timezone
 from typing import Dict, Any, List, Optional, Tuple
 from ig_api import read_credentials, IGRest

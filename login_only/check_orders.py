@@ -4,9 +4,11 @@
 # Or directly:      python login_only/check_orders.py
 
 from __future__ import annotations
-import argparse, json, sys
+import argparse
+import json
+import sys
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, List
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:

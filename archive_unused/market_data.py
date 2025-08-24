@@ -155,7 +155,8 @@ def get_candles_smart(ig, epic: str, preferred: str = "MINUTE", num_points: int 
 
 
 # --- raw REST fallback for candles (bypasses trading-ig/pandas freq mapping)
-import json, requests
+import json
+import requests
 from credentials import load_credentials
 
 

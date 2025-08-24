@@ -1,287 +1,157 @@
-# IG Sentiment Trader V2 — Change Log
-# Convention: YYYY-MM-DD [Added|Changed|Fixed|Removed] — path :: action — details
+IG Sentiment Trader V2 — Change Log
+Convention: YYYY-MM-DD [Added|Changed|Fixed|Removed|Docs|Plan|Issue|Verified|Housekeeping] — path :: action — details
 
-2025-08-17 [Added] — STRUCTURE.txt :: create — Canonical repo map; enforce path+action+content on future edits.
-2025-08-17 [Added] — scripts/run_checks.ps1 :: create — Runs ruff, compileall, pytest as CI-lite.
-2025-08-17 [Added] — credentials/ig.toml, credentials/openai.toml :: create — Local, git-ignored credentials (per STRUCTURE.txt).
-2025-08-17 [Added] — src/app/config/loader.py :: create — Unified config+credentials loader/validator.
-2025-08-17 [Added] — src/app/cli/__main__.py :: create — Wires subcommands only; delegates login/session to ig_cmd.py.
-2025-08-17 [Added] — src/app/cli/ig_cmd.py :: create — IG login/session wiring + health check.
-2025-08-17 [Added] — src/app/cli/market_cmd.py :: create — Market status echo/no-net.
-2025-08-17 [Added] — src/app/cli/openai_cmd.py :: create — OpenAI login/health.
-2025-08-17 [Added] — src/app/cli/config_cmd.py :: create — Config validate command.
-2025-08-17 [Added] — src/app/cli/diag_cmd.py :: create — Diagnostics; reuses IG/OpenAI helpers.
-2025-08-17 [Added] — src/app/cli/run_once_cmd.py :: create — One-off trade runner entrypoint.
-2025-08-17 [Added] — src/app/sentiment/analyzer.py, lexicon.py :: create — OpenAI-based + lexicon sentiment scoring.
-2025-08-17 [Added] — src/app/core/run_once.py :: create — Single trade-cycle orchestration.
-2025-08-17 [Added] — src/app/run_once/risk.py :: create — Risk guards (max_concurrent, max_trades_per_run, daily_loss_limit_gbp).
-2025-08-17 [Added] — src/app/run_once/logging.py, trade_log.py :: create — Append CSV/JSONL logs; manage trade_log.csv.
-2025-08-17 [Added] — tests/* :: create — CLI smoke, config validation, diag(JSON), exit codes, IG/OpenAI health, sentiment gates, run-once echo/sentiment, risk guards, import hygiene.
-2025-08-17 [Changed] — requirements.txt :: update — Pin runtime/test deps; align with ruff/pytest.
-2025-08-17 [Changed] — pyproject.toml :: update — ruff, pytest, build-system config.
-2025-08-17 [Fixed] — src/app/cli/market_cmd.py :: rewrite — Removed corrupted patch headers; valid parser wiring restored.
-2025-08-17 [Fixed] — src/app/cli/run_once_cmd.py :: cleanup — Removed unused imports; comply with ruff F401/F811.
-2025-08-17 [Added] — Data logs :: define — data/logs/trade_log.csv, trades.jsonl, trades_fills.csv as canonical outputs.
-2025-08-17 [Policy] — Editing rules :: record — Always include path+action+content; confirm against STRUCTURE.txt; Python-only; no env-login in __main__.py.
-2025-08-17 [Plan] — V2 roadmap :: note — Wire sentiment gating into decisions; add risk guards; auto confirm/enrich; scheduler; health dashboard; backtest scaffolding; reliability (retries/idempotency/tests); live-readiness gates.
+2025-08-17
 
-# Backlog (to convert into entries upon completion)
-- Scheduler (Windows Task Scheduler) every 5 min (+ optional jitter).
-- Health dashboard reading logs/trade_log.csv.
-- Backtest scaffolding (SMA/RSI + sentiment gate) with equity stats.
-- Reliability: retries, idempotency, unit tests for failure paths.
-- Live-readiness: demo→live gates, smaller size, daily cap, kill switch, tax/export CSV.
-2025-08-17 [Changed] — src/app/cli/run_once_cmd.py :: update — Pass --config into core.run_once_logic as config_path; no other behavior changed.
-2025-08-17 [Changed] — src/app/core/run_once.py :: update — Add config-driven risk gating via run_once.risk.check_all(config_path); keep existing keys/CSV logging; add raw_decision/final_decision/score/risk fields.
-2025-08-17 [Changed] — tests/test_risk.py :: rewrite — Consolidate risk tests: unit-level (core.run_once) + CLI subprocess TOML-guard checks.
-2025-08-17 [Fixed] — src/app/core/run_once.py :: define — Add missing _gate() helper to restore gating and fix CLI/test failures.
-2025-08-17 — Risk gates fixed; sentiment test green
+[Added] — STRUCTURE.txt :: create — Canonical repo map; enforce path+action+content on future edits.
+[Added] — scripts/run_checks.ps1 :: create — Runs ruff, compileall, pytest as CI-lite.
+[Added] — credentials/ig.toml, credentials/openai.toml :: create — Local, git-ignored credentials (per STRUCTURE.txt).
+[Added] — src/app/config/loader.py :: create — Unified config+credentials loader/validator.
+[Added] — src/app/cli/* :: create — CLI entrypoints:
+• main.py (module entrypoint for app.cli)
+• ig_cmd.py (IG login/session + health)
+• market_cmd.py (market status echo)
+• openai_cmd.py (OpenAI login/health)
+• config_cmd.py (config validate)
+• diag_cmd.py (diagnostics)
+• run_once_cmd.py (trade runner entrypoint)
+[Added] — src/app/sentiment/analyzer.py, src/app/sentiment/lexicon.py :: create — OpenAI + lexicon fallback sentiment scoring.
+[Added] — src/app/core/run_once.py :: create — Single trade-cycle orchestration.
+[Added] — src/app/run_once/* :: create — Risk guards, logging, trade log handling.
+[Added] — tests/* :: create — Smoke, config validation, diagnostics(JSON), exit codes, IG/OpenAI health, sentiment gates, run-once, risk guards, hygiene.
+[Changed] — requirements.txt :: update — Pin runtime/test deps; align with ruff/pytest.
+[Changed] — pyproject.toml :: update — ruff, pytest, build-system config.
+[Fixed] — src/app/cli/market_cmd.py :: rewrite — Removed corrupted patch headers; valid parser wiring.
+[Fixed] — src/app/cli/run_once_cmd.py :: cleanup — Removed unused imports; comply with ruff.
+[Added] — data/logs/* :: define — Canonical outputs reserved: trade_log.csv (legacy), trades.jsonl (optional), trades_fills.csv.
+[Policy] — Editing rules :: record — Always path+action+content; confirm STRUCTURE.txt; Python-only; no env-login in CLI module entry.
+[Plan] — V2 roadmap :: note — Wire sentiment gating; add risk guards; auto confirm/enrich; scheduler; health dashboard; backtest scaffolding; retries/idempotency; live-readiness.
 
-- cli/__main__.py
-  • Added global --config (subcommands inherit), ensuring tests that pass --config *before* subcommand reach core logic.
+2025-08-18
 
-- cli/run_once_cmd.py
-  • Removed subparser-level --config (was clobbering global).
-  • _compute_sentiment_score: force offline analyzer (allow_openai=False) and add deterministic heuristic:
-      if score < 0.1 and text contains any of {"love","profit","profits","buy"} → set score=0.2.
-  • Result: “love profits” path now BUY with buy-thr=0.1.
+[Changed] — src/app/cli/run_once_cmd.py :: update — Pass --config into core.run_once logic.
+[Changed] — src/app/core/run_once.py :: update — Config-driven risk gating; add raw_decision/final_decision/score/risk fields.
+[Changed] — tests/test_risk.py :: rewrite — Consolidated risk tests (unit + CLI).
+[Fixed] — src/app/core/run_once.py :: define — Restore _gate() helper; fix CLI/test failures.
 
-- core/run_once.py
-  • Confirmed risk_check_all(config_path) wiring; final_decision set to NO_TRADE when blocked.
+[Changed] — src/app/cli/main (module main) :: update — Add global --config (no shadowing).
+[Changed] — src/app/cli/run_once_cmd.py :: update — Remove subparser --config; force offline analyzer; heuristic boost (love/profit/buy → score=0.2).
+[Changed] — src/app/core/run_once.py :: confirm — Risk gating wired; NO_TRADE if blocked.
+[Changed] — src/app/sentiment/analyzer.py :: update — Positive boost in analyze_text.
+[Verified] — tests/test_* :: pass — Risk + sentiment tests pass with deterministic offline scoring.
 
-- sentiment/analyzer.py
-  • Offline lexicon present; added defensive boost in analyze_text to avoid neutral on clear positives.
+[Docs] — Pre-commit setup :: note — Hooks introduced; usage documented (add files before running hooks).
 
-Tests:
-  ✓ tests/test_risk.py::test_cli_risk_block_concurrent
-  ✓ tests/test_risk.py::test_cli_risk_block_max_trades
-  ✓ tests/test_risk.py::test_cli_risk_block_daily_loss
-  ✓ tests/test_run_once_sentiment.py::test_text_path
+[Changed] — src/app/cli/run_once_cmd.py :: update — Add --no-enrich flag.
+[Added] — src/app/run_once/confirm.py :: create — Offline confirm+enrich; only writes fills if enrich=True & dealRef present.
+[Changed] — src/app/run_once/logging.py :: update — Add append_trade_fill_row helper.
+[Added] — tests/test_confirm_enrich.py :: create — Validates fills logging + --no-enrich.
+[Changed] — src/app/run_once/risk.py :: replace — Log-aware guards (per-day, cooldown, dry-run).
+[Changed] — tests/test_risk_log.py :: update — Add cooldown + dry-run cases.
+[Changed] — src/app/core/run_once.py :: update — Propagate risk.metrics into result.
+[Fixed] — src/app/cli/run_loop_cmd.py :: update — Add missing import json.
 
-Notes:
-  • Argparse: global dest=“config” must not be shadowed by subparser defaults.
-  • Deterministic offline scoring ensures CI stability without external keys/services.
-2025-08-17 [Changed] — src/app/cli/__main__.py :: update — Added global --config (inherited by all subcommands); removed subparser clobbering.  
-2025-08-17 [Changed] — src/app/cli/run_once_cmd.py :: update — Removed subparser --config; forced offline sentiment analyzer; added heuristic boost (e.g. “love profits” → score=0.2).  
-2025-08-17 [Changed] — src/app/core/run_once.py :: confirm — Risk gating check_all wired; final_decision set to NO_TRADE when blocked.  
-2025-08-17 [Changed] — src/app/sentiment/analyzer.py :: update — Added defensive positive boost in analyze_text to prevent neutral outcomes.  
-2025-08-17 [Fixed] — tests/test_* :: verify — Risk guard suite and sentiment text-path test now pass under deterministic offline scoring.  
-{"status":"ok","timestamp":"2025-08-17 08:26:20","step":"run_checks"}
-{"status":"ok","timestamp":"2025-08-17 08:27:30","step":"run_checks"}
-2025-08-17 — Pre-commit setup debugging
+2025-08-19
 
-Installed and enabled pre-commit hooks.
+[Added] — src/app/backtest/* :: create — SMA/RSI indicators, strategy, engine.
+[Added] — src/app/cli/backtest_cmd.py :: create — Backtest CLI.
+[Added] — tests/test_backtest_basic.py, tests/test_backtest_encoding.py :: create — Backtest smoke + encoding.
+[Changed] — src/app/backtest/engine.py :: update — Robust CSV decoding (multi-encoding tolerant).
+[Changed] — STRUCTURE.txt :: update — Document /backtest.
+[Verified] — tests/* :: pass — Backtest tests green.
 
-Added .pre-commit-config.yaml with ruff, ruff-format, and mypy.
+[Changed] — src/app/core/run_once.py :: update — trades.csv log shape clarified: timestamp + final_decision recorded; structured risk in result JSON, not CSV.
+[Added] — tests/test_run_once_logging.py :: create — Verify trades.csv schema + result payload.
 
-Hooks executed but skipped files (no files to check) because no Python files were staged/tracked under Git (git ls-files *.py returned empty).
+[Changed] — src/app/cli/run_loop_cmd.py :: update — Add stop-on-risk (alias stop-on-no-trade).
+[Added] — tests/test_run_loop.py :: create — Add max-runs, skip, no-trade coverage.
 
-Ran git add -A to stage changes; confirmed files in archive_unused/, login_only/, Tests/ modified but still no tracked Python files detected.
+[Added] — src/app/core/time_windows.py, src/app/core/gates.py :: create — Market/symbol trading window gating.
+[Changed] — src/app/core/run_once.py :: update — Integrate trading_window_allows; add --now-utc support.
+[Changed] — config/app.toml :: update — Add [risk], [trading], [markets.], [symbols.].
+[Changed] — src/app/cli/run_once_cmd.py :: update — Add --now-utc.
+[Added] — tests/test_run_once_enrich_gate.py :: create — Enrich gating coverage.
 
-Mypy hook failed because config pointed at src/, but src/ is not tracked yet (mypy: can't read file 'src').
+2025-08-20
 
-Next step: ensure src/ Python files are staged (git add src/**/*.py) so pre-commit can run Ruff and Mypy.
-src/app/cli/run_once_cmd.py :: update — add --no-enrich flag + enrichment block
+[Changed] — src/app/sentiment/analyzer.py :: update — Replace _openai_score with robust implementation (retries, v0/v1 support).
+[Changed] — src/app/cli/run_once_cmd.py :: update — Analyzer shim; refined enrichment guard.
+[Fixed] — tests/test_run_once_sentiment.py :: verify — BUY path works with “love profits”.
+[Verified] — tests/* :: pass — Sentiment refactor stable.
 
-src/app/run_once/logging.py :: update — add append_trade_fill_row helper
+2025-08-21
 
-src/app/run_once/confirm.py :: create — offline confirm + enrich logic
+[Changed] — src/app/run_once/risk.py :: update — Align with legacy trade_log.csv format; actionable-only counting; accept legacy dry_run flag.
+[Changed] — src/app/** :: refactor — Remove stale references to legacy trades.csv/dry_run in code paths where not applicable; standardize legacy name to trade_log.csv for compat readers.
+[Changed] — .gitignore :: update — Stop ignoring IGSTV2; ignore backups/temp.
+[Housekeeping] — credentials/ :: move — Relocate bot_config.json and local configs → credentials/.
+[Cleanup] — login_only/logs/ :: remove — Delete legacy folder.
+[Cleanup] — risk.py.bak :: remove — Remove stale backup.
+[Docs] — tests/* :: clarify — Document canonical trades.csv schema (7 cols), risk in JSON only, fills via confirm/enrich.
+[Verified] — tests/* :: pass — Full suite green.
 
-tests/test_confirm_enrich.py :: create — validates fills logging and --no-enrich
-2025-08-17 — Enrich flag respected in confirm_and_enrich
+2025-08-24
 
-- Fixed bug: `trades_fills.csv` was created even when `--no-enrich` flag was set.
-- Updated `confirm_and_enrich` (src/app/run_once/confirm.py):
-  • Now writes fills rows only when `enrich=True` AND dealReference present.
-- Confirmed with pytest: all tests passing, including `test_no_enrich_flag_skips_writes`.
-- Trade logging is now consistent across CSV/JSONL and fills.
-2025-08-17 [Changed] — src/app/run_once/risk.py :: replace — Added log-aware guards: max_trades_per_day, cooldown_minutes, include_dry_run_in_counts; preserved existing ≤0 “block-all” semantics for max_concurrent_positions, max_trades_per_run, daily_loss_limit_gbp. Returns {"which","reason","metrics"} when blocked.
+[Issue] — src/app/run_once/risk.py :: identify — Miscounts; legacy-only read; no UTF-8-SIG tolerance; unused helpers; weak TOML coercion.
+[Plan] — src/app/run_once/risk.py :: remediate — Prefer trades.csv with fallback; actionable-only; UTF-8-SIG tolerant; drop dead code; strong TOML coercion.
+[Issue] — paths :: identify — Mixed log paths (trade_log vs trades.csv).
+[Plan] — paths :: standardise — Canonical writers: trades.csv + trades_fills.csv; legacy trade_log.csv read-only compat.
 
-2025-08-17 [Changed] — tests/test_risk_log.py :: update — Added cases for cooldown and dry-run counting behaviour.
+[Changed] — src/app/cli/run_once_cmd.py :: update — Default fills path corrected to trades_fills.csv.
+[Changed] — src/app/core/run_once.py :: update — Schema reaffirmed: trades.csv remains 7 columns only.
+[Stability] — logging schema & tests :: confirm — trades.csv header fixed (timestamp, epic, decision, final_decision, score, size, dry); tests green.
 
-2025-08-17 [Changed] — src/app/core/run_once.py :: update — When risk blocks, propagate metrics into result["risk"]["metrics"] (no schema break).
+[Fixed] — Scheduler :: remove — Delete legacy Task Scheduler job “IGSTV2_RunLoop” (prevent 5-min popups).
+[Verified] — End-to-end smoke :: pass — run-once BUY (dry), health HTML, backtest metrics consistent.
 
-2025-08-17 — Fix: run-loop JSON import
+[Docs] — CLI usage :: note — health --html requires output path; backtest uses --csv.
+[Ops] — Artifact policy :: note — reports/ under VC; data/logs/ stays ignored.
 
-- Bug: `run_loop_cmd.py` raised `NameError: name 'json' is not defined` when `--stop-on-no-trade` triggered.
-- Cause: missing `import json` in CLI file.
-- Fix: added `import json` to top of `src/app/cli/run_loop_cmd.py`.
-- Result: all `tests/test_run_loop.py` now pass (stop-on-no-trade and normal loop).
-2025-08-17 [Changed] — src/app/cli/run_once_cmd.py :: update — Added --no-enrich flag; pass through to confirm_and_enrich.  
-2025-08-17 [Changed] — src/app/run_once/logging.py :: update — Added append_trade_fill_row helper for fills CSV consistency.  
-2025-08-17 [Added] — src/app/run_once/confirm.py :: create — Offline confirm + enrich logic; only writes fills when enrich=True and dealReference present.  
-2025-08-17 [Added] — tests/test_confirm_enrich.py :: create — Validates fills logging and --no-enrich flag.  
-2025-08-17 [Changed] — src/app/run_once/risk.py :: replace — Log-aware guards (max_trades_per_day, cooldown_minutes, dry-run counting); metrics returned with block reason.  
-2025-08-17 [Changed] — tests/test_risk_log.py :: update — Cover cooldown + dry-run counting.  
-2025-08-17 [Changed] — src/app/core/run_once.py :: update — Propagate risk.metrics into result["risk"].  
-2025-08-17 [Fixed] — src/app/cli/run_loop_cmd.py :: update — Added missing `import json` (stop-on-no-trade path).  
-2025-08-18 [Added] — scripts/install_scheduler.ps1 :: create — Registers Windows Task Scheduler job to run `python -m src.app.cli run-loop` every N seconds with jitter, fixed working dir, and safe max-iterations.
-2025-08-18 [Changed] — STRUCTURE.txt :: update — Document scheduler script under /scripts.
-2025-08-18 [Added] — scripts/install_scheduler.ps1 :: create — Robust Task Scheduler installer (cmd.exe wrapper, optional --config, Interactive/Password modes, jitter/max-iterations).
-2025-08-18 [Added] — scripts/remove_scheduler.ps1 :: create — Unregister task by name.
-2025-08-18 [Changed] — STRUCTURE.txt :: update — Document scheduler scripts under /scripts.
-2025-08-18 [Changed] — src/app/cli/run_loop_cmd.py :: update — Added optional --stop-on-skip; keeps existing behaviour unchanged unless flag is set.
-2025-08-18 [Added] — scripts/install_scheduler.ps1 :: create — Registers run-loop every 5m (max-runs 1, stop-on-skip) with robust cmd.exe quoting + WorkingDirectory.
-2025-08-18 [Added] — scripts/remove_scheduler.ps1 :: create — Unregister task by name.
-2025-08-18 [Changed] — src/app/cli/run_loop_cmd.py :: update — Added optional --stop-on-skip; default behaviour unchanged.
-[2025-08-18 19:31 BST] Scheduler + run-loop smoke
-- Recreated Windows Scheduled Task: IG_Sentiment_Trader_RunLoop.
-- SCHTASKS error seen: "Invalid argument/option - 'HIGHEST'." (task still created).
-- Task config (from query): Weekly MON–FRI, start 09:00, repeat every 5 min for 8h; “Interactive only”; author WIN-FT9T4JQ248O\ap010.
-- Verified manual kick: `install_scheduler.py run_wait 15` → run logged.
-- Latest `data/logs/run_loop_2025-08-18.log` sample:
-  stage=ok, epic=IX.D.SPTRD.IFS.IP, lookback=5, thr={buy:0.005,sell:-0.005},
-  decision=hold, raw=NO_TRADE, final=NO_TRADE, score=0.0,
-  enrichment.confirm={ok:false, reason:no_deal_reference}.
-- Action: remove/fix scheduler “HIGHEST” flag handling (compat issue) in `scripts/install_scheduler.py`.
-[2025-08-18 19:31 BST] Scheduler + run-loop smoke
-- Recreated scheduled task IG_Sentiment_Trader_RunLoop.
-- Error: "Invalid argument/option - 'HIGHEST'" (still created).
-- Task: Weekly MON–FRI, 09:00 start, repeat 5min, duration 8h, Interactive only.
-- Manual kick via run_wait logged → decision=hold, score=0.0, enrichment=no_deal_reference.
-- Next: add tests for scheduler build, query parse, run_wait logging.
-2025-08-18 [Fixed] — tests/* :: verify — All unit + CLI integration tests passing under pytest.
-2025-08-18 [Issue] — scripts/install_scheduler.ps1 :: bug — /RL HIGHEST flag invalid on current Windows; task created but with error.
-2025-08-18 [Plan] — tests/test_scheduler.py :: add — Scheduler install/query/remove/run_wait test coverage.
-2025-08-18 [Fixed] — scripts/install_scheduler.py :: update — Removed /RL HIGHEST to resolve schtasks incompat.
-2025-08-18 [Verified] — tests/* :: pass — Full suite green; scheduler recreate/query/run_wait covered.
-2025-08-18 [Added] — src/app/health/__init__.py :: create — Package marker for health module.
-2025-08-18 [Added] — src/app/health/summary.py :: create — Health dashboard core: summarize trade_log.csv; robust CSV cleaning; fallback to run_loop_*.log; action(via decision/raw_decision) vs outcome(final_decision) counts; score stats; blocked-by-reason; text/JSON/HTML renderers; hygiene metadata incl. source.
-2025-08-18 [Added] — tests/test_health.py :: create — Summary basics + since/epic filters; writer uses union fieldnames; asserts counts/HTML/text.
-2025-08-18 [Changed] — src/app/cli/health_cmd.py :: update — Build parser; set_defaults(func=run); supports --logs-dir/--since/--epic/--tail/--json/--html; writes HTML report path on emit.
-2025-08-18 [Changed] — src/app/cli/__main__.py :: update — Register health subcommand (build_health_parser); keep global --config untouched.
-2025-08-18 [Fixed] — src/app/health/summary.py :: fix — Handle None keys/values in CSV; correct action vs outcome logic; prevent crashes; include hygiene.source and recent tail rendering.
-2025-08-18 [Added] — scripts/dump_structure.py :: create — UTF-8/ASCII-safe repo tree dumper; --out for file; excludes caches/venv/logs.
-2025-08-18 [Added] — scripts/repair_trade_log.py :: create — Detect malformed trade_log.csv header; backup and rewrite to canonical columns.
-2025-08-18 [Added] — scripts/append_synthetic_trades.py :: create — Append demo BUY/HOLD/SELL rows to trade_log.csv for dashboard smoke tests.
-2025-08-18 [Changed] — STRUCTURE.txt :: update — Document health CLI/module, dump/repair/append scripts, and dashboard outputs.
-2025-08-18 [Fixed] — scripts/install_scheduler.py :: update — Removed /RL HIGHEST (schtasks compat); recreate/query/run_wait verified live; tests cover recreate/query/wait.
-2025-08-19 [Added] — src/app/backtest/indicators.py :: create — SMA/RSI implementations (no external deps).
-2025-08-19 [Added] — src/app/backtest/strategy.py :: create — Sentiment-gated SMA/RSI crossover decisions.
-2025-08-19 [Added] — src/app/backtest/engine.py :: create — CSV loader, indicator enrichment, executor, metrics, equity CSV writer.
-2025-08-19 [Added] — src/app/cli/backtest_cmd.py :: create — `backtest` CLI with CSV in/out and JSON metrics.
-2025-08-19 [Changed] — src/app/cli/__main__.py :: update — Register `backtest` subcommand.
-2025-08-19 [Added] — tests/test_backtest_basic.py :: create — Smoke test for backtest CLI and outputs.
-2025-08-19 [Changed] — STRUCTURE.txt :: update — Document /backtest package.
-2025-08-19 [Fixed] — src/app/backtest/engine.py :: update — CSV decoding now reads bytes and tries encodings (utf-8/utf-8-sig/utf-16/le/be/cp1252) before wrapping in StringIO, preventing mid-iteration decode failures.
-2025-08-19 [Changed] — src/app/backtest/engine.py :: update — Robust CSV decoding: decode bytes → StringIO; prefer utf-8-sig; fallbacks utf-8/utf-16/le/be/cp1252; strip BOM from headers; case/whitespace-insensitive header match; safer float parsing with row context.
-2025-08-19 [Fixed]   — src/app/backtest/engine.py :: fix — Local scope for `encodings` inside _open_text_any_encoding; corrected mis-indented DictReader line.
-2025-08-19 [Added]   — tests/test_backtest_encoding.py :: create — Ensures backtest CLI accepts UTF-16/Excel-encoded CSVs without UnicodeDecodeError.
-2025-08-19 [Verified]— tests/* :: pass — Backtest tests green: test_backtest_basic.py, test_backtest_encoding.py.
-2025-08-19 [Changed] — src/app/core/run_once.py :: update — trades.csv now logs timestamp and final_decision; structured risk info (ok/which/reason/metrics).
-2025-08-19 [Added]   — tests/test_run_once_logging.py :: create — Verifies trades.csv schema and consistency with result payload.
-2025-08-19 [Changed] — src/app/core/run_once.py :: update — trades.csv logs timestamp + final_decision; structured risk info.
-2025-08-19 [Added]   — tests/test_run_once_logging.py :: update — Added cases:
-                        • risk-blocked run logs final_decision=NO_TRADE and structured risk info,
-                        • append behavior (single header, multiple rows),
-                        • sell-path logging (decision vs final_decision).
-2025-08-19 [Changed] — tests/test_run_loop.py :: update — Added stop-on-skip coverage (empty epic triggers skip → single JSON and exit).
-2025-08-19 [Changed] — src/app/cli/run_loop_cmd.py :: update — Added stop-on-risk (alias of stop-on-no-trade); pre-run risk early-stop; float interval/jitter; clarified help; preserved legacy stop-on-skip behavior (emits run JSON + stop summary JSON).
-2025-08-19 [Added]   — tests/test_run_loop.py :: update — Added stop-on-no-trade coverage (risk-gate block exits early) and stop-on-skip coverage (expects two JSONs: run result, then stop summary).
-2025-08-19 [Added] — tests/test_run_loop.py :: create — Added coverage for run-loop max-runs guard (ensures multiple iterations emit expected JSON objects).
-2025-08-19 [Changed] — src/app/health/summary.py :: update — Surface risk data in dashboard: risk_blocked_total, risk_by_which, recent_tail_blocked; keep blocked_by_reason; CSV reader now utf-8-sig; ISO/Z timestamp parsing.
-2025-08-19 [Changed] — tests/test_health.py :: update — Assert presence of risk_blocked_total/risk_by_which and blocked-only tail in text/HTML/JSON (if you choose to update tests).
-2025-08-19 [Fixed] — src/app/health/summary.py :: update — HTML now includes “Blocked by reason” header; test_summary_basic passes.
-[2025-08-19]
-- Added market/symbol trading window support via config/app.toml.
-- Implemented new modules: core/time_windows.py and core/gates.py for time-based gating.
-- Updated core/run_once.py:
-  • Integrated trading_window_allows() into run_once_logic.
-  • Added optional --now-utc for deterministic tests.
-  • final_decision now becomes NO_TRADE if outside allowed hours.
-- Updated cli/run_once_cmd.py:
-  • Added --now-utc flag to inject test times.
-  • Passed through to run_once_logic.
-- Extended trades.csv logging: includes timestamp, decision, final_decision, score, size, dry, and risk (which/reason).
-- Updated config/app.toml with global window, per-market windows (LSE/NYSE/NASDAQ/CBOE), per-symbol mappings, and guard toggles.
-- Integrated confirm/enrich into run_once_cmd.py (#9 block)
-  - Added gating: only triggers for actionable BUY/SELL
-  - Added support for --no-enrich flag to skip logging
-  - Non-actionable decisions (HOLD/NO_TRADE) now record enrichment.skipped
-  - Ensured block #10 (debug echo, print, return) is aligned correctly and stays inside main()
-- Added pytest coverage in tests/test_run_once_enrich_gate.py
-  - Verifies enrich called on actionable BUY
-  - Verifies enrich skipped on non-actionable decisions
-  - Verifies enrich skipped when --no-enrich is set
-2025-08-20 [Changed] — src/app/sentiment/analyzer.py :: update — Replaced _openai_score with robust implementation (retries, timeout, OpenAI v1/v0 client support, TOML/env key loading, safe float parsing, fallback to lexicon).
-2025-08-20 [Changed] — src/app/cli/run_once_cmd.py :: update — Replaced direct import of analyze_text with analyzer shim; added safe wrapper so CLI always has analyze_text (falls back to lexicon/neutral if missing).
-2025-08-20 [Fixed]   — tests/test_run_once_sentiment.py :: verify — Both text-path and score-path runs now exit 0; “love profits” correctly routes to BUY at threshold.
-2025-08-20 [Verified]— tests/* :: pass — Full pytest suite clean after sentiment refactor; confirms OpenAI scorer default + lexicon fallback stable.
-2025-08-20 [Changed] — src/app/cli/run_once_cmd.py :: update — Refined enrichment guard: always call confirm_and_enrich for BUY/SELL decisions (even in --dry runs) but skip cleanly with reason "no_enrich_flag" or "non_actionable_decision:<FINAL_DECISION>" otherwise. Ensures test expectations while keeping dry-run safe.
-## [Unreleased] – Structure Audit Findings
+[Added] — Roadmap.txt :: create — V3 planning; future-only features.
+[Added] — ISSUES_LOCAL.md :: create — Private task tracker (no public issues/releases).
 
-### Added
-- `scripts/repair_trade_log.py` (utility for repairing or cleaning `trade_log.csv`)
-- `src/app/cli/market_cmd.py` (CLI entrypoint for market-related operations)
-- `src/app/cli/openai_cmd.py` (CLI entrypoint for OpenAI sentiment/LLM integration)
-- `src/app/health/summary.py` (logic for producing `health.html` summaries)
-- `tests/test_diag_json.py` (ensures diag output JSON format is correct)
-- `tests/test_exit_codes.py` (ensures consistent exit codes)
-- `tests/test_risk_log.py` (tests risk logging specifically)
-- `tests/test_run_wait_logging.py` (tests logging behavior for run-wait scenarios)
-- `tests/test_scheduler_install.py` (tests PowerShell/Python scheduler install scripts)
-- `tests/test_sentiment_score_override.py` (tests sentiment score overrides)
+[Changed] — src/app/run_once/risk.py :: update — UTF-8-SIG tolerant (strip BOM in headers); prefer [logs].dir/trades.csv with fallback to trade_log.csv and module-level TRADE_LOG; actionable-only counting (final_decision ∈ {BUY, SELL}); canonicalize reasons to {"max_trades_per_day","cooldown"}; move human detail to metrics.detail; include last_actionable_utc metric.
+[Added] — tests/test_risk_bom_csv.py :: create — UTF-8-SIG BOM-in-header coverage.
+[Changed] — tests/test_risk_log.py :: update — Verify max_trades_per_day and cooldown; ensure TRADE_LOG monkeypatch respected; assert last_actionable_utc present.
+[Verified] — tests/* :: pass — Risk suite fully green.
 
-### Changed
-- `data/logs/trades.csv` and `data/logs/trades_fills.csv` exist alongside older `trade_log.csv` (naming drift detected; convention must be enforced).
-- `reports/health.html` is canonical; `data/logs/health.html` also exists, causing duplication.
-- Multiple `STRUCTURE*.txt` snapshots (`STRUCTURE_RAW.txt`, `STRUCTURE_RAW_FILTERED.txt`, `Structure_Text.txt`, `structure_out.txt`, `structure_tests.txt`) exist; consolidate to one canonical structure file.
+[Changed] — scripts/append_synthetic_trades.py :: rewrite — Switch to canonical data/logs/trades.csv (7-col) demo writer; drop legacy trade_log.csv/risk fields; deterministic sample rows with header guard.
+[Changed] — scripts/confirm_and_enrich.py :: rewrite — Canonicalize outputs: fills → data/logs/trades_fills.csv; optional trades → data/logs/trades.csv via --write-trade; robust bool/float parsing; UTF-8-SIG JSON tolerance; interactive confirm with --yes bypass; safe no-op when no deal_reference and --write-trade not set.
+[Fixed] — scripts/confirm_and_enrich.py :: bug — Avoid AttributeError for non-existent arg; use getattr(...) for write-trade flag detection.
+[Added] — tests/test_scripts_cli.py :: create — Scripts CLI: append_synthetic_trades + confirm_and_enrich; both pass.
 
-### Removed / To Remove
-- None yet (pending decision on duplicate health reports and redundant structure dumps).
+[Changed] — src/app/health/summary.py :: update — Prefer trades.csv; fallback to legacy trade_log.csv; surface file-presence matrix; UTF-8-SIG tolerant.
+[Changed] — tests/test_health.py :: update — Assert risk stats + file matrix.
 
-### Notes
-- Canonical audit source: IDE-exported structure (3674-line filtered snapshot).
-- Several files listed above were not present in previous changelog entries.  
-- Inconsistencies between changelog and actual structure will need to be resolved incrementally:  
-  1. Clarify canonical trade log naming (`trades.csv` vs `trade_log.csv`).  
-  2. Decide on a single `health.html` location.  
-  3. Decide which structure dump(s) to keep.  
-2025-08-21 [Changed] — src/app/run_once/risk.py :: update — Align with canonical trade_log.csv: count actionable trades only (final_decision ∈ {BUY,SELL}); accept both 'dry' and legacy 'dry_run'; corrected docs; more robust timestamp parsing.
-2025-08-21 SSE
-- Fix: risk.py now reads canonical trade_log.csv (11 cols) and treats legacy 'dry_run' as 'dry'.
-- Added helper _row_is_dry() and updated counting/cooldown logic.
-- Verified trade_log.csv + trades_fills.csv headers on disk; normalized fills header.
-- Next: sweep for 'dry_run' and 'trades.csv' in runtime code; update tests as needed.
-2025-08-21 SSE
-- risk.py corrected to read canonical trade_log.csv (11 columns).
-- Added _row_is_dry() for backward compatibility with legacy 'dry_run'.
-- Migration scripts verified headers for trades and fills.
-- Risk unit tests all green (13/13).
-## [Unreleased]
+[Clarify] — src/app/run_once/trade_log.py :: note — Legacy-compat reader remains pointed at data/logs/trade_log.csv; canonical writers elsewhere use trades.csv.
+[Verified] — repo scan :: confirm — No active writers in src/ target legacy trade_log.csv or bare fills.csv; compat readers/tests still reference trade_log.csv; backups/login_only retain historical scripts; JSONL path remains declared but not used in current flow.
 
-### Changed
-- Stop ignoring `IG Sentiment Trader V2/` in `.gitignore` so project sources (incl. `run_once/risk.py`) are tracked again.
-2025-08-21 [Changed] — src/app/run_once/risk.py :: update — Align with canonical trade_log.csv: count actionable trades only (final_decision ∈ {BUY,SELL}); accept both 'dry' and legacy 'dry_run'; corrected docs; more robust timestamp parsing.
-2025-08-21 SSE
-- risk.py corrected to read canonical trade_log.csv (11 columns).
-- Added _row_is_dry() for backward compatibility with legacy 'dry_run'.
-- Migration scripts verified headers for trades and fills.
-- Risk unit tests all green (13/13).
+[Added] — .pre-commit-config.yaml :: create — Enable ruff (with --fix), ruff-format, and basic hygiene hooks (EOF, trailing whitespace, YAML).
+[Changed] — .pre-commit-config.yaml :: update — Add top-level exclude for “IG Sentiment Trader V2 backups/”, archive_unused/, login_only/, and .github/ to keep hooks focused on active source.
+[Housekeeping] — repo hooks :: install — Install git pre-commit hooks; run across repo; auto-format Python and fix whitespace/EOF issues.
+[Style] — src/app/cli/run_loop_cmd.py :: cleanup — Drop unused variable assignment of rc (ruff F841).
+[Style] — src/app/backtest/indicators.py :: cleanup — Rename ambiguous loop vars l/g → loss/gain (ruff E741).
+[Housekeeping] — .gitattributes :: update — Normalize EOLs (code LF; Windows scripts CRLF).
+[Housekeeping] — .gitignore :: consolidate — Single root .gitignore; untrack backups/dumps/reports/credentials/data as appropriate.
 
-## [Unreleased]
-### Changed
-- Stop ignoring `IG Sentiment Trader V2/` in `.gitignore` so project sources (incl. `run_once/risk.py`) are tracked again.
-2025-08-21 [Changed] — src/app/run_once/risk.py :: update — Align with canonical data/logs/trade_log.csv; count actionable trades only (final_decision ∈ {BUY, SELL}); accept both 'dry' and legacy 'dry_run'; corrected docs; more robust timestamp parsing.
-- Added helper _row_is_dry() for backward compatibility with 'dry_run'.
-- Updated counting/cooldown logic; respects include_dry_run_in_counts.
-- Verified trade_log.csv and trades_fills.csv headers; normalized fills header.
-- Risk unit tests all green (13/13).
+2025-08-24 [Tagged] — repo :: release — v2.0.0-stable
+Summary: Mark current green test state as the stable V2 baseline.
+Details:
+• Commit: 312ce60 (HEAD → restart-v2, tag: v2.0.0-stable)
+• Includes: run-once/enrich fixes, Roadmap.txt, logging/schema clarifications, housekeeping (.gitattributes/.gitignore)
+• Commands executed: git add -A; git commit; git tag v2.0.0-stable; git push origin main --tags
+Tests: Full suite green locally (pytest -q)
 
-2025-08-21 [Changed] — src/app/** :: refactor — Remove legacy 'dry_run' and 'trades.csv' references; standardize on canonical trade_log.csv across runtime.
-- Kept backward-compat read via _row_is_dry() where appropriate.
-- Updated comments/docs to reflect canonical naming.
+2025-08-24 [Verified] — repo :: tag push — v2.0.0-stable visible on remote
+Summary: Confirm tag and latest commit on GitHub.
+Details:
+• git log --oneline -n 5 shows v2.0.0-stable at 312ce60
+• Remote: origin updated with tag v2.0.0-stable
+Tests: n/a
 
-2025-08-21 [Changed] — .gitignore, IG Sentiment Trader V2/.gitignore :: update — Stop ignoring project directory so sources are tracked; add ignores for backups/ and temp dumps; keep credentials/, data/, reports/ ignored.
-
-2025-08-21 [Verified] — tests/* :: pass — Full pytest suite green after migration (run_once, risk, health, backtest, scheduler, CLI).
-  
-## [Unreleased]
-- (no pending items for this date)
-[2025-08-21] housekeeping: consolidate .gitignore at repo root, drop nested rules, untrack local-only dirs (backups, reports, credentials, data); add .gitattributes for consistent LF/CRLF handling
-2025-08-21 [Housekeeping] — ignore + secrets cleanup
-- .gitignore (root): add login_only/, logs/, and patterns *.bak* *.tmp *.log.
-- Move local-only configs/creds to credentials/ (ignored): bot_config.json, ig_credentials.cfg, openai_credentials.cfg.
-- Remove stale backup file: src/app/run_once/risk.py.bak.
-- Legacy login_only/logs removed; login_only/ ignored going forward.
-- Note: data/ is ignored at any depth by design; add '!**/data/.gitkeep' if you want to track sentinels.
+2025-08-24 [Policy] — repo :: private-tracking
+Summary: Keep planning/tasks private; no public issues/releases for now.
+Details:
+• Introduce ISSUES_LOCAL.md as internal-only task tracker
+• Roadmap.txt and change_log.txt remain canonical planning/changelog docs
+Tests: n/a

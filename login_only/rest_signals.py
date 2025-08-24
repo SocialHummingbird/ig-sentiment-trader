@@ -11,7 +11,7 @@ Examples:
 """
 
 import argparse
-from typing import Dict, Any, List, Tuple, Optional
+from typing import Dict, Any, List, Tuple
 
 import pandas as pd
 import requests

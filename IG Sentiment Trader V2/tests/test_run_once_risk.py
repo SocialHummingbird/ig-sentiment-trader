@@ -1,8 +1,16 @@
+# NOTE:
+# run_once writes a 7‑column trades.csv (no risk columns).
+# This test asserts the canonical header and basic field integrity.
+# If additional telemetry is needed, consume the JSON returned by run_once_logic
+# rather than extending trades.csv (to keep the CSV backward compatible).
+
+
 from __future__ import annotations
 import csv
 from pathlib import Path
 
 from src.app.core.run_once import run_once_logic
+
 
 def test_run_once_writes_timestamp_and_final_decision(tmp_path: Path):
     log_dir = tmp_path / "logs"
@@ -28,7 +36,13 @@ def test_run_once_writes_timestamp_and_final_decision(tmp_path: Path):
 
     # Header must match new schema
     assert reader.fieldnames == [
-        "timestamp", "epic", "decision", "final_decision", "score", "size", "dry"
+        "timestamp",
+        "epic",
+        "decision",
+        "final_decision",
+        "score",
+        "size",
+        "dry",
     ]
 
     assert len(rows) == 1

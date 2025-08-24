@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import tomllib
 
+
 @dataclass(frozen=True)
 class RiskCfg:
     max_trades_per_day: int
@@ -13,16 +14,19 @@ class RiskCfg:
     max_trades_per_run: int | None = None
     daily_loss_limit_gbp: float | None = None
 
+
 @dataclass(frozen=True)
 class TradingCfg:
     timezone: str
     window_local: str
     enforce_window: bool
 
+
 @dataclass(frozen=True)
 class GuardsCfg:
     require_both_windows_ok: bool
     block_unmapped_symbols: bool
+
 
 class AppConfig:
     def __init__(self, path: Path) -> None:

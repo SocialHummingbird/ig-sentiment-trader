@@ -10,6 +10,7 @@ from src.app.core.run_once import run_once_logic
 
 # ---------- Helpers ----------
 
+
 def run_cli(args: list[str]) -> tuple[int, str, str]:
     """Run the CLI and return (rc, stdout, stderr)."""
     proc = subprocess.run(
@@ -21,6 +22,7 @@ def run_cli(args: list[str]) -> tuple[int, str, str]:
 
 
 # ---------- Unit-level tests (direct core.run_once) ----------
+
 
 def test_unit_allows_when_not_configured(tmp_path: Path):
     """No config_path => no risk block; final == raw."""
@@ -109,19 +111,27 @@ def test_unit_blocks_daily_loss(tmp_path: Path):
 
 # ---------- CLI-level tests (subprocess) ----------
 
+
 def test_cli_risk_block_concurrent(tmp_path: Path):
     cfg = tmp_path / "c.toml"
     cfg.write_text("[risk]\nmax_concurrent_positions=0\n", encoding="utf-8")
 
-    rc, out, _ = run_cli([
-        "--config", str(cfg),
-        "run-once",
-        "--epic", "TEST",
-        "--buy-thr", "0.1",
-        "--sell-thr", "-0.1",
-        "--score", "0.9",
-        "--dry",
-    ])
+    rc, out, _ = run_cli(
+        [
+            "--config",
+            str(cfg),
+            "run-once",
+            "--epic",
+            "TEST",
+            "--buy-thr",
+            "0.1",
+            "--sell-thr",
+            "-0.1",
+            "--score",
+            "0.9",
+            "--dry",
+        ]
+    )
     assert rc == 0  # stage 'ok' path
     data = json.loads(out)
     assert data["raw_decision"] == "BUY"
@@ -133,15 +143,22 @@ def test_cli_risk_block_max_trades(tmp_path: Path):
     cfg = tmp_path / "c.toml"
     cfg.write_text("[risk]\nmax_trades_per_run=0\n", encoding="utf-8")
 
-    rc, out, _ = run_cli([
-        "--config", str(cfg),
-        "run-once",
-        "--epic", "TEST",
-        "--buy-thr", "0.1",
-        "--sell-thr", "-0.1",
-        "--score", "0.9",
-        "--dry",
-    ])
+    rc, out, _ = run_cli(
+        [
+            "--config",
+            str(cfg),
+            "run-once",
+            "--epic",
+            "TEST",
+            "--buy-thr",
+            "0.1",
+            "--sell-thr",
+            "-0.1",
+            "--score",
+            "0.9",
+            "--dry",
+        ]
+    )
     assert rc == 0
     data = json.loads(out)
     assert data["raw_decision"] == "BUY"
@@ -153,15 +170,22 @@ def test_cli_risk_block_daily_loss(tmp_path: Path):
     cfg = tmp_path / "c.toml"
     cfg.write_text("[risk]\ndaily_loss_limit_gbp=0\n", encoding="utf-8")
 
-    rc, out, _ = run_cli([
-        "--config", str(cfg),
-        "run-once",
-        "--epic", "TEST",
-        "--buy-thr", "0.1",
-        "--sell-thr", "-0.1",
-        "--score", "0.9",
-        "--dry",
-    ])
+    rc, out, _ = run_cli(
+        [
+            "--config",
+            str(cfg),
+            "run-once",
+            "--epic",
+            "TEST",
+            "--buy-thr",
+            "0.1",
+            "--sell-thr",
+            "-0.1",
+            "--score",
+            "0.9",
+            "--dry",
+        ]
+    )
     assert rc == 0
     data = json.loads(out)
     assert data["raw_decision"] == "BUY"
@@ -170,14 +194,20 @@ def test_cli_risk_block_daily_loss(tmp_path: Path):
 
 
 def test_cli_allows_when_not_configured():
-    rc, out, _ = run_cli([
-        "run-once",
-        "--epic", "TEST",
-        "--buy-thr", "0.1",
-        "--sell-thr", "-0.1",
-        "--score", "0.9",
-        "--dry",
-    ])
+    rc, out, _ = run_cli(
+        [
+            "run-once",
+            "--epic",
+            "TEST",
+            "--buy-thr",
+            "0.1",
+            "--sell-thr",
+            "-0.1",
+            "--score",
+            "0.9",
+            "--dry",
+        ]
+    )
     assert rc == 0
     data = json.loads(out)
     assert data["raw_decision"] == "BUY"

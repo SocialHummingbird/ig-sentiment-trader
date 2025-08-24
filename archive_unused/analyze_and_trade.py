@@ -1,5 +1,6 @@
 # analyze_and_trade.py
-import json, sys
+import json
+import sys
 from credentials import load_credentials
 from trading_ig import IGService
 from requests import HTTPError

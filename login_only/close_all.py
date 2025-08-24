@@ -3,7 +3,9 @@
 # Safety: confirmation prompt; supports --dry (preview) and --force (no prompt).
 
 from __future__ import annotations
-import argparse, json, sys
+import argparse
+import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent

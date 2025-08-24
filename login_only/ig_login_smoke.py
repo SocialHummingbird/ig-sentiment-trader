@@ -21,6 +21,6 @@ try:
             print("ME() OK:", me if isinstance(me, dict) else type(me))
         except Exception as _:
             pass
-except Exception as e:
+except Exception:
     print("Login FAILED.")
     raise

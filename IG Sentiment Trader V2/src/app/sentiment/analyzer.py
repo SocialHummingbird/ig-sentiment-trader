@@ -18,11 +18,12 @@ def _openai_score(text: str, model: str = "gpt-4o-mini") -> float | None:
         if cfg_path.exists():
             try:
                 import tomllib
+
                 with cfg_path.open("rb") as fp:
                     cfg = tomllib.load(fp)
                 key = cfg.get("api_key") or cfg.get("OPENAI_API_KEY") or key
                 org = cfg.get("org") or cfg.get("organization") or org
-                model = (cfg.get("model") or model)
+                model = cfg.get("model") or model
             except Exception:
                 # Ignore TOML parsing errors; fall back to env/defaults
                 pass
@@ -60,6 +61,7 @@ def _openai_score(text: str, model: str = "gpt-4o-mini") -> float | None:
             try:
                 try:
                     from openai import OpenAI  # new SDK
+
                     client = OpenAI(api_key=key, organization=org or None)
                     resp = client.chat.completions.create(
                         model=model,
@@ -74,6 +76,7 @@ def _openai_score(text: str, model: str = "gpt-4o-mini") -> float | None:
                 except Exception:
                     # Fall back to legacy SDK style
                     import openai as openai_legacy  # type: ignore
+
                     openai_legacy.api_key = key
                     if org:
                         try:

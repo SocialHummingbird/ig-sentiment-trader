@@ -4,6 +4,7 @@ from typing import Sequence, List
 import time
 import json
 
+
 @dataclass
 class OpenAIConfig:
     api_key: str
@@ -16,9 +17,11 @@ class OpenAIConfig:
         "Return only a JSON array of numbers in [-1,1] mapping to the inputs."
     )
 
+
 class OpenAIScorer:
     def __init__(self, cfg: OpenAIConfig):
         from openai import OpenAI  # uses installed package
+
         self._client = OpenAI(api_key=cfg.api_key, organization=cfg.org or None)
         self._cfg = cfg
 

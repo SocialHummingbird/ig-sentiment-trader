@@ -53,7 +53,6 @@ def _load_toml_from_candidates(filename: str) -> dict:
     raise CredentialError(f"{filename} not found in expected locations")
 
 
-
 def _require_section(data: dict, section: str, filename: str) -> dict:
     if section not in data:
         raise CredentialError(f"{filename} missing [{section}] section")

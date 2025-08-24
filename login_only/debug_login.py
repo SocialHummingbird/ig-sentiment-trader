@@ -1,5 +1,6 @@
 # debug_login.py
-import json, requests
+import json
+import requests
 from credentials import load_credentials
 
 

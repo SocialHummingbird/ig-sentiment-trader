@@ -1,5 +1,6 @@
 # symbol_resolver.py
-import json, os
+import json
+import os
 from typing import Dict, List, Any
 from trading_ig import IGService
 
