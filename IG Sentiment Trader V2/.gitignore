@@ -6,3 +6,5 @@ logs/
 *.log
 # Track .gitkeep inside any data/ dir (exception to data/ ignore)
 !**/data/.gitkeep
+credentials/
+IG Sentiment Trader V2 backups/
